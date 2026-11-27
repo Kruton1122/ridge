@@ -166,12 +166,12 @@ function authPopupPlugin(): Plugin {
   };
 }
 
-// `0.0.0.0:8080` is the live-preview contract — don't change host/port.
+// Host pinned to 127.0.0.1 after INC-20261120 (public dev server was the RCE vector). Do not bind 0.0.0.0.
 // The dev server starts once `src/router.tsx` and `src/routes/` exist — see
 // AGENTS.md § "First scaffold".
 export default defineConfig(({ command, isPreview }) => ({
   server: {
-    host: "0.0.0.0",
+    host: "127.0.0.1",
     port: 8080,
     strictPort: true,
     // Self-hosted on the Pi behind nginx + a Cloudflare tunnel at ridgebench.com.
@@ -202,7 +202,11 @@ export default defineConfig(({ command, isPreview }) => ({
     ...(command === "build" || isPreview
       ? [
           nitro({
-            preset: "vercel",
+            // Self-hosted on Frank since INC-20261120: RIDGE_NITRO_PRESET=node-server builds a
+            // plain Node server (.output/server/index.mjs) so the public site is never the Vite
+            // dev server again. Unset = the scaffold default (vercel).
+            preset: process.env.RIDGE_NITRO_PRESET || "vercel",
+            ...(process.env.RIDGE_OUTPUT_DIR ? { output: { dir: process.env.RIDGE_OUTPUT_DIR } } : {}),
             // Auto-registers server/middleware/* (the PWA install page +
             // manifest + head-tag middleware). Nitro v3 defaults serverDir to
             // false, so removing this silently unwires /?install=1 on deploys.

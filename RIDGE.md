@@ -94,9 +94,15 @@ Never collapse **Grok 4** (old ~46) onto **Grok 4.6**.
 5. Write a changelog entry and a Desk note.  
 6. Do not draw sparklines across index versions.
 
-## Public Vite / HMR
+## Serving: production build, never the dev server
 
-`ridge.service` runs Vite **dev** on 8098 behind nginx. **HMR is off by default** (`RIDGE_DISABLE_HMR=1` in the unit; `vite.config.ts` sets `server.hmr: false` unless `RIDGE_DISABLE_HMR=0`). Leaving HMR on full-reloaded every open ridgebench.com tab on each save.
+Since INC-20261120 (a public `vite dev` was the remote-code-execution hole) `ridge.service` runs a **production Node build**: `node /home/frank/ridge-build/current/server/index.mjs` on 127.0.0.1:8098, behind nginx. Never point it, or nginx, at `vite dev` again.
+
+`/usr/local/sbin/ridge-deploy` (root-owned, `ridge-deploy.timer`, every 5 min) rebuilds when anything under `src/`, `public/`, `package-lock.json` or `vite.config.ts` changed: it builds as frank into `~/ridge-build/build-<time>` (`RIDGE_NITRO_PRESET=node-server`), smoke-tests it on 127.0.0.1:8197, flips `current`, keeps `previous`, and restarts Ridge only if it is running. So an edit shows up on the site **within ~5 minutes**, not on save. Force one now: `sudo ridge-deploy --force`. Build log: `~/ridge-build/last-build.log`.
+
+Build output must stay **outside the repo** (or in a gitignored dir): Tailwind scans unignored folders, and a build inside the repo made the server and client CSS hashes differ (unstyled site).
+
+`npm run dev` (127.0.0.1:8080) is for local work only.
 
 ## Owned board columns
 

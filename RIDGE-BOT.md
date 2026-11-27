@@ -3,7 +3,7 @@
 **Ridge Bot** is the Grok Bot agent that maintains [ridgebench.com](https://ridgebench.com) on this Pi.
 
 - Repo: `/home/pi/ridge` (remote `github.com/Kruton1122/ridge`)
-- Live: Cloudflare tunnel → nginx → `ridge.service` (Vite dev on **8098** (no build/deploy); **HMR disabled** via `RIDGE_DISABLE_HMR` so public browsers do not full-reload on every save)
+- Live: Cloudflare tunnel → nginx → `ridge.service` (production Node build on **8098**, rebuilt by `ridge-deploy` within ~5 min of an edit; never the Vite dev server: see RIDGE.md "Serving")
 - Product rules still live in [`RIDGE.md`](./RIDGE.md) (AA index versions, don’t invent numbers, edit map). Read that before any board edit.
 - `CLAUDE.md` points at `RIDGE.md` for product rules; **this file** is who-does-what between agents.
 - **Operator notes go in `/home/frank/ridge-private/SCRATCHPAD.md`** (outside the repo, never published, not in git). Never put working notes, reminders, TODOs, log paths, commit hashes, or instructions to editors/agents in desk, wire, catalog (summaries, opinion notes, score notes), changelog, or `llms.txt` copy. Everything in those files renders to readers.
@@ -74,7 +74,7 @@ Unless the owner explicitly asks Ridge Bot:
 | Scaffold leftovers (auth, PWA, multiplayer, etc.) | `RIDGE.md`: don’t build on them unless asked |
 | `src/components/*` beyond tiny opinion-star display tweaks | Avoid merge fights with feature work |
 | `src/styles.css`, brand assets, OG images | Design lane |
-| nginx, Cloudflare tunnel, `ridge.service` unit, ports | Infra; Vite listens on **8098** today |
+| nginx, Cloudflare tunnel, `ridge.service` unit, ports | Infra; the production build listens on **8098** (see RIDGE.md "Serving") |
 | `/etc/cron.d/*` edits | Triggers homelab integrity monitor — if you must change cron.d, run `sudo /home/pi/scripts/homelab-integrity.sh init` after |
 | Inventing scores, stars, or unsourced “Top N” | Hard rule |
 | Mixing AA v4.1.1 (~60s) with v4.2+ (~50s) on one bar | Hard rule |
