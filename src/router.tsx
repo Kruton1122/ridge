@@ -16,7 +16,7 @@ export function getRouter() {
   // scrollTo(0, 0) on the first hydrate render — even when the user has
   // already scrolled the SSR HTML. Clear the flag once so that first
   // onRendered preserves position; subsequent navigations still reset.
-  router._scroll.next = false;
+  router._scroll.n = false;
 
   // During the boot cover (`data-boot="pending"`), a late commitLocation/load
   // can re-arm `_scroll.next`. Keep clearing it after each onRendered until
@@ -25,7 +25,7 @@ export function getRouter() {
   if (typeof document !== "undefined") {
     router.subscribe("onRendered", () => {
       if (document.documentElement.dataset.boot === "pending") {
-        router._scroll.next = false;
+        router._scroll.n = false;
       }
     });
   }
