@@ -11,6 +11,28 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "sber-gigachat-4-weights-1126",
+    title: "Sber publishes GigaChat 4 708B weights under MIT",
+    blurb:
+      "Sber published the GigaChat 4 weights under the MIT license on 26 November, as ai-sage/GigaChat4-708B-A41B on Hugging Face, with a technical report the same day. The official card describes a hybrid mixture of experts with 708 billion total parameters, 41 billion active per token, DeepSeek Sparse Attention and Gated DeltaNet, and a 1,048,576-token context. Instant and reasoning modes share one model and can be selected per request. The default repository is FP8 instruction-tuned. Sber also published a GGUF build, a BF16 build, a BF16 base, and intermediate base checkpoints. Hugging Face's safetensors metadata counts 710,235,315,584 parameters (710.2 billion) on the FP8 repo. The Hugging Face repository was created on 20 November at about 7:15 AM Eastern. The card and technical report post Sber's own figures, including 88.82% on LiveCodeBench v6 in reasoning mode under Sber's evaluation pipeline; those are vendor scores, not Ridge boards. Sber also published a 37 billion / 4 billion active sibling, GigaChat4-37B-A4B, under the Noncommercial License for individuals 1.0, not MIT. Artificial Analysis, Vals, Arena+ and CursorBench have not published a score, so Ridge is not adding a row.",
+    date: "2026-11-26",
+    outlet: "Sber GigaChat",
+    url: "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
+    beat: "release",
+    models: [],
+  },
+  {
+    id: "aa-decision-index-liquid-d1.3-ultra-1127",
+    title: "Liquid AI's d1.3-ultra takes first on AA's Decision Index at 76",
+    blurb:
+      "Liquid AI's d1.3-ultra scores 76 on Artificial Analysis's Decision Index v2.1 and ranks first of 27 on AA's page, one place above Base Labs' Bison 31B, which also displays 76 and ranks second. It is priced at $0.042 per million input tokens on Liquid's API. AA measures $133 per million Decision Index tasks and 191 milliseconds per task, with a 66k token context, and lists text and image input. The Decision Index is not a Ridge board, so there is no row.",
+    date: "2026-11-27",
+    outlet: "Artificial Analysis",
+    url: "https://artificialanalysis.ai/decision-models/d1-3-ultra",
+    beat: "ranking",
+    models: [],
+  },
+  {
     id: "baidu-ernie-5.5-flash-weights-1124",
     title: "Baidu publishes ERNIE 5.5 Flash Preview weights under Apache 2.0",
     blurb:
