@@ -226,7 +226,7 @@ export async function bootstrapAdminUser(input: {
     email,
     name: input.name?.trim() || email.split("@")[0] || "Admin",
     emailVerified: true,
-  });
+  }, { method: "email-password" });
   if (!user) {
     return { ok: false, error: "Failed to create user" };
   }
