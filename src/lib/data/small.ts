@@ -18,7 +18,7 @@ export interface SmallRow {
   weightsUrl: string;
 }
 
-export const SMALL_AS_OF = "2026-11-23";
+export const SMALL_AS_OF = "2026-11-28";
 export const SMALL_SOURCE = { name: "Artificial Analysis", url: "https://artificialanalysis.ai/leaderboards/models" };
 /** Inclusive cutoff for official total parameters, in billions. */
 export const SMALL_MAX_PARAMS_B = 20;
@@ -43,9 +43,7 @@ export const SMALL_ROWS: SmallRow[] = [
   { id: "k2-horizon-7b", lab: "Institute of Foundation Models", name: "K2 Horizon 7B", index: "10.56", officialParams: 8999178240, cardNote: "7B-core on the official card", license: "Apache 2.0", licenseUrl: "https://www.apache.org/licenses/LICENSE-2.0", weightsUrl: "https://huggingface.co/IFM/K2-Horizon-7B" },
   { id: "k2-horizon-3.7b", lab: "Institute of Foundation Models", name: "K2 Horizon 3.7B", index: "8.02", officialParams: 5058255360, cardNote: "3.7B-core on the official card", license: "Apache 2.0", licenseUrl: "https://www.apache.org/licenses/LICENSE-2.0", weightsUrl: "https://huggingface.co/IFM/K2-Horizon-3.7B" },
   { id: "lfm3-1.7b", lab: "Liquid AI", name: "LFM3-1.7B", index: "5.99", officialParams: 1728801536, cardNote: null, license: "LFM Open License v1.0", licenseUrl: "https://www.liquid.ai/lfm-license", weightsUrl: "https://huggingface.co/LiquidAI/LFM3-1.7B" },
-  { id: "granite-4.2-8b", lab: "IBM", name: "Granite 4.2 8B", index: "5.10", officialParams: 8791592960, cardNote: "card lists 8B", license: "Apache 2.0", licenseUrl: "https://www.apache.org/licenses/LICENSE-2.0", weightsUrl: "https://huggingface.co/ibm-granite/granite-4.2-8b" },
   { id: "gemma-4-e4b", lab: "Google", name: "Gemma 4 E4B (Reasoning)", index: "4.78", officialParams: 7996156490, cardNote: "4.5B effective / 8B with embeddings on the official card", license: "Apache 2.0", licenseUrl: "https://www.apache.org/licenses/LICENSE-2.0", weightsUrl: "https://huggingface.co/google/gemma-4-E4B-it" },
-  { id: "granite-4.2-3b", lab: "IBM", name: "Granite 4.2 3B", index: "4.72", officialParams: 3659737600, cardNote: "card lists 3B", license: "Apache 2.0", licenseUrl: "https://www.apache.org/licenses/LICENSE-2.0", weightsUrl: "https://huggingface.co/ibm-granite/granite-4.2-3b" },
   { id: "k2-horizon-0.9b", lab: "Institute of Foundation Models", name: "K2 Horizon 0.9B", index: "2.72", officialParams: 1078285824, cardNote: "0.9B-class on the official card", license: "Apache 2.0", licenseUrl: "https://www.apache.org/licenses/LICENSE-2.0", weightsUrl: "https://huggingface.co/IFM/K2-Horizon-0.9B" },
   { id: "nvidia-nemotron-3-nano-4b", lab: "NVIDIA", name: "NVIDIA Nemotron 3 Nano 4B", index: "1.82", officialParams: 3973556832, cardNote: "official card: 3.97e9 parameters", license: "NVIDIA Nemotron Open Model License", licenseUrl: "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/", weightsUrl: "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16" },
   { id: "lfm3-vl-2b", lab: "Liquid AI", name: "LFM3-VL-2B", index: "1.71", officialParams: 1918181888, cardNote: "vision-language model", license: "LFM Open License v1.0", licenseUrl: "https://www.liquid.ai/lfm-license", weightsUrl: "https://huggingface.co/LiquidAI/LFM3-VL-2B" },
