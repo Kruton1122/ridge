@@ -67,6 +67,7 @@ BOARD_WATCH = (
     "gemini-4-argon",      # announced 2026-09-30; limited preview; blank SWE/TB/CursorBench
     "mistral-large-4",     # preview 2026-10-06; AA calls it "Mistral Large 4 Preview"; blank Arena/CursorBench/TB/SWE
     "beam-1.0",            # Reflection, weights 2026-10-16; AA Index + Cyber only; blank Arena+/CursorBench/Vals/Harvey
+    "step-5",              # StepFun, API 2026-11-30; AA v5 40; other boards blank; AA calls it "Step 5" (space), not Arena+ "Step-5"
     "step-5-preview",      # StepFun, API 2026-09-20, weights 2026-10-15; Arena+ calls it "Step-5"; blank CursorBench/Harvey/Robotics/SWE
     "mimo-v2.6-pro",       # Xiaomi, 2026-09-22; AA #1 open weights; Flash/V2.5-Pro/ultraspeed are NOT this row; blank CursorBench/Harvey/Robotics/SWE
     "minimax-m3.1-flash",  # MiniMax, 2026-10-19; proprietary until weights ship; AA Index only; a later M3.1 Pro is NOT this row

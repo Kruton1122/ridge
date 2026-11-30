@@ -85,14 +85,21 @@ SNAPSHOT_GATES = {
     "gpt-6-astra": {"pattern": r"^(?!.*6[.\-]2)", "stale": "GPT-6.2 row", "label": "not 6.2", "labelNote": False},
     "gpt-6-sol": {"pattern": r"^(?!.*6[.\-][12])", "stale": "GPT-6.1/6.2 row", "label": "not 6.1/6.2", "labelNote": False},
     "gpt-6.1-sol": {"pattern": r"^(?!.*6[.\-]2)", "stale": "GPT-6.2 row", "label": "not 6.2", "labelNote": False},
-    # Step 5 Preview vs Step 5 (AA scored Step 5 at 40 on 30 Nov 2026, before StepFun
-    # shipped it). AA, AA Cyber and Vals label the preview "Step 5 Preview"; Arena+
-    # lists the preview as plain "Step-5" (hyphen). AA's plain "Step 5" (space) is the
-    # new model and must never land here.
+    # Step 5 Preview vs Step 5. AA, AA Cyber and Vals label the preview
+    # "Step 5 Preview"; Arena+ lists the preview as plain "Step-5" (hyphen).
+    # AA's plain "Step 5" (space) is the generally available model (row step-5).
     "step-5-preview": {
         "pattern": r"(?i)(preview|^step-5(\s|$))",
         "stale": "row not labelled Step 5 Preview",
         "label": "Step 5 Preview",
+        "labelNote": False,
+    },
+    # The GA model only accepts "Step 5" with a space, and never a Preview
+    # name or Arena+'s hyphenated "Step-5".
+    "step-5": {
+        "pattern": r"(?i)(?!.*preview)step\s+5(\s|$)",
+        "stale": "row not labelled Step 5",
+        "label": "Step 5",
         "labelNote": False,
     },
     # ERNIE 5.5 Flash Preview: only rows that say ERNIE 5.5 Flash; never ERNIE 5.1 / 5.0
@@ -128,6 +135,8 @@ NAME_EXCLUDES = {
     "ernie-5.5-flash-preview": r"(?i)\bbase\b",
     # Ling-3.2-air is not LingSante, not Ling-3.2-flash, and not the 3.1 / 3.0 Ling lines.
     "ling-3.2-air": r"(?i)(sante|flash|\b3\s*[.]\s*1\b|\b3\s*[.]\s*0\b)",
+    # Step 5 (GA) must never take Step 5 Preview board rows.
+    "step-5": r"(?i)preview",
 }
 
 
@@ -267,6 +276,16 @@ def score_confidence(scraped_name, model, variant_hint):
     sn = normalize(scraped_name)
     candidates = [normalize(x) for x in [model["id"], model["name"], model["shortName"], *model["aliases"]]]
     mid = model["id"]
+    # Snapshot / name gates belong here, before exact alias matches, so a
+    # colliding id (Arena+ "Step-5" vs catalog id step-5) can lose to the
+    # preview row instead of winning match_model and then being skipped.
+    raw_for_gates = f"{scraped_name} {variant_hint or ''}"
+    exclude = NAME_EXCLUDES.get(mid)
+    if exclude and re.search(exclude, raw_for_gates):
+        return 0, "name-exclude"
+    gate = SNAPSHOT_GATES.get(mid)
+    if gate and not re.search(gate["pattern"], raw_for_gates):
+        return 0, "snapshot-gate"
     # Spark max vs xhigh: gate BEFORE alias exact-match (aliases collide on base name)
     if mid.startswith("muse-spark"):
         raw_slug = (scraped_name or "").strip().lower()

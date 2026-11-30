@@ -11,15 +11,48 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "stepfun-step-5-release-1130",
+    title: "StepFun releases Step 5, and it joins the board at AA 40",
+    blurb:
+      "StepFun published Step 5 on its API on 30 November, as step-5. Official docs give a 1M token context, text, image and video input, text output, a 64K maximum output, reasoning effort from low to max, tool calling and prompt caching. The international list price is $1.00 per million input tokens and $2.70 per million output tokens, with cached input at $0.10. StepFun has not announced weights or a license. Artificial Analysis scores it 40 on Intelligence Index v5.0.2; Step 5 Preview stays at 29. Arena+, Vals Terminal-Bench, CursorBench, Harvey LAB-AA, AA Cyber and AA-Robotics have no score for the new model yet. Arena+ still lists the preview as Step-5 at 1505. Ridge is adding a row with the AA score, the official context window and the official dollar price.",
+    date: "2026-11-30",
+    outlet: "StepFun",
+    url: "https://platform.stepfun.ai/docs/en/guides/models/step-5",
+    beat: "release",
+    models: ["step-5", "step-5-preview"],
+  },
+  {
+    id: "google-gemini-4-intro-price-ends-1130",
+    title: "Gemini 4 Carbon and Argon intro prices end today; list $4 / $20 starts 1 December",
+    blurb:
+      "30 November is the last day of Google's introductory Gemini API price of $2 per million input tokens and $10 per million output tokens for both Gemini 4 Carbon and Gemini 4 Argon. Official pricing says the list price of $4 / $20 applies from 1 December, with cached input moving from $0.10 to $0.20. Ridge already records those list prices and the introductory window in the catalog, so the price column does not change today.",
+    date: "2026-11-30",
+    outlet: "Google",
+    url: "https://aistudio.google.com/docs/pricing",
+    beat: "industry",
+    models: ["gemini-4-carbon", "gemini-4-argon"],
+  },
+  {
+    id: "aa-mobile-iphone-18-pro-pixel-11-pro-1130",
+    title: "Artificial Analysis adds iPhone 18 Pro and Pixel 11 Pro to its mobile benchmark",
+    blurb:
+      "Artificial Analysis's mobile-phone suite now includes the iPhone 18 Pro and the Pixel 11 Pro, alongside the iPhone 17 Pro and Galaxy S26 Ultra. It still tests llama.cpp builds quantized to 4-bit or smaller, on models that fit in 8 GB of memory including the KV cache at 8K context, and scores them on a five-eval average (a BFCL subset, IFBench, AA-Omniscience, GPQA Diamond and MATH-500). Ridge does not add a mobile board; the /small board remains the AA Intelligence Index for open-weight models at or under about 20B.",
+    date: "2026-11-30",
+    outlet: "Artificial Analysis",
+    url: "https://artificialanalysis.ai/hardware-inference-stack/mobile-phones",
+    beat: "ranking",
+    models: [],
+  },
+  {
     id: "stepfun-step-5-hungerg-1130",
     title: "StepFun says the stealth model HungerG is an early Step 5, and AA has already scored Step 5 at 40",
     blurb:
-      "StepFun claimed the stealth model HungerG late on 29 November Eastern time with a teaser post that reads \"HungerG, step into the light. Step 5 is coming.\" Chairman Yin Qi followed up that HungerG is an early test version of Step 5, built on the same architecture as Step 5 Preview but smarter and more efficient, as quoted by National Business Daily. HungerG had been free in Qoder and OpenCode since 23 November, and Qoder says the free window ends at 23:59 Beijing time on 30 November. StepFun has not given a release date, price, license or model card for Step 5, and its API docs still list Step 5 Preview as the newest model. Artificial Analysis added Step 5 on 30 November at 40 on Intelligence Index v5.0.2, with 600 billion total and 27 billion active parameters, a 1M token context, $1.00 / $2.70 per million tokens from StepFun, and no public API listed yet. Step 5 Preview stays at 29 on the same index. Ridge will add a Step 5 row once StepFun ships it.",
+      "StepFun claimed the stealth model HungerG late on 29 November Eastern time with a teaser post that reads \"HungerG, step into the light. Step 5 is coming.\" Chairman Yin Qi followed up that HungerG is an early test version of Step 5, built on the same architecture as Step 5 Preview but smarter and more efficient, as quoted by National Business Daily. HungerG had been free in Qoder and OpenCode since 23 November, and Qoder says the free window ends at 23:59 Beijing time on 30 November. Artificial Analysis added Step 5 the same day at 40 on Intelligence Index v5.0.2; Step 5 Preview stays at 29. Later on 30 November, StepFun published the Step 5 API; see the release wire.",
     date: "2026-11-30",
     outlet: "StepFun",
     url: "https://x.com/StepFun_ai/status/2127248892739948792",
     beat: "labs",
-    models: ["step-5-preview"],
+    models: ["step-5", "step-5-preview"],
   },
   {
     id: "aa-ernie-5.5-flash-preview-1126",

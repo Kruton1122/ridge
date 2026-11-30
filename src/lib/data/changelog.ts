@@ -1,6 +1,15 @@
 export const CHANGELOG = [
   {
     date: "2026-11-30",
+    title: "Step 5 row at AA 40; Gemini intro prices end today; AA mobile devices",
+    items: [
+      "New model: StepFun Step 5 (stepfun-step-5-release-1130). API id step-5, generally available 30 November. Official docs: 1M context, text, image and video in, 64K max output, reasoning low to max, tools and caching. Official international price $1.00 / $2.70 per 1M tokens (cached input $0.10). No weights or license announced, so proprietary. AA Intelligence Index v5.0 40 (v5.0.2 page; no effort published). Other boards blank. Step 5 Preview stays at 29; Arena+ 1505 stays on the preview (listed as Step-5). Matcher now sends AA's plain Step 5 to this row and still keeps it off the preview. Sources: https://platform.stepfun.ai/docs/en/guides/models/step-5 https://platform.stepfun.ai/docs/en/guides/pricing/details https://artificialanalysis.ai/models/step-5",
+      "Wire: Gemini 4 Carbon and Argon introductory $2 / $10 API prices end 30 November; list $4 / $20 applies from 1 December (google-gemini-4-intro-price-ends-1130). Both models, not only Carbon. Catalog already stores the list price and the introductory window, so the column is unchanged today. Source: https://aistudio.google.com/docs/pricing",
+      "Wire: Artificial Analysis added iPhone 18 Pro and Pixel 11 Pro to its mobile-phone suite (aa-mobile-iphone-18-pro-pixel-11-pro-1130), alongside iPhone 17 Pro and Galaxy S26 Ultra. No new Ridge board; /small is unchanged. Source: https://artificialanalysis.ai/hardware-inference-stack/mobile-phones",
+    ],
+  },
+  {
+    date: "2026-11-30",
     title: "ERNIE 5.5 Flash Preview row at AA 31; Step 5, healthcare configurations and AA v5.0.2 wires; half-week note",
     items: [
       "New model: Baidu ERNIE 5.5 Flash Preview (aa-ernie-5.5-flash-preview-1126). Apache 2.0 weights since 24 November; official card 280B / 14B active, 1,048,576-token context, text only. AA Intelligence Index v5.0 31 and Harvey LAB-AA 3.9 (#25 of 49). Price blank (Baidu prices in yuan; AA lists $0.28 / $1.13). Other boards blank. New lab: Baidu. Sources: https://artificialanalysis.ai/models/ernie-5-5-flash https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
