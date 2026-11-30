@@ -278,6 +278,7 @@ export const LAB_THEME: Record<LabId, { motif: string }> = {
   nanbeige: { motif: "Teal #0E7490. Nanbeige LLM Lab at BOSS Zhipin; Apache 2.0 open weights." },
   thinkingmachines: { motif: "Orange #EA580C. San Francisco lab behind Tinker; Inkling weights promised, not yet public." },
   tencent: { motif: "Tencent blue #0052D9. Hy team; Hy4 open weights under the Tencent Hy License." },
+  baidu: { motif: "Baidu blue #4E6EF2. ERNIE line; 5.5 Flash Preview weights under Apache 2.0." },
   other: { motif: "Neutral slate." },
 };
 

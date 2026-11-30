@@ -11,6 +11,25 @@ export function isFresh(date: string, asOf = "2026-11-30"): boolean {
 
 export const NEWS: NewsItem[] = [
   {
+    id: "halfweek-1130",
+    kind: "ranking",
+    title: "Half-week: Step 5 shows up on AA before it ships, and ERNIE joins the board",
+    dek: "24 to 30 November. The top three hold. AA scored StepFun's unreleased Step 5 at 40, ERNIE 5.5 Flash Preview gets a row at 31, and GLM-5.4 reaches Arena+. Every rating holds.",
+    pull: "\"HungerG, step into the light. Step 5 is coming.\"",
+    summary: "A quiet week at the top: Fable 5.2 leads AA at 65, with GPT-6.2 Astra and Gemini 4 Neon tied at 62. The movement was lower down. AA scored StepFun's Step 5 at 40 the same day StepFun owned up to the stealth model HungerG, Baidu's ERNIE 5.5 Flash Preview joins the board at 31, and GLM-5.4 has an Arena+ score but still no API. Ratings hold.",
+    date: "2026-11-30",
+    sourceName: "Ridge",
+    sourceUrl: "https://artificialanalysis.ai/changelog",
+    models: ["claude-fable-5.2", "gpt-6.2-astra", "gemini-4-neon", "step-5-preview", "ernie-5.5-flash-preview"],
+    tags: ["opinion", "ranking"],
+    body: [
+      "The top of the board held through the holiday week. On Artificial Analysis Intelligence Index v5, Claude Fable 5.2 leads at 65, and GPT-6.2 Astra and Gemini 4 Neon share second at 62. AA moved the index to v5.0.2 on 24 November, a point release that swaps in Terminal-Bench 4.1 with updated verifiers on the same 66 tasks, so Ridge keeps one v5 column.",
+      "StepFun spent the weekend on a reveal. HungerG, a stealth model that ran free in Qoder and OpenCode from 23 November, is an early Step 5, the company said late on 29 November. Artificial Analysis had Step 5 at 40 on 30 November, eleven points above Step 5 Preview, before StepFun has published a release date, price or license. Ridge will add the row when the model ships.",
+      "Baidu gets its first row. ERNIE 5.5 Flash Preview, open under Apache 2.0 since 24 November, scores 31 on AA and 3.9 on Harvey LAB-AA. Z.ai's GLM-5.4 now has an Arena+ score of 1508, but its API is still waiting on a security review and the weights are not out, so it stays off the board for now. OpenAI's week was healthcare configurations of existing models, not a new one.",
+      "Grok Build was not signed in for this pass, so there was no fresh read of public posts and every rating holds.",
+    ],
+  },
+  {
     id: "halfweek-1123",
     kind: "ranking",
     title: "Half-week: a machine-checked Riemann proof, a proposed speed limit, and a quiet board",

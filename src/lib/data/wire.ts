@@ -11,6 +11,50 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "stepfun-step-5-hungerg-1130",
+    title: "StepFun says the stealth model HungerG is an early Step 5, and AA has already scored Step 5 at 40",
+    blurb:
+      "StepFun claimed the stealth model HungerG late on 29 November Eastern time with a teaser post that reads \"HungerG, step into the light. Step 5 is coming.\" Chairman Yin Qi followed up that HungerG is an early test version of Step 5, built on the same architecture as Step 5 Preview but smarter and more efficient, as quoted by National Business Daily. HungerG had been free in Qoder and OpenCode since 23 November, and Qoder says the free window ends at 23:59 Beijing time on 30 November. StepFun has not given a release date, price, license or model card for Step 5, and its API docs still list Step 5 Preview as the newest model. Artificial Analysis added Step 5 on 30 November at 40 on Intelligence Index v5.0.2, with 600 billion total and 27 billion active parameters, a 1M token context, $1.00 / $2.70 per million tokens from StepFun, and no public API listed yet. Step 5 Preview stays at 29 on the same index. Ridge will add a Step 5 row once StepFun ships it.",
+    date: "2026-11-30",
+    outlet: "StepFun",
+    url: "https://x.com/StepFun_ai/status/2127248892739948792",
+    beat: "labs",
+    models: ["step-5-preview"],
+  },
+  {
+    id: "aa-ernie-5.5-flash-preview-1126",
+    title: "Artificial Analysis scores ERNIE 5.5 Flash Preview at 31, and it joins the board",
+    blurb:
+      "Artificial Analysis added Baidu's ERNIE 5.5 Flash Preview on 26 November at 31 on Intelligence Index v5.0.2. AA also lists it at 3.9 on Harvey LAB-AA, 25th of 49, with 2.11 material hallucinations per task. Baidu's Apache 2.0 weights went public on 24 November. The official card lists 280 billion total parameters, 14 billion active per token, a 1,048,576-token context and text-only input. Baidu prices the API in yuan on Qianfan; AA lists $0.28 / $1.13 per million tokens from Baidu. Ridge is adding a row with the two AA scores. Arena+, Vals Terminal-Bench, CursorBench, AA Cyber and AA-Robotics have no score yet. It is the first Baidu model on the board.",
+    date: "2026-11-26",
+    outlet: "Artificial Analysis",
+    url: "https://artificialanalysis.ai/models/ernie-5-5-flash",
+    beat: "ranking",
+    models: ["ernie-5.5-flash-preview"],
+  },
+  {
+    id: "openai-healthcare-configurations-1124",
+    title: "OpenAI adds healthcare configurations of GPT-6.2 Astra and Sol to its API",
+    blurb:
+      "On 24 November OpenAI added healthcare model configurations to the Responses API: gpt-6.2-astra-healthcare, gpt-6.2-sol-healthcare, gpt-6-astra-healthcare and gpt-6.1-sol-healthcare. Each one pairs an existing model with healthcare instructions, and when web search is on it searches a dedicated index of medical sources. OpenAI pitches them for answering clinical questions, comparing studies and summarizing evidence with citations. Any API organization can use them without a ChatGPT for Healthcare workspace, but handling protected health information still needs a Business Associate Agreement. OpenAI says they do not replace professional medical judgment. These are configurations of models already on the board, not new models, so no scores change.",
+    date: "2026-11-24",
+    outlet: "OpenAI",
+    url: "https://developers.openai.com/api/docs/changelog",
+    beat: "release",
+    models: ["gpt-6.2-astra", "gpt-6.2-sol", "gpt-6-astra", "gpt-6.1-sol"],
+  },
+  {
+    id: "aa-intelligence-index-v5.0.2-1124",
+    title: "Artificial Analysis moves its Intelligence Index to v5.0.2 with Terminal-Bench 4.1",
+    blurb:
+      "Artificial Analysis updated its Intelligence Index to v5.0.2 on 24 November. Terminal-Bench moved to version 4.1, the same 66 tasks with updated verifiers, and FrontierCode 2.0 now runs the latest trajectory scanner. The index still combines nine evaluations. This is a point release on the v5 scale, so Ridge keeps it in the same AA v5 column, which is refreshed from AA's live board every day, and does not archive a separate board the way it did for v4.3.2. AA's own Terminal-Bench 4.1 runs are not Ridge's Vals Terminal-Bench 4.0 column.",
+    date: "2026-11-24",
+    outlet: "Artificial Analysis",
+    url: "https://artificialanalysis.ai/changelog",
+    beat: "ranking",
+    models: [],
+  },
+  {
     id: "sber-gigachat-4-weights-1126",
     title: "Sber publishes GigaChat 4 708B weights under MIT",
     blurb:
@@ -113,7 +157,7 @@ export const WIRE: WireItem[] = [
     id: "zai-glm-5.4-1123",
     title: "Z.ai unveils GLM-5.4, a loop transformer at 750B scale, with the API and weights still to come",
     blurb:
-      "Z.ai published GLM-5.4 on 23 November, its first flagship built as a loop transformer. It runs 28 layers of the GLM-5 base model twice with shared weights, converted by continued training rather than trained from scratch, at what Z.ai calls the 750B scale. Z.ai says it reaches intelligence comparable to models with 2T to 3T parameters, and admits it can get stuck in overly long \"marathon thinking\". The changes include per-token gates on each loop pass, a hybrid KV cache so the second pass costs one sliding window instead of a full cache, and reuse of the first pass's sparse attention indices. Z.ai quotes up to 200 tokens per second off-peak and 70 to 80 at peak. It is live in the GLM Coding Plan, ZCode and Z.ai Chat. The API is marked coming soon, and Z.ai plans to release the weights after safety hardening, with no date or license given. There is no list price and no score yet from Artificial Analysis, Vals, Arena+ or CursorBench, so Ridge is not adding a row. GLM-5.3 stays on the board.",
+      "Z.ai published GLM-5.4 on 23 November, its first flagship built as a loop transformer. It runs 28 layers of the GLM-5 base model twice with shared weights, converted by continued training rather than trained from scratch, at what Z.ai calls the 750B scale. Z.ai says it reaches intelligence comparable to models with 2T to 3T parameters, and admits it can get stuck in overly long \"marathon thinking\". The changes include per-token gates on each loop pass, a hybrid KV cache so the second pass costs one sliding window instead of a full cache, and reuse of the first pass's sparse attention indices. Z.ai quotes up to 200 tokens per second off-peak and 70 to 80 at peak. It is live in the GLM Coding Plan, ZCode and Z.ai Chat. The API is marked coming soon, and Z.ai plans to release the weights after safety hardening, with no date or license given. There is no list price and no score yet from Artificial Analysis, Vals, Arena+ or CursorBench, so Ridge is not adding a row. GLM-5.3 stays on the board. By 30 November Arena+ listed GLM-5.4 at 1508; the model API is still waiting on Z.ai's security assessment and the weights are not out, so Ridge is still holding the row.",
     date: "2026-11-23",
     outlet: "Z.ai",
     url: "https://z.ai/blog/glm-5.4",

@@ -1,5 +1,16 @@
 export const CHANGELOG = [
   {
+    date: "2026-11-30",
+    title: "ERNIE 5.5 Flash Preview row at AA 31; Step 5, healthcare configurations and AA v5.0.2 wires; half-week note",
+    items: [
+      "New model: Baidu ERNIE 5.5 Flash Preview (aa-ernie-5.5-flash-preview-1126). Apache 2.0 weights since 24 November; official card 280B / 14B active, 1,048,576-token context, text only. AA Intelligence Index v5.0 31 and Harvey LAB-AA 3.9 (#25 of 49). Price blank (Baidu prices in yuan; AA lists $0.28 / $1.13). Other boards blank. New lab: Baidu. Sources: https://artificialanalysis.ai/models/ernie-5-5-flash https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
+      "Wire: StepFun says HungerG is an early Step 5 (stepfun-step-5-hungerg-1130). AA lists Step 5 at 40 on Intelligence Index v5.0.2 with no public API; StepFun has given no date, price or license, so no row yet. Step 5 Preview stays at 29. Sources: https://x.com/StepFun_ai/status/2127248892739948792 https://artificialanalysis.ai/models/step-5",
+      "Correction: this morning's daily scrape briefly showed Step 5 Preview at 40 on the AA column. That was AA's new Step 5 entry, not the preview. Restored to 29, and the scrape now keeps the two apart.",
+      "Wires: OpenAI healthcare configurations of GPT-6.2 Astra and Sol in the Responses API (openai-healthcare-configurations-1124); AA Intelligence Index v5.0.2 with Terminal-Bench 4.1 (aa-intelligence-index-v5.0.2-1124). GLM-5.4 wire notes Arena+ 1508; still no API or weights, so no row.",
+      "Desk: halfweek-1130. Public-opinion ratings hold (no fresh read this pass).",
+    ],
+  },
+  {
     date: "2026-11-28",
     title: "GigaChat 4 MIT weights and d1.3-ultra Decision Index wires; daily scrape score fills",
     items: [

@@ -24,6 +24,7 @@ export const LABS: Record<Model["lab"], { name: string; short: string; color: st
   nanbeige: { name: "Nanbeige (BOSS Zhipin)", short: "Nanbeige", color: "#0E7490" },
   thinkingmachines: { name: "Thinking Machines", short: "Thinking Machines", color: "#EA580C" },
   tencent: { name: "Tencent", short: "Tencent", color: "#0052D9" },
+  baidu: { name: "Baidu", short: "Baidu", color: "#4E6EF2" },
   other: { name: "Other", short: "Other", color: "#8EA0B0" },
 };
 
@@ -1042,6 +1043,27 @@ export const MODELS: Model[] = [
     summary:
       "Open-weight native multimodal mixture of experts from inclusionAI, Ant Group's AI team, released with MIT weights on Hugging Face (inclusionAI/Ling-3.2-air). The official card lists 124 billion total parameters and 5.5 billion active per token, with text, image and video input, and says it shares its architecture with Ling-3.0-flash-VL. Hugging Face's safetensors metadata counts 127,920,654,544 parameters (127.9 billion) and marks the build as FP8. The official card does not state a context length; the checked-in config sets 262,144 tokens, and the recommended SGLang recipe uses a 256K context. Artificial Analysis's model page lists 1M tokens, which the official card does not confirm. AA lists no public API. Independent scores: AA Intelligence Index v5.0 23, Harvey LAB-AA 0.8 (#40 of 49). No Arena+, Vals Terminal-Bench, CursorBench or AA Cyber score yet. The card's AutomationBench-AA 61%, AA-Briefcase v1.1 Elo 1,340 and Terminal-Bench 4.0 27% are Ant's citations and not Ridge boards. At 124B total it is above the 20B cutoff for the /small board.",
   }),
+  m({
+    id: "ernie-5.5-flash-preview",
+    name: "ERNIE 5.5 Flash Preview",
+    shortName: "ERNIE 5.5 Flash",
+    lab: "baidu",
+    labName: "Baidu",
+    released: "2026-11-11",
+    contextTokens: 1_048_576,
+    pricing: null,
+    license: "open-weight",
+    status: "preview",
+    aliases: [
+      "ernie-5.5-flash-preview",
+      "ernie 5.5 flash preview",
+      "ernie-5-5-flash-preview",
+      "ernie-5-5-flash",
+      "ernie 5.5 flash",
+    ],
+    summary:
+      "Baidu's first post-trained model on the ERNIE 5.5 Flash Base, released on 11 November 2026 through Baidu's Qianfan API, with weights published under Apache 2.0 on 24 November (baidu/ERNIE-5.5-Flash-Preview, plus FP8 and BF16 builds). Baidu calls it an intermediate checkpoint with post-training still going. The official card lists a mixture of experts with 280 billion total parameters and 14 billion active per token, a 1,048,576-token context, and text-only input. The Base model stays under its own license, not Apache 2.0. Baidu prices the API in yuan on Qianfan, so Ridge leaves the dollar price blank; Artificial Analysis lists $0.28 / $1.13 per 1M tokens from Baidu. Independent scores: AA Intelligence Index v5.0 31 and Harvey LAB-AA 3.9 (#25 of 49). No Arena+, Vals Terminal-Bench, CursorBench, AA Cyber or AA-Robotics score yet. Baidu's own Terminal-Bench 4.0 figure of 46.5 uses Claude Code as the harness and is not Ridge's Vals column. At 280B total it is above the 20B cutoff for the /small board.",
+  }),
 ];
 
 export const BENCHMARKS: Benchmark[] = [
@@ -1240,6 +1262,7 @@ export const SCORES: Score[] = [
   s("gpt-6.2-sol", "aa-intelligence", 57, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-11-30", "best effort/variant: max"),
   s("hy4", "aa-intelligence", 35, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-11-30", "best listed row"),
   s("ling-3.2-air", "aa-intelligence", 23, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-11-30", "best listed row"),
+  s("ernie-5.5-flash-preview", "aa-intelligence", 31, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-11-30", "best listed row"),
   // AA Intelligence Index v4.3.2, archived 28 Oct 2026 when AA moved to v5.0. Frozen; never rescraped.
   s("claude-opus-5.5", "aa-intelligence-v4", 58, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-10-27", "best effort/variant: max with fallback"),
   s("claude-sonnet-5.5", "aa-intelligence-v4", 56, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-10-27", "best effort/variant: max with fallback; AA tested a pre-release build with a structured-outputs bug since fixed and plans to re-run affected evals"),
@@ -1495,6 +1518,7 @@ export const SCORES: Score[] = [
   s("gemini-4-neon", "harvey-lab-aa", 5.8, "Artificial Analysis", "https://artificialanalysis.ai/evaluations/harvey-lab-aa", "2026-11-30", "variant: xhigh; #18 of 49; 2.50 material hallucinations per task; 18.6% before the hallucination gate"),
   s("gemini-4-carbon", "harvey-lab-aa", 3.9, "Artificial Analysis", "https://artificialanalysis.ai/evaluations/harvey-lab-aa", "2026-11-30", "variant: high; #27 of 49; 2.99 material hallucinations per task; 11.9% before the hallucination gate"),
   s("ling-3.2-air", "harvey-lab-aa", 0.8, "Artificial Analysis", "https://artificialanalysis.ai/evaluations/harvey-lab-aa", "2026-11-30", "listed as Ling-3.2-air; #40 of 49; 6.95 material hallucinations per task; 8.3% before the hallucination gate"),
+  s("ernie-5.5-flash-preview", "harvey-lab-aa", 3.9, "Artificial Analysis", "https://artificialanalysis.ai/evaluations/harvey-lab-aa", "2026-11-30", "listed as ERNIE 5.5 Flash Preview; #25 of 49; 2.11 material hallucinations per task; 18.3% before the hallucination gate"),
   s("gpt-6.2-astra", "aa-robotics", 79, "Artificial Analysis", "https://x.com/ArtificialAnlys/status/2122750634210529569", "2026-11-17", "#1 of 10; AA's post gives whole numbers and its article table is not updated yet"),
   s("gpt-6.2-sol", "aa-robotics", 78, "Artificial Analysis", "https://x.com/ArtificialAnlys/status/2122750634210529569", "2026-11-17", "#2 of 10; AA's post gives whole numbers and its article table is not updated yet"),
   s("gemini-4-hydrogen", "aa-robotics", 58, "Artificial Analysis", "https://x.com/ArtificialAnlys/status/2122750643597385968", "2026-11-17", "#6 of 10; whole number from AA's 17 November chart; its article table is not updated yet"),

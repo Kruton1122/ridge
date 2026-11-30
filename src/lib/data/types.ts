@@ -17,6 +17,7 @@ export type LabId =
   | "nanbeige"
   | "thinkingmachines"
   | "tencent"
+  | "baidu"
   | "other";
 
 export type License = "proprietary" | "open-weight";

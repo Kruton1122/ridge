@@ -19,6 +19,7 @@ export const LAB_COLORS: Record<LabId, string> = {
   nanbeige: "#0E7490",
   thinkingmachines: "#EA580C",
   tencent: "#0052D9",
+  baidu: "#4E6EF2",
   other: "#8EA0B0",
 };
 

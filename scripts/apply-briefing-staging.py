@@ -95,6 +95,14 @@ SNAPSHOT_GATES = {
         "label": "Step 5 Preview",
         "labelNote": False,
     },
+    # ERNIE 5.5 Flash Preview: only rows that say ERNIE 5.5 Flash; never ERNIE 5.1 / 5.0
+    # or the 5.5 Flash Base checkpoint (see NAME_EXCLUDES).
+    "ernie-5.5-flash-preview": {
+        "pattern": r"(?i)ernie\s*[-_]?5\s*[.\-]\s*5\s*[-_ ]?flash",
+        "stale": "row not labelled ERNIE 5.5 Flash",
+        "label": "ERNIE 5.5 Flash",
+        "labelNote": False,
+    },
     # Ling-3.2-air must not take Ling-3.2-flash, Ling-3.1-flash, Ling-3.0-flash-VL
     # or LingSante-3.1-air-VL (same 124B / 5.5B class, also "air").
     "ling-3.2-air": {
@@ -116,6 +124,8 @@ NAME_EXCLUDES = {
     # Inkling 2 Mini / Small must never take each other or the variable-loop research variant.
     "inkling-2-mini": r"(?i)(\bsmall\b|varloop|variable[-_ ]?loop|tml-d24)",
     "inkling-2-small": r"(?i)(\bmini\b|varloop|variable[-_ ]?loop|tml-d24)",
+    # ERNIE 5.5 Flash Preview is not the Base checkpoint.
+    "ernie-5.5-flash-preview": r"(?i)\bbase\b",
     # Ling-3.2-air is not LingSante, not Ling-3.2-flash, and not the 3.1 / 3.0 Ling lines.
     "ling-3.2-air": r"(?i)(sante|flash|\b3\s*[.]\s*1\b|\b3\s*[.]\s*0\b)",
 }
