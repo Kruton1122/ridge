@@ -85,6 +85,16 @@ SNAPSHOT_GATES = {
     "gpt-6-astra": {"pattern": r"^(?!.*6[.\-]2)", "stale": "GPT-6.2 row", "label": "not 6.2", "labelNote": False},
     "gpt-6-sol": {"pattern": r"^(?!.*6[.\-][12])", "stale": "GPT-6.1/6.2 row", "label": "not 6.1/6.2", "labelNote": False},
     "gpt-6.1-sol": {"pattern": r"^(?!.*6[.\-]2)", "stale": "GPT-6.2 row", "label": "not 6.2", "labelNote": False},
+    # Step 5 Preview vs Step 5 (AA scored Step 5 at 40 on 30 Nov 2026, before StepFun
+    # shipped it). AA, AA Cyber and Vals label the preview "Step 5 Preview"; Arena+
+    # lists the preview as plain "Step-5" (hyphen). AA's plain "Step 5" (space) is the
+    # new model and must never land here.
+    "step-5-preview": {
+        "pattern": r"(?i)(preview|^step-5(\s|$))",
+        "stale": "row not labelled Step 5 Preview",
+        "label": "Step 5 Preview",
+        "labelNote": False,
+    },
     # Ling-3.2-air must not take Ling-3.2-flash, Ling-3.1-flash, Ling-3.0-flash-VL
     # or LingSante-3.1-air-VL (same 124B / 5.5B class, also "air").
     "ling-3.2-air": {
