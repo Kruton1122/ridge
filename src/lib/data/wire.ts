@@ -11,6 +11,28 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "amazon-ergo-weights-1201",
+    title: "Amazon releases Ergo, a 1.1T open-weights model, on Bedrock and Hugging Face",
+    blurb:
+      "Amazon Frontier Model Research published Amazon Ergo on 1 December, at re:Invent, as open weights on Hugging Face and on Amazon Bedrock. The official announcement and the Hugging Face model card describe a mixture-of-experts transformer with 1.1 trillion total parameters, 55 billion active per token, a 1,048,576-token context, and a 128K maximum output. The default repository is Amazon-FMR/Ergo, an MXFP4 build of 626 GB. Amazon also published MXFP8 at Amazon-FMR/Ergo-mxfp8 and BF16 at Amazon-FMR/Ergo-bf16. The config lists 256 routed experts with 8 active per token, plus a shared expert, 64 layers, and max_position_embeddings of 1,048,576. The weights are under the Amazon Ergo Open-Weights License, which is free and allows commercial use subject to an acceptable use policy. On Bedrock the Global cross-Region standard price is $1 per million input tokens, $0.03 cached input, and $3 per million output tokens. Amazon says Ergo runs at over 400 output tokens per second on Trainium3. The announcement and card post Amazon's own figures, including 74.2% on DeepSWE and a claim that Ergo ranks first among U.S. open-weights models on all seven coding benchmarks Amazon reports; those are vendor scores, not Ridge boards. Amazon also cites 70.0 on AutomationBench-AA as an independently run public leaderboard result; Ergo is not listed on Artificial Analysis's AutomationBench-AA page or its Intelligence Index. Vals, Arena+, CursorBench and Harvey LAB-AA have not published a score, so Ridge is not adding a row.",
+    date: "2026-12-01",
+    outlet: "Amazon",
+    url: "https://www.aboutamazon.com/amazon-ergo",
+    beat: "release",
+    models: [],
+  },
+  {
+    id: "aa-safety-index-1201",
+    title: "Artificial Analysis launches a Safety Index, with Claude Fable 5.2 first at 81",
+    blurb:
+      "Artificial Analysis launched a Safety Index on 1 December. It combines four public evaluations (FORTRESS-AA, CyberSecEval-AA, Iris Safety-AA and OR-Bench-AA) with AA-Safety-Adversarial, and measures how reliably models refuse harmful requests while still answering harmless ones, including under common adversarial techniques. The first version covers offensive cyber, CBRNE weapons, child safety and self-harm. It is not part of the Intelligence Index. On AA's live leaderboard of 27 scored models, Claude Fable 5.2 (max) leads at 81, just ahead of Claude Opus 5.5 (max). The launch article reported results for 26 of 56 models; the live page now lists 27. The Safety Index is not a Ridge board, so there is no new column.",
+    date: "2026-12-01",
+    outlet: "Artificial Analysis",
+    url: "https://artificialanalysis.ai/articles/artificial-analysis-safety-index",
+    beat: "ranking",
+    models: ["claude-fable-5.2", "claude-opus-5.5"],
+  },
+  {
     id: "stepfun-step-5-release-1130",
     title: "StepFun releases Step 5, and it joins the board at AA 40",
     blurb:
