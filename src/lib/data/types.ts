@@ -18,6 +18,7 @@ export type LabId =
   | "thinkingmachines"
   | "tencent"
   | "baidu"
+  | "amazon"
   | "other";
 
 export type License = "proprietary" | "open-weight";

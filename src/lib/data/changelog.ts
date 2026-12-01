@@ -1,6 +1,13 @@
 export const CHANGELOG = [
   {
     date: "2026-12-01",
+    title: "Amazon Ergo row at AA 38",
+    items: [
+      "New model: Amazon Ergo (amazon-ergo-weights-1201). Official announcement and Hugging Face card: 1.1T MoE, 55B active, 1,048,576-token context, 128K max output, Amazon Ergo Open-Weights License, Amazon-FMR/Ergo. Bedrock $1 / $3 per 1M tokens ($0.03 cached). AA Intelligence Index v5.0 38 (v5.0.2 page https://artificialanalysis.ai/models/amazon-ergo and https://artificialanalysis.ai/leaderboards/models; unrounded 37.91, no effort published). Other boards blank. New lab: Amazon. Matcher aliases and BOARD_WATCH added. Sources: https://www.aboutamazon.com/amazon-ergo https://huggingface.co/Amazon-FMR/Ergo https://x.com/ArtificialAnlys/status/2127880592868229498",
+    ],
+  },
+  {
+    date: "2026-12-01",
     title: "Amazon Ergo open-weights wire; AA Safety Index launch",
     items: [
       "Wire: Amazon Ergo open weights and Bedrock API (amazon-ergo-weights-1201), published 1 December at re:Invent. Official announcement and Hugging Face card: 1.1T MoE, 55B active, 1,048,576-token context, 128K max output, Amazon Ergo Open-Weights License. Default repo Amazon-FMR/Ergo (MXFP4, 626 GB), plus MXFP8 and BF16. Bedrock $1 / $3 per 1M tokens ($0.03 cached). Amazon cites 74.2% on DeepSWE and first among U.S. open-weights models on seven coding benchmarks; those are vendor scores. Amazon also cites AutomationBench-AA 70.0 as an independent public leaderboard result; Ergo is not on AA's AutomationBench-AA page or the Intelligence Index. No Vals, Arena+, CursorBench or Harvey score, so no row. Sources: https://www.aboutamazon.com/amazon-ergo https://huggingface.co/Amazon-FMR/Ergo https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/",

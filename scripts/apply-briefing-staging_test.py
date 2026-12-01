@@ -47,5 +47,30 @@ class Step5MatcherTest(unittest.TestCase):
         self.assertEqual(_id("StepFun Step 5 Preview", self.models), "step-5-preview")
 
 
+
+class AmazonErgoMatcherTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.models = mod.parse_models(CATALOG.read_text())
+
+    def test_amazon_ergo_names_go_to_the_ergo_row(self):
+        for name in (
+            "Amazon Ergo",
+            "Ergo",
+            "Amazon-FMR/Ergo",
+            "AWS Ergo",
+        ):
+            with self.subTest(name=name):
+                self.assertEqual(_id(name, self.models), "amazon-ergo")
+
+    def test_nova_names_do_not_land_on_ergo(self):
+        for name in (
+            "Nova 2.0 Pro Preview",
+            "Amazon Nova Pro",
+            "Amazon-Nova-Chat-11-10",
+        ):
+            with self.subTest(name=name):
+                self.assertNotEqual(_id(name, self.models), "amazon-ergo")
+
 if __name__ == "__main__":
     unittest.main()

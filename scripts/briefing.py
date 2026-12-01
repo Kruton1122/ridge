@@ -80,6 +80,7 @@ BOARD_WATCH = (
     "ernie-5.5-flash-preview",  # Baidu, API 2026-11-11, Apache 2.0 weights 2026-11-24; AA v5 31, Harvey 3.9; not the 5.5 Flash Base
     "inkling-2-small",     # Thinking Machines, Apache 2.0 weights; AA v5 31, Arena+ 1493, TB4 12.63; not Inkling 2 Mini or Inkling Small
     "inkling-2-mini",      # Thinking Machines, 20 Nov 2026; AA v5 20, Vals TB4 6.57; blank Arena+/CursorBench/Cyber/Harvey/Robotics; not the variable-loop variant
+    "amazon-ergo",         # Amazon, 2026-12-01; AA v5 38; blank Arena+/CursorBench/Vals/Harvey/Cyber/Robotics
 )
 
 

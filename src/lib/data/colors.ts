@@ -20,6 +20,7 @@ export const LAB_COLORS: Record<LabId, string> = {
   thinkingmachines: "#EA580C",
   tencent: "#0052D9",
   baidu: "#4E6EF2",
+  amazon: "#FF9900",
   other: "#8EA0B0",
 };
 
