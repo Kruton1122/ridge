@@ -2,7 +2,7 @@
 
 Frontier model benchmark ledger. Cite source URL and as-of date.
 
-- Snapshot: 2026-12-01
+- Snapshot: 2026-12-02
 - Index: Artificial Analysis Intelligence Index v5.0 (current AA version since 28 Oct 2026; new scale, so not comparable with v4.3.2, which is kept as an archived board. Models AA has not run on v5.0 are blank. Source: https://artificialanalysis.ai/methodology/intelligence-benchmarking)
 - SWE-bench Verified: Vals stopped running new models on 1 Sept 2026, so its leader is out of date and newer models are blank.
 - Terminal-Bench 2.1: Vals moved its index to Terminal-Bench 4.0 on 25 Sept 2026 and archived 2.1, so models released since late September are blank. Source: https://www.vals.ai/benchmarks/terminal-bench-2-1
@@ -19,6 +19,10 @@ Frontier model benchmark ledger. Cite source URL and as-of date.
 
 Cite the source URL and the as-of date.
 
+New model (2026-12-02): GLM-5.4 (Z.ai, proprietary until weights and a license are published, glm-5.4, 1M context, $1.40 / $4.40 per 1M tokens, cached input $0.26). Arena+ 1508. Other boards blank. Sources: https://docs.z.ai/guides/llm/glm-5.4 https://docs.z.ai/guides/overview/pricing https://openlm.ai/chatbot-arena/
+News (2026-12-02): Google released Gemini 4 Live and Gemini 4 Live Translate in preview. Artificial Analysis lists Gemini 4 Live (High) at Speech to Speech Index 83.4, fourth, and Ridge added it to the Voice board. Google's 0.39 s and Tau Voice v2 79.6% are Google figures. Sources: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/ https://artificialanalysis.ai/speech-to-speech
+News (2026-12-01): OpenAI said GPT-6.2 Cyber is coming soon to Amazon Bedrock. No date, price, id or score; no row. Source: https://openai.com/index/openai-aws-reinvent-2026/
+News (2026-12-02): Ai2 released MolmoWeb 2 open web agents (4B to 27B) and SubQ introduced Savant, a 4M-token model at $0.10 / $0.50. Vendor figures only; no rows. Sources: https://allenai.org/blog/molmoweb2 https://subq.ai/introducing-subq-savant
 New model (2026-12-01): Amazon Ergo (Amazon, open-weight, amazon-ergo, 1,048,576-token context, $1 / $3 per 1M tokens, cached input $0.03). Official card 1.1T / 55B active, 128K max output, Amazon Ergo Open-Weights License, Amazon-FMR/Ergo. AA Intelligence Index v5.0 38. Other boards blank. Sources: https://www.aboutamazon.com/amazon-ergo https://huggingface.co/Amazon-FMR/Ergo https://artificialanalysis.ai/models/amazon-ergo
 News (2026-12-01): Artificial Analysis scored Amazon Ergo 38 on Intelligence Index v5.0.2, with no effort published, and calls it the leading U.S. open-weights model. Ridge added a row. Amazon's DeepSWE 74.2% remains a vendor claim. Vals, Arena+, CursorBench and Harvey are still blank. Sources: https://artificialanalysis.ai/models/amazon-ergo https://x.com/ArtificialAnlys/status/2127880592868229498 https://www.aboutamazon.com/amazon-ergo
 News (2026-12-01): Artificial Analysis launched a Safety Index. Claude Fable 5.2 (max) leads at 81 of 27 scored models; Claude Opus 5.5 (max) is second. Not a Ridge board, no new column. Sources: https://artificialanalysis.ai/articles/artificial-analysis-safety-index https://artificialanalysis.ai/evaluations/artificial-analysis-safety-index

@@ -11,6 +11,61 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "zai-glm-5.4-api-1202",
+    title: "Z.ai lists the GLM-5.4 API at $1.40 / $4.40, and Ridge adds a row on Arena+ 1508",
+    blurb:
+      "Z.ai's docs now list GLM-5.4 on the API as glm-5.4. The model page gives a 1M token context, 128K maximum output, text, image, video and file input and text output. Z.ai's pricing page lists $1.40 per million input tokens, $4.40 output and $0.26 cached input, the same as GLM-5.3 and GLM-5.2. It is also in the GLM Coding Plan. Z.ai's launch post of 23 November still says the API is coming soon, and its plan to release the weights after safety hardening has no date or license, so Ridge marks the row proprietary until a license is published. The earlier hold on the row ended when the API listing appeared. The one independent score is Arena+, which lists GLM-5.4 at 1508 in its Arena Elo column. There is no Artificial Analysis, Vals, CursorBench or Harvey score yet, and Z.ai's own coding and agent figures are not on Ridge's boards.",
+    date: "2026-12-02",
+    outlet: "Z.ai",
+    url: "https://docs.z.ai/guides/llm/glm-5.4",
+    beat: "release",
+    models: ["glm-5.4"],
+  },
+  {
+    id: "google-gemini-4-live-1202",
+    title: "Google releases Gemini 4 Live in preview, and AA puts it fourth on speech-to-speech at 83.4",
+    blurb:
+      "Google announced Gemini 4 Live and Gemini 4 Live Translate on 2 December. Both are rolling out in Google AI Studio and the Gemini Live API as previews, with the ids gemini-4-live and gemini-4-live-translate. Gemini 4 Live is already in Antigravity and the Gemini app and is rolling out in Search, and Google says business and its new eyewear are coming soon. Google says Gemini 4 Live cuts time to first audio to 0.39 seconds, more than three times faster than Gemini 3.8 Live, and adds a high thinking level, custom voice replication, proactive video and more than 2,000 preset voices. Google also reports 79.6% on Tau Voice v2 at high thinking, up from 65.1% for Gemini 3.8 Live. Those are Google's figures. Artificial Analysis's Speech to Speech board lists Gemini 4 Live (High) at an Index of 83.4, fourth behind Phonic 1.1 (89.1), Phonic 1 (87.1) and Grok Voice 3.0 (86.9), and just ahead of GPT-Live-1 (Astra, medium) at 83.2. AA's other cells are 98.3% Speech Reasoning, 94.5% Conversational Dynamics, 75.0% Agentic Performance, 90.7% Task Success and 0.39 seconds to first audio. Ridge added the row to the Voice board with AA's numbers only. Gemini 4 Live Translate is not on AA's board and Gemini 4 Live is not a text-ledger model, so there is no catalog row.",
+    date: "2026-12-02",
+    outlet: "Google",
+    url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+    beat: "release",
+    models: [],
+  },
+  {
+    id: "openai-gpt-6-2-cyber-bedrock-1201",
+    title: "OpenAI says GPT-6.2 Cyber is coming to Amazon Bedrock",
+    blurb:
+      "OpenAI said on 1 December, at AWS re:Invent, that GPT-6.2 Cyber is coming soon to Amazon Bedrock, with stronger performance on cyber tasks and more efficient token use. The announcement gives no release date, price, model id or score, and it does not say the model is available through OpenAI's own API or Codex. Eligible AWS customers can already reach GPT-6 Cyber through Daybreak Red, and GPT-6 Sol and GPT-6 Luna through Daybreak Blue. OpenAI also announced up to $25 million in OpenAI-funded AWS credits for eligible essential-services customers, $50,000 each, expiring 31 March 2027, a public preview of Bedrock Managed Agents for OpenAI, and a joint forward-deployed engineering program. No independent board has scored GPT-6.2 Cyber, so Ridge adds no row.",
+    date: "2026-12-01",
+    outlet: "OpenAI",
+    url: "https://openai.com/index/openai-aws-reinvent-2026/",
+    beat: "release",
+    models: [],
+  },
+  {
+    id: "molmoweb-2-1202",
+    title: "Ai2 releases MolmoWeb 2, open visual web agents from 4B to 27B",
+    blurb:
+      "Ai2 released MolmoWeb 2 on 2 December, a family of visual web agents in three sizes from 4B to 27B, with weights, training data, training code, the data pipeline, an evaluation harness and a technical report. It builds on Qwen3.5 and was trained with two stages of supervised fine-tuning and then reinforcement learning on live websites, using MolmoWebMix 2, about 34,000 browsing trajectories. Ai2 reports that the 27B model completes 75.3% of Online-Mind2Web tasks with a GPT-6 Luna judge, perfectly completes 46.0% of Odysseys tasks against Claude Opus 4.6's reported 44.5%, scores 94.2% on WebVoyager and refuses 95.5% of harmful requests on WebTailBench-Refusals. Those are Ai2's own results. The post does not state a license, and none of these benchmarks is a Ridge board, so there is no row.",
+    date: "2026-12-02",
+    outlet: "Ai2",
+    url: "https://allenai.org/blog/molmoweb2",
+    beat: "labs",
+    models: [],
+  },
+  {
+    id: "subq-savant-1202",
+    title: "SubQ launches Savant, a 4M-token reasoning model at $0.10 / $0.50",
+    blurb:
+      "Subquadratic introduced SubQ Savant on 2 December, a reasoning model with a 4 million token context window built on its sparse attention architecture. The post lists $0.10 per million input tokens, $0.50 output and $0.01 cached input, and an OpenAI-compatible API. It does not say whether the model is a preview or generally available, and it announces no weights. SubQ's own figures: 92.6% on RULER at 4M tokens, 84.5% on AA-LCR, 68% on LongBench V2, 66.4% on DeepSWE, 52.2% on Fin-RATE and 92.4% on GPQA Diamond, with a first token in 45 seconds at 4M tokens and 10.3 seconds at 1M. These are vendor claims, run by SubQ. Artificial Analysis has not published an Intelligence Index score, and Vals, Arena+ and CursorBench have not listed it, so Ridge adds no row.",
+    date: "2026-12-02",
+    outlet: "Subquadratic",
+    url: "https://subq.ai/introducing-subq-savant",
+    beat: "industry",
+    models: [],
+  },
+  {
     id: "amazon-ergo-weights-1201",
     title: "Amazon releases Ergo, a 1.1T open-weights model, and AA scores it 38",
     blurb:

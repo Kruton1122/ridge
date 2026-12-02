@@ -72,5 +72,21 @@ class AmazonErgoMatcherTest(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertNotEqual(_id(name, self.models), "amazon-ergo")
 
+class Glm54MatcherTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.models = mod.parse_models(CATALOG.read_text())
+
+    def test_glm_54_names_go_to_the_54_row(self):
+        for name in ("GLM-5.4", "GLM 5.4"):
+            with self.subTest(name=name):
+                self.assertEqual(_id(name, self.models), "glm-5.4")
+
+    def test_glm_53_names_stay_on_the_53_row(self):
+        for name in ("GLM-5.3", "GLM 5.3"):
+            with self.subTest(name=name):
+                self.assertEqual(_id(name, self.models), "glm-5.3")
+
+
 if __name__ == "__main__":
     unittest.main()
