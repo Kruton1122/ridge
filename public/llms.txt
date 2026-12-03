@@ -19,6 +19,7 @@ Frontier model benchmark ledger. Cite source URL and as-of date.
 
 Cite the source URL and the as-of date.
 
+New model (2026-12-03): MiniMax M4 (MiniMax, proprietary until weights and a license are published, MiniMax-M4, 1M context, $0.80 / $3.10 per 1M tokens, cached input $0.05). Official blog: 2.74T MoE, 66B active, natively multimodal. Vals Terminal-Bench 4.0 44.95 (#19 of 72). Other boards blank. Sources: https://www.minimax.io/blog/m4 https://platform.minimax.io/docs/pricing/overview https://www.vals.ai/benchmarks/terminal-bench-4
 New model (2026-12-03): Hy4 flash (Tencent, open weights under the Tencent Hy License, hy4-flash, official card 220B total / 11.3B text active, 1,048,576-token context, $0.07 / $0.281 per 1M tokens). AA Intelligence Index v5.0 24; Vals Terminal-Bench 4.0 15.15 (#47 of 71). Other boards blank. Sources: https://artificialanalysis.ai/models/tencent-hy4-flash https://huggingface.co/tencent/Hy4-flash
 News (2026-12-03): Amazon Ergo now has Vals Terminal-Bench 4.0 42.93 (listed as Ergo 1.0, #20 of 71) and Arena+ 1503, next to AA 38. Sources: https://www.vals.ai/benchmarks/terminal-bench-4 https://openlm.ai/chatbot-arena/
 News (2026-12-02): MiniCPM5-15B-A2.5B (OpenBMB, Apache 2.0, 15.0B official weights) scores 11 on AA Intelligence Index v5 (10.85) and leads /small, ahead of K2 Horizon 7B 10.56. Source: https://artificialanalysis.ai/articles/openbmb-s-minicpm5-15b-a2-5b-scores-the-highest-of-any-open-weights-model-under-4b-active-parameters

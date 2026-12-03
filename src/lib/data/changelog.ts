@@ -1,6 +1,13 @@
 export const CHANGELOG = [
   {
     date: "2026-12-03",
+    title: "MiniMax M4 row at Vals Terminal-Bench 4.0 44.95",
+    items: [
+      "New model: MiniMax M4 (minimax-m4-1203). Official blog and docs: 2.74T MoE, 66B active, 1M context, natively multimodal, API id MiniMax-M4. Official price $0.80 / $3.10 per 1M tokens, $0.05 cached input, on the API, M Plan and MiniMax Code. Weights promised after safety evaluations, no license yet, so proprietary. Vals Terminal-Bench 4.0 44.95 (listed as MiniMax-M4, Mini-SWE-agent, #19 of 72). Other boards blank. Sources: https://www.minimax.io/blog/m4 https://platform.minimax.io/docs/guides/models-intro https://platform.minimax.io/docs/pricing/overview https://www.vals.ai/benchmarks/terminal-bench-4",
+    ],
+  },
+  {
+    date: "2026-12-03",
     title: "Hy4 flash row at AA 24; Ergo on Vals and Arena+; MiniCPM5 leads /small; half-week note",
     items: [
       "New model: Tencent Hy4 flash (aa-tencent-hy4-flash-1203). Weights since 17 November under the Tencent Hy License (tencent/Hy4-flash). Official cards: 220B total, 11.3B text active plus 0.43B vision, 1,048,576-token context. Official list $0.07 / $0.281 per 1M tokens. AA Intelligence Index v5.0 24 (first published 3 December, unrounded 24.30, no effort listed) and Vals Terminal-Bench 4.0 15.15 (#47 of 71). Other boards blank. Matcher keeps Hy4 flash and full Hy4 apart. Sources: https://artificialanalysis.ai/models/tencent-hy4-flash https://huggingface.co/tencent/Hy4-flash https://www.vals.ai/benchmarks/terminal-bench-4",

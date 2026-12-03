@@ -11,6 +11,17 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "minimax-m4-1203",
+    title: "MiniMax releases M4, and Vals scores it 44.95 on Terminal-Bench 4.0",
+    blurb:
+      "MiniMax released M4 on 3 December, a natively multimodal mixture-of-experts model with 2.74 trillion total parameters, 66 billion active per token, and a 1 million token context window. It is available on MiniMax's API, M Plan and MiniMax Code, with API id MiniMax-M4. Official list price is $0.80 per million input tokens, $3.10 output and $0.05 cached input. MiniMax says it will publish the weights after internal and third-party safety evaluations, hoping to finish within the next few weeks. A GitHub repo is up with no weights yet, so Ridge marks the row proprietary until a license and weights appear. The one independent score is Vals Terminal-Bench 4.0: 44.95 with the Mini-SWE-agent harness, 19th of 72. There is no Artificial Analysis, Arena+, CursorBench or Harvey score yet.",
+    date: "2026-12-03",
+    outlet: "MiniMax",
+    url: "https://www.minimax.io/blog/m4",
+    beat: "release",
+    models: ["minimax-m4"],
+  },
+  {
     id: "aa-tencent-hy4-flash-1203",
     title: "Artificial Analysis scores Tencent's Hy4 flash at 24, and Ridge adds a row",
     blurb:

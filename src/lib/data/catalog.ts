@@ -913,6 +913,25 @@ export const MODELS: Model[] = [
     publicOpinionAsOf: "2026-10-22",
   }),
   m({
+    id: "minimax-m4",
+    name: "MiniMax M4",
+    shortName: "M4",
+    lab: "minimax",
+    labName: "MiniMax",
+    released: "2026-12-03",
+    contextTokens: 1_000_000,
+    pricing: { inputPerM: 0.8, outputPerM: 3.1 },
+    license: "proprietary",
+    status: "ga",
+    aliases: [
+      "minimax m4",
+      "minimax-m4",
+      "minimax/minimax-m4",
+    ],
+    summary:
+      "MiniMax released M4 on 3 December 2026 on its API, M Plan and MiniMax Code. Official blog and docs: a natively multimodal mixture of experts with 2.74 trillion total parameters, 66 billion active per token, and a 1 million token context. API id MiniMax-M4. Official list $0.80 / $3.10 per 1M tokens, cached input $0.05. MiniMax says it will publish the weights after internal and third-party safety evaluations, hoping to finish within the next few weeks. A GitHub repo is up (MiniMax-AI/MiniMax-M4) with no weights yet, so Ridge marks the row proprietary until weights and a license appear. Independent scores: Vals Terminal-Bench 4.0 44.95 (listed as MiniMax-M4; Mini-SWE-agent, #19 of 72). No Artificial Analysis Intelligence Index, Arena+, CursorBench, Harvey LAB-AA, AA Cyber or AA-Robotics score yet.",
+  }),
+  m({
     id: "ling-3.1-flash-1019",
     name: "Ling-3.1-flash-1019",
     shortName: "Ling 3.1 Flash",
@@ -1545,6 +1564,7 @@ export const SCORES: Score[] = [
   s("gpt-6.1-sol", "terminal-bench-4", 55.05, "Vals AI", "https://www.vals.ai/benchmarks/terminal-bench-4", "2026-12-03", "Mini-SWE-agent; #13 of 71"),
   s("claude-opus-5", "terminal-bench-4", 53.54, "Vals AI", "https://www.vals.ai/benchmarks/terminal-bench-4", "2026-12-03", "Mini-SWE-agent; #15 of 71; 1 of 198 attempts served by Opus 4.8 fallback, 53.03 counting those as failures; Vals displays 53.53 (raw 53.535)"),
   s("gpt-6-sol", "terminal-bench-4", 44.44, "Vals AI", "https://www.vals.ai/benchmarks/terminal-bench-4", "2026-12-03", "Mini-SWE-agent; #19 of 71"),
+  s("minimax-m4", "terminal-bench-4", 44.95, "Vals AI", "https://www.vals.ai/benchmarks/terminal-bench-4", "2026-12-03", "Vals lists it as MiniMax-M4; Mini-SWE-agent; #19 of 72"),
   s("claude-fable-5", "terminal-bench-4", 41.41, "Vals AI", "https://www.vals.ai/benchmarks/terminal-bench-4", "2026-12-03", "Mini-SWE-agent; #21 of 71; 42 of 198 attempts served by Opus 4.8 fallback, 33.84 counting those as failures"),
   s("glm-5.3", "terminal-bench-4", 38.89, "Vals AI", "https://www.vals.ai/benchmarks/terminal-bench-4", "2026-12-03", "Mini-SWE-agent; #24 of 71"),
   s("step-5-preview", "terminal-bench-4", 31.82, "Vals AI", "https://www.vals.ai/benchmarks/terminal-bench-4", "2026-12-03", "Mini-SWE-agent; #31 of 71"),

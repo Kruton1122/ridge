@@ -83,6 +83,7 @@ BOARD_WATCH = (
     "inkling-2-mini",      # Thinking Machines, 20 Nov 2026; AA v5 20, Vals TB4 6.57; blank Arena+/CursorBench/Cyber/Harvey/Robotics; not the variable-loop variant
     "amazon-ergo",         # Amazon, 2026-12-01; AA v5 38; blank Arena+/CursorBench/Vals/Harvey/Cyber/Robotics
     "glm-5.4",             # Z.ai, API listed 2026-12-02 ($1.40/$4.40, 1M ctx); Arena+ 1508; blank AA/Vals/CursorBench/Harvey; not GLM-5.3
+    "minimax-m4",          # MiniMax, API 2026-12-03 ($0.80/$3.10, 1M ctx); Vals TB4 44.95; blank AA/Arena+/CursorBench/Harvey; proprietary until weights; not M3.1 Flash
 )
 
 

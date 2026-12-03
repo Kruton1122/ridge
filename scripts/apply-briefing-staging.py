@@ -147,6 +147,10 @@ NAME_EXCLUDES = {
     "step-5": r"(?i)preview",
     # Hy4 flash is not Hy4 Preview or the Hy4-flash-base checkpoint.
     "hy4-flash": r"(?i)\b(preview|base)\b",
+    # MiniMax M4 is not M3.1 Flash or any M3 line.
+    "minimax-m4": r"(?i)(flash|\bm3\b|\b3\s*[.]\s*1\b)",
+    # M3.1 Flash must never take M4 board rows.
+    "minimax-m3.1-flash": r"(?i)\bm4\b",
 }
 
 

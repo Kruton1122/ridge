@@ -107,5 +107,25 @@ class Glm54MatcherTest(unittest.TestCase):
                 self.assertEqual(_id(name, self.models), "glm-5.3")
 
 
+class MiniMaxM4MatcherTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.models = mod.parse_models(CATALOG.read_text())
+
+    def test_m4_names_go_to_the_m4_row(self):
+        for name in ("MiniMax M4", "MiniMax-M4", "minimax-m4"):
+            with self.subTest(name=name):
+                self.assertEqual(_id(name, self.models), "minimax-m4")
+
+    def test_m31_flash_names_stay_on_the_flash_row(self):
+        for name in (
+            "MiniMax M3.1 Flash",
+            "MiniMax-M3.1-Flash",
+            "M3.1 Flash",
+        ):
+            with self.subTest(name=name):
+                self.assertEqual(_id(name, self.models), "minimax-m3.1-flash")
+
+
 if __name__ == "__main__":
     unittest.main()
