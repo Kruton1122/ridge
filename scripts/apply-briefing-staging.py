@@ -112,6 +112,14 @@ SNAPSHOT_GATES = {
     },
     # Ling-3.2-air must not take Ling-3.2-flash, Ling-3.1-flash, Ling-3.0-flash-VL
     # or LingSante-3.1-air-VL (same 124B / 5.5B class, also "air").
+    # Hy4 flash (row hy4-flash) only takes rows that say Hy4 flash; never full Hy4,
+    # Hy4 Preview or the flash base checkpoint (see NAME_EXCLUDES).
+    "hy4-flash": {
+        "pattern": r"(?i)hy4\s*[-_]?\s*flash",
+        "stale": "row not labelled Hy4 flash",
+        "label": "Hy4 flash",
+        "labelNote": False,
+    },
     "ling-3.2-air": {
         "pattern": r"(?i)ling\s*[-_]?3\s*[.]\s*2\s*[-_]?air",
         "stale": "row not labelled Ling-3.2-air",
@@ -137,6 +145,8 @@ NAME_EXCLUDES = {
     "ling-3.2-air": r"(?i)(sante|flash|\b3\s*[.]\s*1\b|\b3\s*[.]\s*0\b)",
     # Step 5 (GA) must never take Step 5 Preview board rows.
     "step-5": r"(?i)preview",
+    # Hy4 flash is not Hy4 Preview or the Hy4-flash-base checkpoint.
+    "hy4-flash": r"(?i)\b(preview|base)\b",
 }
 
 

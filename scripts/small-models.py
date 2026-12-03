@@ -34,6 +34,18 @@ MAX_TOTAL_B = 20.0
 # card's own size wording when it differs from the weight total.
 REGISTRY = [
     {
+        # Confirmed 2026-12-03: HF safetensors total 15,002,556,640 (BF16), Apache 2.0.
+        "id": "minicpm5-15b-a2.5b",
+        "aaSlug": "minicpm5-15b-a2-5b",
+        "lab": "OpenBMB",
+        "name": "MiniCPM5-15B-A2.5B",
+        "officialParams": 15002556640,
+        "cardNote": "MoE; AA counts 2.77B active per token",
+        "license": "Apache 2.0",
+        "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "weightsUrl": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+    },
+    {
         "id": "k2-horizon-7b",
         "aaSlug": "k2-horizon-7b",
         "lab": "Institute of Foundation Models",

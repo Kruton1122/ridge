@@ -1,5 +1,16 @@
 export const CHANGELOG = [
   {
+    date: "2026-12-03",
+    title: "Hy4 flash row at AA 24; Ergo on Vals and Arena+; MiniCPM5 leads /small; half-week note",
+    items: [
+      "New model: Tencent Hy4 flash (aa-tencent-hy4-flash-1203). Weights since 17 November under the Tencent Hy License (tencent/Hy4-flash). Official cards: 220B total, 11.3B text active plus 0.43B vision, 1,048,576-token context. Official list $0.07 / $0.281 per 1M tokens. AA Intelligence Index v5.0 24 (first published 3 December, unrounded 24.30, no effort listed) and Vals Terminal-Bench 4.0 15.15 (#47 of 71). Other boards blank. Matcher keeps Hy4 flash and full Hy4 apart. Sources: https://artificialanalysis.ai/models/tencent-hy4-flash https://huggingface.co/tencent/Hy4-flash https://www.vals.ai/benchmarks/terminal-bench-4",
+      "Amazon Ergo: Vals Terminal-Bench 4.0 42.93 (listed as Ergo 1.0, #20 of 71) and Arena+ 1503 (vals-amazon-ergo-tb4-arena-1203). Sources: https://www.vals.ai/benchmarks/terminal-bench-4 https://openlm.ai/chatbot-arena/",
+      "Small models: MiniCPM5-15B-A2.5B (OpenBMB, Apache 2.0, 15,002,556,640 official weights) joins /small and leads at 10.85, ahead of K2 Horizon 7B 10.56 (aa-minicpm5-15b-a2.5b-1202). Sources: https://artificialanalysis.ai/models/minicpm5-15b-a2-5b https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+      "Wires: Amodei's We Must Pace the Frontier, Part 2 and Anthropic's pretraining delay to January (anthropic-pace-the-frontier-part-2-1130); OpenAI's proposed limits on superintelligence (openai-people-remain-in-control-1130); OpenAI's frontier-usage study (openai-demand-for-frontier-intelligence-1202); AA-Robotics-Sim v0.1, not a Ridge board (aa-robotics-sim-1125).",
+      "Half-week note: halfweek-opinion-1203. Every public-opinion rating holds.",
+    ],
+  },
+  {
     date: "2026-12-02",
     title: "GLM-5.4 row at Arena+ 1508; Gemini 4 Live on the Voice board",
     items: [

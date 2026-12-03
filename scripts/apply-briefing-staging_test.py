@@ -72,6 +72,25 @@ class AmazonErgoMatcherTest(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertNotEqual(_id(name, self.models), "amazon-ergo")
 
+class Hy4FlashMatcherTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.models = mod.parse_models(CATALOG.read_text())
+
+    def test_flash_names_go_to_the_flash_row(self):
+        for name in ("Tencent Hy4 Flash", "Hy4 Flash", "Hy4-flash"):
+            with self.subTest(name=name):
+                self.assertEqual(_id(name, self.models), "hy4-flash")
+
+    def test_full_hy4_names_stay_on_hy4(self):
+        for name in ("Tencent Hy4", "Hy4", "Hunyuan-Hy4"):
+            with self.subTest(name=name):
+                self.assertEqual(_id(name, self.models), "hy4")
+
+    def test_vals_ergo_label_goes_to_ergo(self):
+        self.assertEqual(_id("Ergo 1.0", self.models), "amazon-ergo")
+
+
 class Glm54MatcherTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

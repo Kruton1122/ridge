@@ -11,6 +11,83 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "aa-tencent-hy4-flash-1203",
+    title: "Artificial Analysis scores Tencent's Hy4 flash at 24, and Ridge adds a row",
+    blurb:
+      "Artificial Analysis published its first Intelligence Index v5 result for Tencent Hy4 Flash on 3 December: 24, with no effort setting listed. That is about ten points below full Hy4 at 35, for a model whose official list price is $0.07 per million input tokens and $0.281 output, against $0.834 and $2.501 for Hy4. AA lists it at 220 billion total and 12 billion active parameters and puts it at the median for open-weights models above 150 billion. The weights have been on Hugging Face under the Tencent Hy License since 17 November (see tencent-hy4-flash-weights-1117), so with an official size, license, price and an independent score, Ridge now has a hy4-flash row. Vals already lists it at 15.15% on Terminal-Bench 4.0, 47th of 71, and that score goes on the row too. Arena+, CursorBench, AA Cyber, Harvey LAB-AA and AA-Robotics have no listing yet. The matcher keeps flash names off the full Hy4 row and full Hy4 names off this one.",
+    date: "2026-12-03",
+    outlet: "Artificial Analysis",
+    url: "https://artificialanalysis.ai/models/tencent-hy4-flash",
+    beat: "ranking",
+    models: ["hy4-flash", "hy4"],
+  },
+  {
+    id: "aa-minicpm5-15b-a2.5b-1202",
+    title: "OpenBMB's MiniCPM5-15B-A2.5B scores 11 on AA and takes the top of Ridge's small-model board",
+    blurb:
+      "Artificial Analysis published MiniCPM5-15B-A2.5B at 11 on Intelligence Index v5 on 2 December (10.85 unrounded) and called it the highest-scoring open-weights model with under 4 billion active parameters. OpenBMB, the lab founded by Tsinghua University's NLP group and ModelBest, built it as a 15 billion parameter mixture of experts; AA counts 2.77 billion parameters active per token, slightly more than the name suggests. AA says it beats Meta's Muse Glimmer 30B (6) with 91% fewer active parameters and uses about 84,000 output tokens per Index task, fewer than K2 Horizon 7B's 99,000. The weights have been on Hugging Face under Apache 2.0 since 18 November, and the safetensors total is 15,002,556,640 parameters, inside Ridge's 20B cutoff. On /small it replaces K2 Horizon 7B (10.56) as the leader, and Ridge's rough estimate is that a Q4 build fits a 12GB card. OpenBMB's card also claims a gold-medal score at the 2026 Chinese Mathematical Olympiad and a self-graded IMO 2026 result above the gold cutoff; those are its own claims, not a Ridge board.",
+    date: "2026-12-02",
+    outlet: "Artificial Analysis",
+    url: "https://artificialanalysis.ai/articles/openbmb-s-minicpm5-15b-a2-5b-scores-the-highest-of-any-open-weights-model-under-4b-active-parameters",
+    beat: "ranking",
+    models: [],
+  },
+  {
+    id: "vals-amazon-ergo-tb4-arena-1203",
+    title: "Amazon Ergo reaches Vals Terminal-Bench 4.0 at 42.93 and Arena+ at 1503",
+    blurb:
+      "Two more independent boards now list Amazon Ergo. Vals AI has it as Ergo 1.0 at 42.93% on Terminal-Bench 4.0 with the Mini-SWE-agent harness, 20th of 71, between GPT-6 Sol (44.44) and Claude Fable 5 (41.41). Amazon's own launch figure for the same benchmark was 46.2%, so the independent run lands a little over three points lower. Arena+ lists Amazon Ergo at 1503 in its Arena Elo column. Both scores are on Ridge's row as of 3 December, next to AA Intelligence Index v5 38. CursorBench, Harvey LAB-AA, AA Cyber and AA-Robotics still have no listing.",
+    date: "2026-12-03",
+    outlet: "Vals AI",
+    url: "https://www.vals.ai/benchmarks/terminal-bench-4",
+    beat: "ranking",
+    models: ["amazon-ergo"],
+  },
+  {
+    id: "openai-demand-for-frontier-intelligence-1202",
+    title: "OpenAI: business users send 3.5 times as many requests to frontier models as in April",
+    blurb:
+      "OpenAI Economic Research published a short study on 2 December of how ChatGPT Business and Enterprise users picked models around the GPT-5.5, GPT-5.6 and GPT-6 launches. Between 20 April and 22 November, weekly requests to large reasoning models per active business user rose 3.5 times, while all requests per user rose 1.4 times. OpenAI counts Sol-class and Astra-class models as frontier and excludes Instant and Luna models. Engineering, IT and research teams lean on frontier models most; administration and sales least. Across 19 departments, the ones where GPT-5.6 improved most over GPT-5.5 on GDPval tended to shift more of their usage to frontier models, with a correlation of 0.34. OpenAI's own reading is that benchmarks help forecast usage but miss much of what drives it. The data is OpenAI's own and covers only its customers.",
+    date: "2026-12-02",
+    outlet: "OpenAI",
+    url: "https://openai.com/index/the-demand-for-frontier-intelligence/",
+    beat: "industry",
+    models: [],
+  },
+  {
+    id: "openai-people-remain-in-control-1130",
+    title: "Altman and Brockman propose limits on how smart superintelligence can get",
+    blurb:
+      "OpenAI published \"People must remain in control of the future\" on 30 November, signed by Sam Altman, Greg Brockman and OpenAI. It proposes two principles for shared industry standards: evolving limits on how smart superintelligence becomes relative to people, loosened as safety and alignment improve, and proof of sufficient safeguards before a lab moves past each capability threshold. OpenAI names perplexity, used alongside other evaluations, as the most promising basis for those thresholds, and says the first one should be about monitorability. It also disclosed that it paused training and evaluation of its most capable models in September for safety and security work. The post sets no number, no test beyond perplexity and no enforcer, which DailyAI and others pointed out within a day. It follows chief scientist Jakub Pachocki's perplexity proposal of 22 November (openai-perplexity-and-intelligence-1122).",
+    date: "2026-11-30",
+    outlet: "OpenAI",
+    url: "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+    beat: "policy",
+    models: [],
+  },
+  {
+    id: "anthropic-pace-the-frontier-part-2-1130",
+    title: "Amodei: Anthropic delays its next pretraining run to January and proposes five rules for AI law",
+    blurb:
+      "Dario Amodei published We Must Pace the Frontier, Part 2 on 30 November. He outlines five principles for frontier AI legislation: risk assessments, testing and auditing, embedded evaluators with employee-like access, a speed limit on recursive self-improvement, and pacing the frontier. The speed limit would be a waiting period, perhaps 60 to 90 days at first, before a much more capable model may be used to improve the next one. Anthropic says it has already delayed pretraining of its next model by at least six weeks, from November to January, mainly to harden the security of its weights and improve alignment, and will extend the delay if it is not satisfied by January. It is moving over 100 more technical staff from capability teams to alignment, security, monitoring and safeguards, and as an experiment it will not use a new frontier model for capabilities research for 14 days after training. Max Tegmark called the essay a step in the right direction but not nearly enough.",
+    date: "2026-11-30",
+    outlet: "Dario Amodei",
+    url: "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+    beat: "policy",
+    models: [],
+  },
+  {
+    id: "aa-robotics-sim-1125",
+    title: "AA-Robotics-Sim: GPT-6.2 Astra leads AA's simulated humanoid test at 71.0",
+    blurb:
+      "Artificial Analysis released AA-Robotics-Sim v0.1 on 25 November, a research preview in which language models in coding-agent harnesses control a simulated Unitree G1 humanoid across ten household and light industrial tasks. Each model gets five practice episodes per task, keeps only the notes and code it wrote, and is then scored on ten new scenes. GPT-6.2 Astra (max) leads at 71.0, ahead of GPT-6.2 Sol (max) at 62.6 and Claude Fable 5.2 (max) at 57.5; Astra succeeded in 61 of 100 evaluation episodes. Every model handled warehouse navigation, but no model reliably loaded the dishwasher, with five dishes in the rack across 80 episodes, and none got a single piece of laundry into the washing machine. AA updated the article on 1 December. It is separate from AA-Robotics v0.1, the physical robot-arm test that Ridge tracks as a board, and is not a Ridge column.",
+    date: "2026-11-25",
+    outlet: "Artificial Analysis",
+    url: "https://artificialanalysis.ai/articles/aa-robotics-sim",
+    beat: "ranking",
+    models: ["gpt-6.2-astra", "gpt-6.2-sol", "claude-fable-5.2"],
+  },
+  {
     id: "zai-glm-5.4-api-1202",
     title: "Z.ai lists the GLM-5.4 API at $1.40 / $4.40, and Ridge adds a row on Arena+ 1508",
     blurb:
@@ -69,7 +146,7 @@ export const WIRE: WireItem[] = [
     id: "amazon-ergo-weights-1201",
     title: "Amazon releases Ergo, a 1.1T open-weights model, and AA scores it 38",
     blurb:
-      "Amazon Frontier Model Research published Amazon Ergo on 1 December, at re:Invent, as open weights on Hugging Face and on Amazon Bedrock. The official announcement and the Hugging Face model card describe a mixture-of-experts transformer with 1.1 trillion total parameters, 55 billion active per token, a 1,048,576-token context, and a 128K maximum output. The default repository is Amazon-FMR/Ergo, an MXFP4 build of 626 GB. Amazon also published MXFP8 at Amazon-FMR/Ergo-mxfp8 and BF16 at Amazon-FMR/Ergo-bf16. The config lists 256 routed experts with 8 active per token, plus a shared expert, 64 layers, and max_position_embeddings of 1,048,576. The weights are under the Amazon Ergo Open-Weights License, which is free and allows commercial use subject to an acceptable use policy. On Bedrock the Global cross-Region standard price is $1 per million input tokens, $0.03 cached input, and $3 per million output tokens. Amazon says Ergo runs at over 400 output tokens per second on Trainium3. The announcement and card post Amazon's own figures, including 74.2% on DeepSWE and a claim that Ergo ranks first among U.S. open-weights models on all seven coding benchmarks Amazon reports; those are vendor scores, not Ridge boards. Amazon also cites 70.0 on AutomationBench-AA as an independently run public leaderboard result. On 1 December, Artificial Analysis published Amazon Ergo at 38 on Intelligence Index v5.0.2, with no effort setting listed, and calls it the leading U.S. open-weights model, seven points above Inkling 2 Small at 31. AA's component scores, which are not Ridge columns, include Terminal-Bench 4.1 at 49%, FrontierCode 2.0 at 29%, AA-Briefcase at 1633 Elo, and AutomationBench-AA at 69% partial credit. Vals Terminal-Bench 4.0, Arena+, CursorBench, Harvey LAB-AA, AA Cyber and the Safety Index have no score. Ridge is adding a row with the AA Index score, the official context window and the official dollar price.",
+      "Amazon Frontier Model Research published Amazon Ergo on 1 December, at re:Invent, as open weights on Hugging Face and on Amazon Bedrock. The official announcement and the Hugging Face model card describe a mixture-of-experts transformer with 1.1 trillion total parameters, 55 billion active per token, a 1,048,576-token context, and a 128K maximum output. The default repository is Amazon-FMR/Ergo, an MXFP4 build of 626 GB. Amazon also published MXFP8 at Amazon-FMR/Ergo-mxfp8 and BF16 at Amazon-FMR/Ergo-bf16. The config lists 256 routed experts with 8 active per token, plus a shared expert, 64 layers, and max_position_embeddings of 1,048,576. The weights are under the Amazon Ergo Open-Weights License, which is free and allows commercial use subject to an acceptable use policy. On Bedrock the Global cross-Region standard price is $1 per million input tokens, $0.03 cached input, and $3 per million output tokens. Amazon says Ergo runs at over 400 output tokens per second on Trainium3. The announcement and card post Amazon's own figures, including 74.2% on DeepSWE and a claim that Ergo ranks first among U.S. open-weights models on all seven coding benchmarks Amazon reports; those are vendor scores, not Ridge boards. Amazon also cites 70.0 on AutomationBench-AA as an independently run public leaderboard result. On 1 December, Artificial Analysis published Amazon Ergo at 38 on Intelligence Index v5.0.2, with no effort setting listed, and calls it the leading U.S. open-weights model, seven points above Inkling 2 Small at 31. AA's component scores, which are not Ridge columns, include Terminal-Bench 4.1 at 49%, FrontierCode 2.0 at 29%, AA-Briefcase at 1633 Elo, and AutomationBench-AA at 69% partial credit. At launch, Vals Terminal-Bench 4.0, Arena+, CursorBench, Harvey LAB-AA, AA Cyber and the Safety Index had no score. Ridge is adding a row with the AA Index score, the official context window and the official dollar price. Update 3 December: Vals now lists it at 42.93 on Terminal-Bench 4.0 and Arena+ at 1503; see vals-amazon-ergo-tb4-arena-1203.",
     date: "2026-12-01",
     outlet: "Amazon",
     url: "https://www.aboutamazon.com/amazon-ergo",
@@ -433,7 +510,7 @@ export const WIRE: WireItem[] = [
     id: "tencent-hy4-flash-weights-1117",
     title: "Tencent releases Hy4 flash weights under the Tencent Hy License",
     blurb:
-      "Tencent published the weights of Hy4 flash on 17 November, late in the evening Eastern time, on Hugging Face as tencent/Hy4-flash, plus Hy4 flash-FP8 and Hy4 flash-base, and on GitHub at Tencent-Hunyuan/Hy4-flash. The official cards list 220 billion total parameters, including 63.5 billion Engram parameters, a 0.43 billion vision encoder and a 0.85 billion DFly2 drafter, with 11.3 billion text parameters active per token plus 0.43 billion for vision, and a context of 1,048,576 tokens. Hugging Face marks the instruction and FP8 repos at 220B and the base repo at 219B. Tencent's announcement still rounds the total to 224 billion with 12 billion active. The model takes text and image input and writes text. The license is the Tencent Hy License, Version 1.0, which is based on Apache 2.0 but is not Apache 2.0: large model-as-a-service businesses need a separate written license from Tencent if their yearly revenue is above $50 million or if a product has more than 100 million monthly active users. Tencent later published the full Hy4 weights; see tencent-hy4-weights-1119. Vals has since listed Hy4 flash at 15.15% on Terminal-Bench 4.0, 46th of 69. It still has no AA Intelligence Index, Arena+, AA Cyber or CursorBench score, and there is no flash row yet.",
+      "Tencent published the weights of Hy4 flash on 17 November, late in the evening Eastern time, on Hugging Face as tencent/Hy4-flash, plus Hy4 flash-FP8 and Hy4 flash-base, and on GitHub at Tencent-Hunyuan/Hy4-flash. The official cards list 220 billion total parameters, including 63.5 billion Engram parameters, a 0.43 billion vision encoder and a 0.85 billion DFly2 drafter, with 11.3 billion text parameters active per token plus 0.43 billion for vision, and a context of 1,048,576 tokens. Hugging Face marks the instruction and FP8 repos at 220B and the base repo at 219B. Tencent's announcement still rounds the total to 224 billion with 12 billion active. The model takes text and image input and writes text. The license is the Tencent Hy License, Version 1.0, which is based on Apache 2.0 but is not Apache 2.0: large model-as-a-service businesses need a separate written license from Tencent if their yearly revenue is above $50 million or if a product has more than 100 million monthly active users. Tencent later published the full Hy4 weights; see tencent-hy4-weights-1119. Vals has since listed Hy4 flash at 15.15% on Terminal-Bench 4.0, 46th of 69. It had no AA Intelligence Index, Arena+, AA Cyber or CursorBench score at the time. On 3 December AA scored it 24 and Ridge added a hy4-flash row; see aa-tencent-hy4-flash-1203.",
     date: "2026-11-17",
     outlet: "Tencent Hy",
     url: "https://huggingface.co/tencent/Hy4-flash",

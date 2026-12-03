@@ -2,7 +2,7 @@ import type { NewsItem } from "./types";
 
 export const DESK_FRESH_DAYS = 7;
 
-export function isFresh(date: string, asOf = "2026-11-30"): boolean {
+export function isFresh(date: string, asOf = "2026-12-03"): boolean {
   const a = Date.parse(`${date}T00:00:00Z`);
   const b = Date.parse(`${asOf}T00:00:00Z`);
   if (Number.isNaN(a) || Number.isNaN(b)) return false;
@@ -10,6 +10,25 @@ export function isFresh(date: string, asOf = "2026-11-30"): boolean {
 }
 
 export const NEWS: NewsItem[] = [
+  {
+    id: "halfweek-opinion-1203",
+    kind: "ranking",
+    title: "Half-week: two labs talk about brakes, and the board holds still",
+    dek: "30 November to 3 December. Anthropic pushed its next pretraining run to January and OpenAI proposed limits on superintelligence. Fable 5.2 still leads at 65. Hy4 flash joins the board, MiniCPM5 tops /small, and every rating holds.",
+    pull: "\"I love technology, and I love technological acceleration, but I love people more.\"",
+    summary: "Anthropic delayed its next pretraining run to January and asked for a legal speed limit; OpenAI proposed evolving limits on superintelligence, measured partly by perplexity. The top of AA did not move: Fable 5.2 65, GPT-6.2 Astra and Gemini 4 Neon 62. Hy4 flash gets a row at 24, Amazon Ergo adds Vals and Arena+ scores, and MiniCPM5-15B-A2.5B leads /small. Ratings hold.",
+    date: "2026-12-03",
+    sourceName: "Ridge",
+    sourceUrl: "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+    models: ["claude-fable-5.2", "gpt-6.2-astra", "gemini-4-neon", "hy4-flash", "amazon-ergo"],
+    tags: ["opinion", "ranking"],
+    body: [
+      "The biggest news of the half-week was two labs talking about brakes. On 30 November Dario Amodei published the second part of We Must Pace the Frontier, with five principles for AI law and a waiting period before a much stronger model can help build the next one. He also said Anthropic has pushed the pretraining of its next model from November to January, is moving over 100 more engineers onto alignment and security, and will extend the delay if it is not ready. A few hours later Sam Altman and Greg Brockman proposed limits on how smart superintelligence can get relative to people, measured partly by perplexity, and disclosed that OpenAI paused training of its most capable models in September. Altman wrote on X that this is not a natural position for him: he loves technological acceleration, but he loves people more.",
+      "The reaction split along familiar lines. Max Tegmark called Amodei's essay a step in the right direction but not nearly enough. Bindu Reddy's jab was that OpenAI has no good models but says AI should not be allowed to take over human agency. DailyAI noted that OpenAI named no number, no test beyond perplexity and no referee. Our view: Anthropic made the commitment that can be checked, a date and a rule, and the practical upshot for this board is that a successor to Fable 5.2 is further off than it looked a month ago. OpenAI's perplexity idea only means something if other labs publish their own curves.",
+      "The board itself held. On Artificial Analysis Intelligence Index v5, Claude Fable 5.2 leads at 65, with GPT-6.2 Astra and Gemini 4 Neon tied at 62. The movement was lower down. Tencent's Hy4 flash got its first AA score, 24, and a Ridge row. Amazon Ergo picked up Vals Terminal-Bench 4.0 at 42.93 and Arena+ at 1503, a little under Amazon's own 46.2% claim. On /small, OpenBMB's MiniCPM5-15B-A2.5B takes first at 10.85 from K2 Horizon 7B, a 15B model that should fit a 12GB card at Q4. OpenAI's own data says business users now send 3.5 times as many requests to its frontier models as they did in April.",
+      "Grok Build was still not signed in for this pass, so there was no fresh scrape of X. The cited reactions this week were about policy, not about how the headline models feel to use, so every rating holds.",
+    ],
+  },
   {
     id: "halfweek-1130",
     kind: "ranking",

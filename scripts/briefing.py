@@ -76,6 +76,7 @@ BOARD_WATCH = (
     "ling-3.2-air",        # inclusionAI, MIT weights 2026-11-23; AA v5 23; blank other boards; not Ling-3.2-flash, Ling-3.1-flash or LingSante-3.1-air-VL
     "claude-haiku-5.5",    # launched 2026-10-07; blank AA Cyber; Vals runs no TB 2.1/SWE for new models
     "hy4",                 # full Hy4; must not collide with Hy4 flash or Hy4 preview
+    "hy4-flash",           # Tencent, API 2026-11-16, weights 2026-11-17; AA v5 24 (3 Dec), Vals TB4 15.15; blank Arena+/CursorBench/Cyber/Harvey/Robotics; not full Hy4
     "nanbeige-4.3-33b",    # Nanbeige / BOSS Zhipin, Apache 2.0; AA v5 20; other boards blank
     "ernie-5.5-flash-preview",  # Baidu, API 2026-11-11, Apache 2.0 weights 2026-11-24; AA v5 31, Harvey 3.9; not the 5.5 Flash Base
     "inkling-2-small",     # Thinking Machines, Apache 2.0 weights; AA v5 31, Arena+ 1493, TB4 12.63; not Inkling 2 Mini or Inkling Small

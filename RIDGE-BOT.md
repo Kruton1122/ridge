@@ -853,3 +853,15 @@ Two new labs (`stepfun`, `xiaomi`) and two rows (`step-5-preview`, `mimo-v2.6-pr
 - MolmoWeb 2 and SubQ Savant: wires only, vendor figures labelled. SubQ post does not say preview or GA.
 - Skipped off-lane: Seed TTS 3.0, Fish Audio S3 Pro, Arena 3D leaderboard.
 - Not pushed, deployed, rebuilt or restarted. z9, scripts/__pycache__/ and *.bak-20261127 untouched. Scratch dir /tmp/ridge-dec2 was on the box, not Frank.
+
+## 2026-12-03: Half-week news pass; Hy4 flash row; Ergo Vals/Arena+ fill; MiniCPM5 on /small
+
+- Includes the 3 Dec 07:30 daily scrape (snapshot 2026-12-03, TB4 now 71 models so ranks renumbered, Ergo Arena+ 1503 new, desk isFresh, voice/small asOf). Committed with this pass, not separately.
+- New row hy4-flash (Tencent, ga, open-weight, released 2026-11-16, weights 17 Nov). AA added Tencent Hy4 Flash on 3 Dec at 24 (24.30, https://artificialanalysis.ai/models/tencent-hy4-flash, changelog 03 Dec). Vals TB4 15.15 (#47 of 71, was already in the pull as "Hy4 Flash"). Official $0.07 / $0.281 (cached $0.003) and 220B / 11.3B text active from the Nov wires. Matcher: SNAPSHOT_GATES hy4-flash requires "Hy4 flash"; NAME_EXCLUDES drops preview/base; full Hy4 already excludes flash. BOARD_WATCH and tests (Hy4FlashMatcherTest) added. Apply dry-run: no catalog changes.
+- Amazon Ergo: Vals lists it as "Ergo 1.0" (amazon/ergo-1.0), which the matcher missed. Added aliases ergo 1.0 / ergo-1.0 / amazon/ergo-1.0 and the TB4 score 42.93 (#20 of 71); summary and the 1201 wire updated (also Arena+ 1503 from the scrape). Test added.
+- /small: MiniCPM5-15B-A2.5B added to scripts/small-models.py REGISTRY (HF safetensors 15,002,556,640 BF16, Apache 2.0, AA slug minicpm5-15b-a2-5b). Regenerated small.ts: leader MiniCPM5 10.85 over K2 Horizon 7B 10.56. AA article 2 Dec counts 2.77B active.
+- Wires: aa-tencent-hy4-flash-1203, aa-minicpm5-15b-a2.5b-1202, vals-amazon-ergo-tb4-arena-1203, openai-demand-for-frontier-intelligence-1202, openai-people-remain-in-control-1130, anthropic-pace-the-frontier-part-2-1130 (darioamodei.com), aa-robotics-sim-1125 (missed on 30 Nov). tencent-hy4-flash-weights-1117 no longer says there is no row.
+- Desk halfweek-opinion-1203. Stars: all held. Grok Build on Frank still not signed in (logs/news-pass-grok-20261203.txt, same binary sha256). Reactions cited in the desk (Tegmark, Bindu Reddy, DailyAI via bigiftrue.lol / dailyai.com) are about policy, not model quality, so no star evidence.
+- Skipped: OpenAI dots to Plus worldwide and Salesforce partnership (product), PQC joint statement (not model news), Qwen-Audio-3.1-Live / Seed TTS 3.0 / Fish Audio / Dialog-Owl-1 (voice/STT, not on AA S2S), 0GM-2.0 (vendor-only), VisionPsy2, BADAS 3, Granite Docling V2, TabPFN-4, Eka-1, CodonFM, Clipstral (off-lane or no board score).
+- Checks: check:data 0 errors (1 old warning), typecheck clean, check-data.test 16/16, briefing_lab_test OK, apply-briefing-staging_test 11 OK.
+- Left untracked z9, scripts/__pycache__/ and *.bak-20261127 alone.
