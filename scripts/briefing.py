@@ -84,6 +84,7 @@ BOARD_WATCH = (
     "amazon-ergo",         # Amazon, 2026-12-01; AA v5 38; blank Arena+/CursorBench/Vals/Harvey/Cyber/Robotics
     "glm-5.4",             # Z.ai, API listed 2026-12-02 ($1.40/$4.40, 1M ctx); Arena+ 1508; blank AA/Vals/CursorBench/Harvey; not GLM-5.3
     "minimax-m4",          # MiniMax, API 2026-12-03 ($0.80/$3.10, 1M ctx); Vals TB4 44.95; blank AA/Arena+/CursorBench/Harvey; proprietary until weights; not M3.1 Flash
+    "qwen-4-35b-a3b",      # Alibaba, Apache 2.0 weights 2026-12-03; AA v5 25 xhigh; blank Arena+/Vals/CursorBench/Harvey; not Qwen4-Max or Qwen3.8
 )
 
 

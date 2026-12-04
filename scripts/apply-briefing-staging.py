@@ -151,6 +151,10 @@ NAME_EXCLUDES = {
     "minimax-m4": r"(?i)(flash|\bm3\b|\b3\s*[.]\s*1\b)",
     # M3.1 Flash must never take M4 board rows.
     "minimax-m3.1-flash": r"(?i)\bm4\b",
+    # Qwen4-Max must never take the 35B-A3B open-weights row.
+    "qwen-4-max": r"(?i)(35\s*b|\ba3b\b)",
+    # Qwen4-35B-A3B is not Qwen4-Max or the Qwen3.8 line.
+    "qwen-4-35b-a3b": r"(?i)(\bmax\b|3\s*[.]\s*8)",
 }
 
 

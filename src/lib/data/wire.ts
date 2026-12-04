@@ -11,6 +11,39 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "alibaba-qwen4-35b-a3b-1203",
+    title: "Alibaba releases Qwen4-35B-A3B under Apache 2.0, and AA scores it 25",
+    blurb:
+      "Alibaba released Qwen4-35B-A3B on 3 December as open weights under Apache 2.0, the first small open model in the Qwen4 family. The official card describes a native multimodal mixture of experts with 35B total and 3B active parameters, plus a 20B n-gram embedding and a 2B MTP module, with text, image and video input, text output, and a 1,048,576-token context. Hugging Face safetensors total 56,823,261,843. The API id is qwen4-35b-a3b. Qwen Cloud lists $0.06 per million input tokens, $0.36 output and $0.003 for implicit cache and explicit cache reads. Artificial Analysis scores it 25 on Intelligence Index v5 at xhigh (24.71 unrounded), and calls it the most intelligent model under 150B parameters, 5 points ahead of Inkling 2 Mini, Nanbeige4.3-33B and Qwen3.8 27B, which all score 20. AA also reports $0.55 per Index task and 1,486 Elo on AA-Briefcase; those are AA's figures and not Ridge columns. There is no Arena+, Vals, CursorBench or Harvey score yet, so those cells stay blank. The model is above the 20B cutoff for Ridge's small-model board.",
+    date: "2026-12-03",
+    outlet: "Alibaba",
+    url: "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    beat: "release",
+    models: ["qwen-4-35b-a3b"],
+  },
+  {
+    id: "aa-copilot-fusion-cai-1204",
+    title: "Copilot Fusion in GitHub Copilot CLI takes first on AA's Coding Agent Index at 60",
+    blurb:
+      "Artificial Analysis now lists Copilot Fusion (max) in the GitHub Copilot CLI first on Coding Agent Index v2.1 at 60 (60.14 unrounded), at $4.13 per task. That is one point ahead of Gemini 4 Neon in Antigravity CLI at xhigh (59; 58.64 unrounded, $6.86) and two points ahead of Claude Code with Claude Fable 5.2 at xhigh (58; 58.47 unrounded) and Devin Fusion with Claude Opus 5.5 (max) plus GPT-6 Luna (high) at 58. AA's components for Fusion are 46% on FrontierCode 2.0, 63% on SWE-Atlas-QnA-AA and 71% on Terminal-Bench 4.1. AA says Fusion routes across Anthropic and OpenAI models. Ridge does not carry a Coding Agent board, so these figures stay in the wire. AA's Terminal-Bench 4.1 run is not Vals Terminal-Bench 4.0, so no Ridge TB cell changes.",
+    date: "2026-12-04",
+    outlet: "Artificial Analysis",
+    url: "https://artificialanalysis.ai/agents/coding-agents",
+    beat: "ranking",
+    models: ["gemini-4-neon", "claude-fable-5.2", "claude-opus-5.5"],
+  },
+  {
+    id: "vals-cua-bench-work-1204",
+    title: "Vals launches CUA-Bench Work, and Claude Opus 5.5 leads at 43.59",
+    blurb:
+      "Vals AI launched CUA-Bench Work on 4 December, a computer-use benchmark of professional desktop work through the screen, keyboard and mouse. On the live board, Claude Opus 5.5 is first at 43.59, ahead of Gemini 4 Carbon at 30.00 and Gemini 4 Neon at 27.50. Vals says 20 of the 40 tasks have no pass from any model. The launch post rounded the leader to 43.6%. This is not a Ridge board, and no catalog column is being added.",
+    date: "2026-12-04",
+    outlet: "Vals AI",
+    url: "https://www.vals.ai/benchmarks/cua_work",
+    beat: "ranking",
+    models: ["claude-opus-5.5", "gemini-4-carbon", "gemini-4-neon"],
+  },
+  {
     id: "minimax-m4-1203",
     title: "MiniMax releases M4, and Vals scores it 44.95 on Terminal-Bench 4.0",
     blurb:

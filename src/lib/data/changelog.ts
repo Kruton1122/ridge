@@ -1,5 +1,14 @@
 export const CHANGELOG = [
   {
+    date: "2026-12-04",
+    title: "Qwen4-35B-A3B row at AA 25; Copilot Fusion leads Coding Agent Index; Vals CUA-Bench Work",
+    items: [
+      "New model: Qwen4-35B-A3B (alibaba-qwen4-35b-a3b-1203). Apache 2.0 weights, Qwen/Qwen4-35B-A3B. Official card: 35B total / 3B active MoE, plus 20B n-gram embedding and 2B MTP; HF safetensors 56,823,261,843; 1,048,576-token context; text, image and video in, text out. Qwen Cloud $0.06 / $0.36 per 1M tokens, $0.003 cache. AA Intelligence Index v5.0 25 at xhigh (24.71 unrounded). Other boards blank. Above the 20B /small cutoff. Sources: https://huggingface.co/Qwen/Qwen4-35B-A3B https://www.qwencloud.com/models/qwen4-35b-a3b https://artificialanalysis.ai/models/qwen4-35b-a3b https://x.com/Alibaba_Qwen/status/2128672205282435077 https://x.com/ArtificialAnlys/status/2128682939198374000",
+      "Wire: Copilot Fusion (max) in GitHub Copilot CLI first on AA Coding Agent Index v2.1 at 60 (aa-copilot-fusion-cai-1204). Neon in Antigravity CLI 59, Fable 5.2 in Claude Code 58. Not a Ridge board. Source: https://artificialanalysis.ai/agents/coding-agents",
+      "Wire: Vals CUA-Bench Work launch (vals-cua-bench-work-1204). Claude Opus 5.5 leads at 43.59; 20 of 40 tasks have no pass from any model. Not a Ridge board, no new column. Source: https://www.vals.ai/benchmarks/cua_work",
+    ],
+  },
+  {
     date: "2026-12-03",
     title: "MiniMax M4 row at Vals Terminal-Bench 4.0 44.95",
     items: [

@@ -127,5 +127,30 @@ class MiniMaxM4MatcherTest(unittest.TestCase):
                 self.assertEqual(_id(name, self.models), "minimax-m3.1-flash")
 
 
+class Qwen435bMatcherTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.models = mod.parse_models(CATALOG.read_text())
+
+    def test_qwen4_35b_names_go_to_the_35b_row(self):
+        for name in (
+            "Qwen4-35B-A3B",
+            "Qwen4 35B A3B",
+            "Qwen4 35B A3B (xhigh)",
+        ):
+            with self.subTest(name=name):
+                self.assertEqual(_id(name, self.models), "qwen-4-35b-a3b")
+
+    def test_qwen4_max_names_stay_on_the_max_row(self):
+        for name in ("Qwen4-Max", "Qwen 4 Max", "Qwen4 Max"):
+            with self.subTest(name=name):
+                self.assertEqual(_id(name, self.models), "qwen-4-max")
+
+    def test_qwen38_max_names_stay_on_the_38_row(self):
+        for name in ("Qwen 3.8 Max", "Qwen3.8-Max"):
+            with self.subTest(name=name):
+                self.assertEqual(_id(name, self.models), "qwen-3.8-max")
+
+
 if __name__ == "__main__":
     unittest.main()
