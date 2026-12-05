@@ -11,6 +11,17 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "aa-minimax-m4-1204",
+    title: "Artificial Analysis scores MiniMax M4 at 47, level with Kimi K3.1 Pro at less than half the cost per task",
+    blurb:
+      "Artificial Analysis published MiniMax M4 on Intelligence Index v5.0.2 on 4 December: 47 at max effort (46.70 unrounded), 41st of 99, tying the rounded score of Kimi K3.1 Pro. M4 costs $1.74 per Index task, against $3.68 for Kimi. The official list remains $0.80 / $3.10 per million tokens, with cached input at $0.05. AA describes a 2.74T mixture of experts with 66B active per token, closed weights at launch, with a weights release planned after safety evaluations. Ridge already had a row from 3 December with Vals Terminal-Bench 4.0 at 44.95; the AA score now fills the Intelligence Index cell. AA's Terminal-Bench 4.1 figure of 56% is a component of the Index, not the Vals Terminal-Bench 4.0 column. AA-Omniscience is not a Ridge column. Arena+, CursorBench, Harvey LAB-AA, AA Cyber and AA-Robotics are still blank.",
+    date: "2026-12-04",
+    outlet: "Artificial Analysis",
+    url: "https://artificialanalysis.ai/models/minimax-m4",
+    beat: "ranking",
+    models: ["minimax-m4", "kimi-k3.1-pro"],
+  },
+  {
     id: "alibaba-qwen4-35b-a3b-1203",
     title: "Alibaba releases Qwen4-35B-A3B under Apache 2.0, and AA scores it 25",
     blurb:
@@ -47,7 +58,7 @@ export const WIRE: WireItem[] = [
     id: "minimax-m4-1203",
     title: "MiniMax releases M4, and Vals scores it 44.95 on Terminal-Bench 4.0",
     blurb:
-      "MiniMax released M4 on 3 December, a natively multimodal mixture-of-experts model with 2.74 trillion total parameters, 66 billion active per token, and a 1 million token context window. It is available on MiniMax's API, M Plan and MiniMax Code, with API id MiniMax-M4. Official list price is $0.80 per million input tokens, $3.10 output and $0.05 cached input. MiniMax says it will publish the weights after internal and third-party safety evaluations, hoping to finish within the next few weeks. A GitHub repo is up with no weights yet, so Ridge marks the row proprietary until a license and weights appear. The one independent score is Vals Terminal-Bench 4.0: 44.95 with the Mini-SWE-agent harness, 19th of 72. There is no Artificial Analysis, Arena+, CursorBench or Harvey score yet.",
+      "MiniMax released M4 on 3 December, a natively multimodal mixture-of-experts model with 2.74 trillion total parameters, 66 billion active per token, and a 1 million token context window. It is available on MiniMax's API, M Plan and MiniMax Code, with API id MiniMax-M4. Official list price is $0.80 per million input tokens, $3.10 output and $0.05 cached input. MiniMax says it will publish the weights after internal and third-party safety evaluations, hoping to finish within the next few weeks. A GitHub repo is up with no weights yet, so Ridge marks the row proprietary until a license and weights appear. The first independent score was Vals Terminal-Bench 4.0: 44.95 with the Mini-SWE-agent harness, 19th of 72. Artificial Analysis later scored it 47 on Intelligence Index v5 at max; see aa-minimax-m4-1204. Arena+, CursorBench and Harvey are still blank.",
     date: "2026-12-03",
     outlet: "MiniMax",
     url: "https://www.minimax.io/blog/m4",

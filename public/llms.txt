@@ -2,7 +2,7 @@
 
 Frontier model benchmark ledger. Cite source URL and as-of date.
 
-- Snapshot: 2026-12-03
+- Snapshot: 2026-12-04
 - Index: Artificial Analysis Intelligence Index v5.0 (current AA version since 28 Oct 2026; new scale, so not comparable with v4.3.2, which is kept as an archived board. Models AA has not run on v5.0 are blank. Source: https://artificialanalysis.ai/methodology/intelligence-benchmarking)
 - SWE-bench Verified: Vals stopped running new models on 1 Sept 2026, so its leader is out of date and newer models are blank.
 - Terminal-Bench 2.1: Vals moved its index to Terminal-Bench 4.0 on 25 Sept 2026 and archived 2.1, so models released since late September are blank. Source: https://www.vals.ai/benchmarks/terminal-bench-2-1
@@ -19,10 +19,11 @@ Frontier model benchmark ledger. Cite source URL and as-of date.
 
 Cite the source URL and the as-of date.
 
+News (2026-12-04): Artificial Analysis scores MiniMax M4 at 47 on Intelligence Index v5 (46.70 unrounded, max effort), level with Kimi K3.1 Pro, at $1.74 per Index task versus $3.68. Vals Terminal-Bench 4.0 stays 44.95. Sources: https://artificialanalysis.ai/models/minimax-m4 https://x.com/ArtificialAnlys/status/2128949346867843393
 New model (2026-12-03): Qwen4-35B-A3B (Alibaba, Apache 2.0, Qwen/Qwen4-35B-A3B, official card 35B / 3B active plus 20B n-gram and 2B MTP, 1,048,576-token context, $0.06 / $0.36 per 1M tokens, $0.003 cache). AA Intelligence Index v5.0 25 at xhigh. Other boards blank. Not on /small (above the 20B cutoff). Sources: https://huggingface.co/Qwen/Qwen4-35B-A3B https://artificialanalysis.ai/models/qwen4-35b-a3b
 News (2026-12-04): Copilot Fusion (max) in GitHub Copilot CLI is first on AA Coding Agent Index v2.1 at 60, ahead of Gemini 4 Neon at 59 and Claude Fable 5.2 at 58. Not a Ridge board. Source: https://artificialanalysis.ai/agents/coding-agents
 News (2026-12-04): Vals launched CUA-Bench Work. Claude Opus 5.5 leads at 43.59; 20 of 40 tasks have no pass from any model. Not a Ridge board. Source: https://www.vals.ai/benchmarks/cua_work
-New model (2026-12-03): MiniMax M4 (MiniMax, proprietary until weights and a license are published, MiniMax-M4, 1M context, $0.80 / $3.10 per 1M tokens, cached input $0.05). Official blog: 2.74T MoE, 66B active, natively multimodal. Vals Terminal-Bench 4.0 44.95 (#19 of 72). Other boards blank. Sources: https://www.minimax.io/blog/m4 https://platform.minimax.io/docs/pricing/overview https://www.vals.ai/benchmarks/terminal-bench-4
+New model (2026-12-03): MiniMax M4 (MiniMax, proprietary until weights and a license are published, MiniMax-M4, 1M context, $0.80 / $3.10 per 1M tokens, cached input $0.05). Official blog: 2.74T MoE, 66B active, natively multimodal. AA Intelligence Index v5.0 47 at max (46.70 unrounded); Vals Terminal-Bench 4.0 44.95 (#19 of 72). Other boards blank. Sources: https://www.minimax.io/blog/m4 https://platform.minimax.io/docs/pricing/overview https://www.vals.ai/benchmarks/terminal-bench-4 https://artificialanalysis.ai/models/minimax-m4
 New model (2026-12-03): Hy4 flash (Tencent, open weights under the Tencent Hy License, hy4-flash, official card 220B total / 11.3B text active, 1,048,576-token context, $0.07 / $0.281 per 1M tokens). AA Intelligence Index v5.0 24; Vals Terminal-Bench 4.0 15.15 (#47 of 71). Other boards blank. Sources: https://artificialanalysis.ai/models/tencent-hy4-flash https://huggingface.co/tencent/Hy4-flash
 News (2026-12-03): Amazon Ergo now has Vals Terminal-Bench 4.0 42.93 (listed as Ergo 1.0, #20 of 71) and Arena+ 1503, next to AA 38. Sources: https://www.vals.ai/benchmarks/terminal-bench-4 https://openlm.ai/chatbot-arena/
 News (2026-12-02): MiniCPM5-15B-A2.5B (OpenBMB, Apache 2.0, 15.0B official weights) scores 11 on AA Intelligence Index v5 (10.85) and leads /small, ahead of K2 Horizon 7B 10.56. Source: https://artificialanalysis.ai/articles/openbmb-s-minicpm5-15b-a2-5b-scores-the-highest-of-any-open-weights-model-under-4b-active-parameters

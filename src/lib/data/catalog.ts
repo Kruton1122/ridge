@@ -1,8 +1,8 @@
 import type { Benchmark, Model, Score } from "./types";
 export { NEWS, isFresh } from "./desk";
 
-export const SNAPSHOT_DATE = "2026-12-03";
-export const SNAPSHOT_LABEL = "3 December 2026";
+export const SNAPSHOT_DATE = "2026-12-04";
+export const SNAPSHOT_LABEL = "4 December 2026";
 export const SCHEMA_VERSION = "1.1.0";
 
 export const LABS: Record<Model["lab"], { name: string; short: string; color: string }> = {
@@ -951,7 +951,7 @@ export const MODELS: Model[] = [
       "minimax/minimax-m4",
     ],
     summary:
-      "MiniMax released M4 on 3 December 2026 on its API, M Plan and MiniMax Code. Official blog and docs: a natively multimodal mixture of experts with 2.74 trillion total parameters, 66 billion active per token, and a 1 million token context. API id MiniMax-M4. Official list $0.80 / $3.10 per 1M tokens, cached input $0.05. MiniMax says it will publish the weights after internal and third-party safety evaluations, hoping to finish within the next few weeks. A GitHub repo is up (MiniMax-AI/MiniMax-M4) with no weights yet, so Ridge marks the row proprietary until weights and a license appear. Independent scores: Vals Terminal-Bench 4.0 44.95 (listed as MiniMax-M4; Mini-SWE-agent, #19 of 72). No Artificial Analysis Intelligence Index, Arena+, CursorBench, Harvey LAB-AA, AA Cyber or AA-Robotics score yet.",
+      "MiniMax released M4 on 3 December 2026 on its API, M Plan and MiniMax Code. Official blog and docs: a natively multimodal mixture of experts with 2.74 trillion total parameters, 66 billion active per token, and a 1 million token context. API id MiniMax-M4. Official list $0.80 / $3.10 per 1M tokens, cached input $0.05. MiniMax says it will publish the weights after internal and third-party safety evaluations, hoping to finish within the next few weeks. A GitHub repo is up (MiniMax-AI/MiniMax-M4) with no weights yet, so Ridge marks the row proprietary until weights and a license appear. Independent scores: AA Intelligence Index v5.0 47 at max (46.70 unrounded), level with Kimi K3.1 Pro's rounded score and 41st of 99, at $1.74 per Index task versus $3.68 for Kimi; Vals Terminal-Bench 4.0 44.95 (listed as MiniMax-M4; Mini-SWE-agent, #19 of 72). No Arena+, CursorBench, Harvey LAB-AA, AA Cyber or AA-Robotics score yet.",
   }),
   m({
     id: "ling-3.1-flash-1019",
@@ -1391,6 +1391,7 @@ export const SCORES: Score[] = [
   s("ling-3.2-air", "aa-intelligence", 23, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-03", "best listed row"),
   s("ernie-5.5-flash-preview", "aa-intelligence", 31, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-03", "best listed row"),
   s("amazon-ergo", "aa-intelligence", 38, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-03", "best listed row"),
+  s("minimax-m4", "aa-intelligence", 47, "Artificial Analysis", "https://artificialanalysis.ai/models/minimax-m4", "2026-12-04", "best effort/variant: max"),
   // AA Intelligence Index v4.3.2, archived 28 Oct 2026 when AA moved to v5.0. Frozen; never rescraped.
   s("claude-opus-5.5", "aa-intelligence-v4", 58, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-10-27", "best effort/variant: max with fallback"),
   s("claude-sonnet-5.5", "aa-intelligence-v4", 56, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-10-27", "best effort/variant: max with fallback; AA tested a pre-release build with a structured-outputs bug since fixed and plans to re-run affected evals"),

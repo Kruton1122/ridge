@@ -1,5 +1,12 @@
 export const CHANGELOG = [
   {
+    date: "2026-12-05",
+    title: "MiniMax M4 fills AA Intelligence Index at 47",
+    items: [
+      "MiniMax M4: AA Intelligence Index v5.0 47 at max (46.70 unrounded), 41st of 99, level with Kimi K3.1 Pro's rounded score, at $1.74 per Index task versus $3.68 (aa-minimax-m4-1204). Vals Terminal-Bench 4.0 stays 44.95. AA Terminal-Bench 4.1 and Omniscience stay out of Ridge columns. Sources: https://artificialanalysis.ai/models/minimax-m4 https://x.com/ArtificialAnlys/status/2128949346867843393",
+    ],
+  },
+  {
     date: "2026-12-04",
     title: "Qwen4-35B-A3B row at AA 25; Copilot Fusion leads Coding Agent Index; Vals CUA-Bench Work",
     items: [
