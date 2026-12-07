@@ -74,6 +74,7 @@ BOARD_WATCH = (
     "gpt-6.1-terra",       # OpenAI, 2026-10-26; AA Index + Vals TB4; blank Arena+/CursorBench/Cyber/Harvey
     "ling-3.1-flash-1019", # inclusionAI, MIT weights 2026-10-27; AA Index only; plain Ling-3.1-flash is NOT this row; Ling-3.2-flash is a different model
     "ling-3.2-air",        # inclusionAI, MIT weights 2026-11-23; AA v5 23; blank other boards; not Ling-3.2-flash, Ling-3.1-flash or LingSante-3.1-air-VL
+    "ling-3.2-flash",      # inclusionAI, API 2026-11-05, no weights; AA v5 33 (5 Dec); blank other boards; not Ling-3.2-air or Ling-3.1-flash-1019
     "claude-haiku-5.5",    # launched 2026-10-07; blank AA Cyber; Vals runs no TB 2.1/SWE for new models
     "hy4",                 # full Hy4; must not collide with Hy4 flash or Hy4 preview
     "hy4-flash",           # Tencent, API 2026-11-16, weights 2026-11-17; AA v5 24 (3 Dec), Vals TB4 15.15; blank Arena+/CursorBench/Cyber/Harvey/Robotics; not full Hy4
@@ -920,6 +921,8 @@ def frontier_new_in_top10(aa_top10, arena_top10, swe_top10):
         "ling 3.1 flash 1019",
         "ling-3.2-air",
         "ling 3.2 air",
+        "ling-3.2-flash",
+        "ling 3.2 flash",
         "nanbeige-4.3-33b",
         "nanbeige 4.3 33b",
         "ernie-5.5-flash-preview",

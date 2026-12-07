@@ -2,7 +2,7 @@ import type { NewsItem } from "./types";
 
 export const DESK_FRESH_DAYS = 7;
 
-export function isFresh(date: string, asOf = "2026-12-03"): boolean {
+export function isFresh(date: string, asOf = "2026-12-07"): boolean {
   const a = Date.parse(`${date}T00:00:00Z`);
   const b = Date.parse(`${asOf}T00:00:00Z`);
   if (Number.isNaN(a) || Number.isNaN(b)) return false;
@@ -10,6 +10,25 @@ export function isFresh(date: string, asOf = "2026-12-03"): boolean {
 }
 
 export const NEWS: NewsItem[] = [
+  {
+    id: "halfweek-opinion-1207",
+    kind: "ranking",
+    title: "Half-week: the labs find holes in cryptography, and the board holds still",
+    dek: "3 to 7 December. Anthropic and OpenAI say unreleased models found weaknesses in internet cryptography, DeepSeek sets limits on open weights, and Apollo and OpenAI argue over access. Fable 5.2 still leads at 65. GLM-5.4 gets an AA score and Ling-3.2-flash joins the board. Every rating holds.",
+    pull: "\"OpenAI has interpreted the full scope of our assessment to be one part of one model's training.\"",
+    summary: "Anthropic and OpenAI disclosed that unreleased models found weaknesses in internet cryptography, DeepSeek said it may withhold frontier-level open weights, and Kaplan, METR and OpenAI argued about how to measure progress and alignment. The top of AA did not move: Fable 5.2 65, GPT-6.2 Astra and Gemini 4 Neon 62. GLM-5.4 scores 42, Ling-3.2-flash joins at 33, and Gemini 4 Argon is being retired from AI Studio. Ratings hold.",
+    date: "2026-12-07",
+    sourceName: "Ridge",
+    sourceUrl: "https://www.anthropic.com/news/joint-statement-cryptography",
+    models: ["claude-fable-5.2", "gpt-6.2-astra", "gemini-4-neon", "glm-5.4", "ling-3.2-flash"],
+    tags: ["opinion", "ranking"],
+    body: [
+      "The biggest story of the half-week was not a launch. On 5 December Anthropic and OpenAI said in a joint statement that their researchers, while testing unreleased models, had separately found weaknesses in some of the cryptography that protects the internet. They say the flaws sit in the underlying math, do not touch NIST's post-quantum standards and are not an immediate public threat. Both labs are pulling their own move to post-quantum systems forward to the first half of 2027, and neither is publishing methods or timelines. Two days earlier DeepSeek published a risk policy saying it may hold back the weights of a model that reaches the frontier in cyber offense, chemical or biological risk, manipulation or loss of control, unless it can document a margin of safety.",
+      "The rest of the week was an argument about measurement. Jared Kaplan answered OpenAI's perplexity proposal by publishing Anthropic's own pretraining loss curve, and argued that loss alone is a weak brake because it misses what reinforcement learning adds and is easy to game. He also said most Claude models released this year were trained on less than 1e26 FLOPs. METR suggested OpenAI's perplexity break does not show up in capability indices because models also differ in how well they use long chains of output tokens. OpenAI said each new generation is better at noticing when it is being tested. Then came the first public fight over embedded evaluators: Apollo's Alex Meinke said OpenAI had narrowed its assessment to one part of one model's training, and Mark Chen called that a mischaracterization, saying Apollo has the lab's highest-compute RL run to date.",
+      "Our view: the cryptography statement is the most concrete capability claim either lab has made in months, and it came with no benchmark at all. That is a problem for a ledger like this one. If the most important things a model can do are found in private testing and disclosed as a joint statement, public boards will trail the real frontier. Kaplan and METR land in the same place, that no single number is enough. The Apollo dispute matters for the same reason. An embedded evaluator is worth only as much as its access, and if Apollo ends up reporting that it could not reach a conclusion, as the Nightingale memo predicts, OpenAI's case for industry-led checking gets weaker.",
+      "The board barely moved. On Artificial Analysis Intelligence Index v5, Claude Fable 5.2 still leads at 65, with GPT-6.2 Astra and Gemini 4 Neon at 62. GLM-5.4 got its first AA score, 42, and went GA on Amazon Bedrock. inclusionAI's Ling-3.2-flash scored 33 and gets a Ridge row, still without weights. Google will stop offering Gemini 4 Argon in AI Studio on 15 December and route its API calls to Carbon. Grok Build was still not signed in, so there was no fresh scrape of X, and the cited reactions this week were about safety and access, not about how the headline models feel to use. Every rating holds.",
+    ],
+  },
   {
     id: "halfweek-opinion-1203",
     kind: "ranking",

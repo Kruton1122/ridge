@@ -126,6 +126,14 @@ SNAPSHOT_GATES = {
         "label": "Ling-3.2-air",
         "labelNote": False,
     },
+    # Ling-3.2-flash (inclusionAI, 560B / 25B, no weights) only takes rows that say
+    # Ling 3.2 flash; never Ling-3.2-air, Ling-3.1-flash-1019 or LingSante.
+    "ling-3.2-flash": {
+        "pattern": r"(?i)ling\s*[-_]?3\s*[.]\s*2\s*[-_ ]?flash",
+        "stale": "row not labelled Ling-3.2-flash",
+        "label": "Ling-3.2-flash",
+        "labelNote": False,
+    },
 }
 
 NOTE_GUARDS = json.loads((Path(__file__).resolve().parent / "note-guards.json").read_text())
@@ -143,6 +151,8 @@ NAME_EXCLUDES = {
     "ernie-5.5-flash-preview": r"(?i)\bbase\b",
     # Ling-3.2-air is not LingSante, not Ling-3.2-flash, and not the 3.1 / 3.0 Ling lines.
     "ling-3.2-air": r"(?i)(sante|flash|\b3\s*[.]\s*1\b|\b3\s*[.]\s*0\b)",
+    # Ling-3.2-flash is not LingSante, not Ling-3.2-air, and not the 3.1 / 3.0 Ling lines.
+    "ling-3.2-flash": r"(?i)(sante|\bair\b|\b3\s*[.]\s*1\b|\b3\s*[.]\s*0\b|\b1019\b)",
     # Step 5 (GA) must never take Step 5 Preview board rows.
     "step-5": r"(?i)preview",
     # Hy4 flash is not Hy4 Preview or the Hy4-flash-base checkpoint.

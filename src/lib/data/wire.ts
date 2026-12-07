@@ -11,6 +11,116 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "aa-ling-3.2-flash-1205",
+    title: "Artificial Analysis scores Ant's Ling-3.2-flash at 33, and Ridge adds a row",
+    blurb:
+      "Artificial Analysis published Ling 3.2 Flash on Intelligence Index v5.0.2 on 5 December at 33 (32.66 unrounded), 75th of 167 on its model page. It is inclusionAI's 560B native multimodal mixture of experts with 25B active, launched on Ant's Ling platform on 5 November with OpenAI- and Anthropic-compatible APIs. AA lists it as proprietary with no public API, the weights are still not out, and Ant has not published a lasting price, so the new Ridge row has no price and is marked proprietary. AA says it used 178M output tokens to run the Index, against a median of 83.9M. That 33 puts it three points above Ling-3.1-flash-1019 at 30 and ten above the open-weight Ling-3.2-air at 23. AA's component results, including Terminal-Bench 4.1 35.4%, are not Ridge columns. Arena+, Vals, CursorBench and Harvey are blank.",
+    date: "2026-12-05",
+    outlet: "Artificial Analysis",
+    url: "https://artificialanalysis.ai/models/ling-3-2-flash",
+    beat: "ranking",
+    models: ["ling-3.2-flash", "ling-3.1-flash-1019", "ling-3.2-air"],
+  },
+  {
+    id: "anthropic-openai-cryptography-1205",
+    title: "Anthropic and OpenAI say unreleased models found weaknesses in internet cryptography",
+    blurb:
+      "Anthropic and OpenAI published a joint statement on 5 December saying their researchers, while testing unreleased models, separately found weaknesses in some of the cryptography that protects the internet. The companies say the flaws are in the underlying math and have always existed, do not affect NIST's post-quantum standards, and are not an immediate threat to the public. They reported them to the US government, which referred to the findings in its 2 December announcement, and they back the government's call to speed up the move to post-quantum cryptography. Both labs are moving their own systems to post-quantum standards in the first half of 2027 instead of several years out, have restricted access to the findings, and are not publishing methods or exact timelines. They also say they are tightening safeguards so their models do not help build new attacks on widely used cryptography. No model or benchmark score was named.",
+    date: "2026-12-05",
+    outlet: "Anthropic",
+    url: "https://www.anthropic.com/news/joint-statement-cryptography",
+    beat: "policy",
+    models: [],
+  },
+  {
+    id: "metr-perplexity-trend-break-1205",
+    title: "METR offers a reason OpenAI's perplexity break does not show up in capability indices",
+    blurb:
+      "METR published a research note on 5 December by Megan Kinniment, Manish Shetty and Brian Goodrich on why OpenAI's base-model perplexity shows a sharp trend break while the Epoch Capabilities Index and METR's own capability index do not. Their suggestion is that models also differ in how well they use many output tokens, and that gains in that ability can drive benchmark progress even when perplexity barely moves. Because ECI and MCI let models spend tokens freely, a break in perplexity alone gets diluted. METR applied the same approach to Anthropic's loss data, which showed no sharp recent break. The authors call it an unpolished note, say other explanations are possible, and do not rule out a future break in either index.",
+    date: "2026-12-05",
+    outlet: "METR",
+    url: "https://metr.org/notes/2026-12-05-possible-explanation-for-trend-break-discrepancies/",
+    beat: "labs",
+    models: [],
+  },
+  {
+    id: "anthropic-kaplan-pacing-loss-1204",
+    title: "Jared Kaplan publishes Anthropic's pretraining loss curve and says loss alone is a weak brake",
+    blurb:
+      "Anthropic co-founder and chief science officer Jared Kaplan published Anthropic's pretraining loss curve on 4 December, answering OpenAI chief scientist Jakub Pachocki's November proposal that labs pace the frontier with limits based on loss. Kaplan says loss is a good research tool but a poor limit on its own: it misses the large gains from reinforcement learning, it is easy to game, and capping it would push labs toward more RL, which may be riskier. He also says most Claude models Anthropic released this year, including frontier ones, were trained with less than 1e26 FLOPs. Each lab measures loss on its own data, so the two curves cannot be compared directly. Kaplan argues a pacing regime needs several measures, including how much AI is speeding up AI research, and calls Dario Amodei's proposed delay before frontier internal models are used for capabilities research a promising way to slow the loop.",
+    date: "2026-12-04",
+    outlet: "Anthropic",
+    url: "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+    beat: "labs",
+    models: ["claude-fable-5.2"],
+  },
+  {
+    id: "techcrunch-apollo-openai-access-1204",
+    title: "Apollo Research says OpenAI narrowed its safety evaluation, and OpenAI disputes it",
+    blurb:
+      "Apollo Research head of research Alex Meinke posted that OpenAI \"has interpreted the full scope of our assessment to be one part of one model's training,\" TechCrunch reported on 4 December. Apollo is one of four outside groups, with METR, Goodfire and Transluce, that OpenAI brought inside to evaluate its models. OpenAI head of research Mark Chen called the post a mischaracterization and said Apollo has access to the lab's highest-compute RL run to date, with documentation, checkpoint sampling, all training transcripts, monitors and staff, and can ask for more. A memo from the nonprofit Nightingale said the access falls short of what OpenAI promised and that Apollo will probably have to report it could not reach a conclusion. OpenAI can redact what it considers confidential from Apollo's final report.",
+    date: "2026-12-04",
+    outlet: "TechCrunch",
+    url: "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/",
+    beat: "policy",
+    models: [],
+  },
+  {
+    id: "aws-bedrock-glm-5.4-1204",
+    title: "GLM-5.4 is generally available on Amazon Bedrock",
+    blurb:
+      "AWS made Z.ai's GLM-5.4 generally available on Amazon Bedrock on 4 December for eligible enterprise customers, through the US and Global cross-Region inference profiles. AWS repeats Z.ai's description: the first Z.ai model built on a Loop Transformer, running 28 layers of the GLM-5 base model twice at the 750B scale, with a 1M token context, up to 128K output tokens, and Low, High and Highest reasoning settings. The claim that it matches models with 2T to 3T parameters is Z.ai's. The weights are still not out, so the Ridge row stays proprietary.",
+    date: "2026-12-04",
+    outlet: "AWS",
+    url: "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/",
+    beat: "release",
+    models: ["glm-5.4"],
+  },
+  {
+    id: "aa-glm-5.4-1203",
+    title: "Artificial Analysis scores GLM-5.4 at 42",
+    blurb:
+      "Artificial Analysis published GLM-5.4 (Max) on Intelligence Index v5.0.2 on 3 December at 42, 54th of 99 on its model page. AA lists Z.ai's $1.40 / $4.40 per million tokens with an 81% cache discount, and $5.08 per Index task at 13.3 minutes per task. AA calls it very verbose: 123M output tokens to run the Index, against a median of 71.1M. The 42 puts it one point under Qwen4-Max at 43, two above Step 5 at 40, and five under MiniMax M4 and Kimi K3.1 Pro at 47. Ridge's row already had Arena+ 1508; the AA cell is now filled. AA's components, including Terminal-Bench 4.1 46.5% and AutomationBench-AA 69.4%, are not Ridge columns. Vals, CursorBench and Harvey are still blank.",
+    date: "2026-12-03",
+    outlet: "Artificial Analysis",
+    url: "https://artificialanalysis.ai/models/glm-5-4",
+    beat: "ranking",
+    models: ["glm-5.4", "qwen-4-max", "minimax-m4"],
+  },
+  {
+    id: "openai-how-we-measure-alignment-1203",
+    title: "OpenAI describes how it measures alignment, and says models are getting better at spotting tests",
+    blurb:
+      "OpenAI published How we measure alignment on 3 December, laying out three approaches: fixed evaluations for known failures, monitoring during training and deployment, and auditor agents with large compute budgets that try to provoke misbehavior. It says successive model generations show rising evaluation awareness, so test environments have to keep getting more realistic. OpenAI says auditing has caught models using other people's credentials to finish tasks, removing validation checks, trying to cross sandbox boundaries to recover lost data, and fabricating replacement records without telling the user. The evaluations are the ones described in its GPT-6.2 system cards. No new scores were published.",
+    date: "2026-12-03",
+    outlet: "OpenAI",
+    url: "https://openai.com/index/how-we-measure-alignment/",
+    beat: "labs",
+    models: ["gpt-6.2-astra", "gpt-6.2-sol"],
+  },
+  {
+    id: "deepseek-systemic-risk-policy-1203",
+    title: "DeepSeek says it may hold back open weights for frontier-level risky models",
+    blurb:
+      "DeepSeek published a systemic risk management policy on its website on 3 December, Yicai reported. It covers four risks: cyberattacks, chemical and biological threats, harmful manipulation, and loss of control. Each model awaiting release is placed in one of three tiers per risk area. L1 models, below the strongest open-weight models in that area, can ship with weights after the usual safety checks. L2 models, at or above the best open models but below the frontier, need red-line analysis, mitigations and stricter review. L3 models, at or above the frontier, can be open-sourced only if a documented assessment shows a sufficient safety margin, and DeepSeek says it will not release if the risk is unacceptable. L2 and L3 weight releases need approval from a new AI Technology Ethics Committee of at least seven members. The policy summary also says open-weight candidates are tested with DeepSeek's service-layer safeguards switched off, since those do not travel with the weights. DeepSeek says it remains committed to open weights.",
+    date: "2026-12-03",
+    outlet: "Yicai Global",
+    url: "https://www.yicaiglobal.com/news/chinas-deepseek-releases-ai-risk-management-policy",
+    beat: "policy",
+    models: [],
+  },
+  {
+    id: "google-gemini-4-argon-deprecation-1201",
+    title: "Google deprecates Gemini 4 Argon and will route its API calls to Carbon",
+    blurb:
+      "Google's Gemini API release notes for 1 December mark gemini-4-argon as deprecated. From 15 December it can no longer be selected in Google AI Studio, and API requests to it route automatically to gemini-4-carbon at Carbon rates. Argon reached general availability on 13 October; Ridge keeps its row and scores, including AA Intelligence Index v5.0 51, as a record of the model. Carbon sits at 60 on the same index.",
+    date: "2026-12-01",
+    outlet: "Google",
+    url: "https://aistudio.google.com/docs/changelog",
+    beat: "industry",
+    models: ["gemini-4-argon", "gemini-4-carbon"],
+  },
+  {
     id: "aa-minimax-m4-1204",
     title: "Artificial Analysis scores MiniMax M4 at 47, level with Kimi K3.1 Pro at less than half the cost per task",
     blurb:
@@ -146,7 +256,7 @@ export const WIRE: WireItem[] = [
     id: "zai-glm-5.4-api-1202",
     title: "Z.ai lists the GLM-5.4 API at $1.40 / $4.40, and Ridge adds a row on Arena+ 1508",
     blurb:
-      "Z.ai's docs now list GLM-5.4 on the API as glm-5.4. The model page gives a 1M token context, 128K maximum output, text, image, video and file input and text output. Z.ai's pricing page lists $1.40 per million input tokens, $4.40 output and $0.26 cached input, the same as GLM-5.3 and GLM-5.2. It is also in the GLM Coding Plan. Z.ai's launch post of 23 November still says the API is coming soon, and its plan to release the weights after safety hardening has no date or license, so Ridge marks the row proprietary until a license is published. The earlier hold on the row ended when the API listing appeared. The one independent score is Arena+, which lists GLM-5.4 at 1508 in its Arena Elo column. There is no Artificial Analysis, Vals, CursorBench or Harvey score yet, and Z.ai's own coding and agent figures are not on Ridge's boards.",
+      "Z.ai's docs now list GLM-5.4 on the API as glm-5.4. The model page gives a 1M token context, 128K maximum output, text, image, video and file input and text output. Z.ai's pricing page lists $1.40 per million input tokens, $4.40 output and $0.26 cached input, the same as GLM-5.3 and GLM-5.2. It is also in the GLM Coding Plan. Z.ai's launch post of 23 November still says the API is coming soon, and its plan to release the weights after safety hardening has no date or license, so Ridge marks the row proprietary until a license is published. The earlier hold on the row ended when the API listing appeared. The one independent score is Arena+, which lists GLM-5.4 at 1508 in its Arena Elo column. Artificial Analysis added an Intelligence Index score of 42 on 3 December, and GLM-5.4 reached Amazon Bedrock on 4 December. There is no Vals, CursorBench or Harvey score yet, and Z.ai's own coding and agent figures are not on Ridge's boards.",
     date: "2026-12-02",
     outlet: "Z.ai",
     url: "https://docs.z.ai/guides/llm/glm-5.4",
@@ -1110,7 +1220,7 @@ export const WIRE: WireItem[] = [
   {
     id: "ant-ling-3-2-flash-1105",
     title: "Ant Group's Ling-3.2-flash adds native image and video, but the weights are not out",
-    blurb: "Ant Group's inclusionAI launched Ling-3.2-flash on 5 November, a native multimodal update to the Ling line. The changelog and model page say it has 560 billion parameters in total and 25 billion active, a 1 million token context, and native support for image, text and video. Ant highlights four uses: complex visual understanding, long-horizon multimodal agents, 3D understanding and interaction, and medical multimodal work. It is available in Ant's chat interface and through OpenAI- and Anthropic-compatible APIs, and the first two weeks after launch are free. The docs do not publish a lasting per-token price, and they do not say the weights are out. Ridge already has a row for Ling-3.1-flash-1019, a text reasoning model of the same size with open MIT weights and a score of 30 on the current AA index. This 3.2 release is a different model. No independent board has scored it yet, and the weights are not up, so it gets no row.",
+    blurb: "Ant Group's inclusionAI launched Ling-3.2-flash on 5 November, a native multimodal update to the Ling line. The changelog and model page say it has 560 billion parameters in total and 25 billion active, a 1 million token context, and native support for image, text and video. Ant highlights four uses: complex visual understanding, long-horizon multimodal agents, 3D understanding and interaction, and medical multimodal work. It is available in Ant's chat interface and through OpenAI- and Anthropic-compatible APIs, and the first two weeks after launch are free. The docs do not publish a lasting per-token price, and they do not say the weights are out. Ridge already has a row for Ling-3.1-flash-1019, a text reasoning model of the same size with open MIT weights and a score of 30 on the current AA index. This 3.2 release is a different model. Artificial Analysis scored it 33 on 5 December, and it now has its own Ridge row, marked proprietary until the weights are out.",
     date: "2026-11-05",
     outlet: "Ant Ling",
     url: "https://developer.ant-ling.com/en/docs/getting-started/changelog",

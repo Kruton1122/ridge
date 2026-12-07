@@ -2,7 +2,7 @@
 
 Frontier model benchmark ledger. Cite source URL and as-of date.
 
-- Snapshot: 2026-12-04
+- Snapshot: 2026-12-07
 - Index: Artificial Analysis Intelligence Index v5.0 (current AA version since 28 Oct 2026; new scale, so not comparable with v4.3.2, which is kept as an archived board. Models AA has not run on v5.0 are blank. Source: https://artificialanalysis.ai/methodology/intelligence-benchmarking)
 - SWE-bench Verified: Vals stopped running new models on 1 Sept 2026, so its leader is out of date and newer models are blank.
 - Terminal-Bench 2.1: Vals moved its index to Terminal-Bench 4.0 on 25 Sept 2026 and archived 2.1, so models released since late September are blank. Source: https://www.vals.ai/benchmarks/terminal-bench-2-1
@@ -19,6 +19,16 @@ Frontier model benchmark ledger. Cite source URL and as-of date.
 
 Cite the source URL and the as-of date.
 
+New model (2026-12-05): Ling-3.2-flash (inclusionAI, proprietary until weights ship, 560B / 25B active, 1M context, no published lasting price). AA Intelligence Index v5.0 33. Other boards blank. Sources: https://artificialanalysis.ai/models/ling-3-2-flash https://developer.ant-ling.com/en/docs/getting-started/changelog
+News (2026-12-05): Anthropic and OpenAI say researchers testing unreleased models found weaknesses in some internet cryptography; NIST post-quantum standards are not affected, and both labs are moving their systems to post-quantum by the first half of 2027. Source: https://www.anthropic.com/news/joint-statement-cryptography
+News (2026-12-05): METR note on why OpenAI's perplexity trend break does not show up in ECI or MCI. Source: https://metr.org/notes/2026-12-05-possible-explanation-for-trend-break-discrepancies/
+News (2026-12-04): Jared Kaplan publishes Anthropic's pretraining loss curve and argues loss alone is a weak pacing limit. Source: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+News (2026-12-04): Apollo Research says OpenAI narrowed its embedded safety evaluation; OpenAI's Mark Chen calls that a mischaracterization. Source: https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/
+News (2026-12-04): GLM-5.4 is generally available on Amazon Bedrock. Source: https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/
+News (2026-12-03): Artificial Analysis scores GLM-5.4 (Max) at 42 on Intelligence Index v5, $5.08 per Index task. Source: https://artificialanalysis.ai/models/glm-5-4
+News (2026-12-03): OpenAI describes how it measures alignment and reports rising evaluation awareness across model generations. Source: https://openai.com/index/how-we-measure-alignment/
+News (2026-12-03): DeepSeek's systemic risk policy says it may withhold open weights for models at the frontier in a risk domain without a documented safety margin. Source: https://www.yicaiglobal.com/news/chinas-deepseek-releases-ai-risk-management-policy
+News (2026-12-01): Google deprecated Gemini 4 Argon; from 15 December API calls route to Gemini 4 Carbon. Source: https://aistudio.google.com/docs/changelog
 News (2026-12-04): Artificial Analysis scores MiniMax M4 at 47 on Intelligence Index v5 (46.70 unrounded, max effort), level with Kimi K3.1 Pro, at $1.74 per Index task versus $3.68. Vals Terminal-Bench 4.0 stays 44.95. Sources: https://artificialanalysis.ai/models/minimax-m4 https://x.com/ArtificialAnlys/status/2128949346867843393
 New model (2026-12-03): Qwen4-35B-A3B (Alibaba, Apache 2.0, Qwen/Qwen4-35B-A3B, official card 35B / 3B active plus 20B n-gram and 2B MTP, 1,048,576-token context, $0.06 / $0.36 per 1M tokens, $0.003 cache). AA Intelligence Index v5.0 25 at xhigh. Other boards blank. Not on /small (above the 20B cutoff). Sources: https://huggingface.co/Qwen/Qwen4-35B-A3B https://artificialanalysis.ai/models/qwen4-35b-a3b
 News (2026-12-04): Copilot Fusion (max) in GitHub Copilot CLI is first on AA Coding Agent Index v2.1 at 60, ahead of Gemini 4 Neon at 59 and Claude Fable 5.2 at 58. Not a Ridge board. Source: https://artificialanalysis.ai/agents/coding-agents

@@ -1,5 +1,17 @@
 export const CHANGELOG = [
   {
+    date: "2026-12-07",
+    title: "Ling-3.2-flash row at AA 33; GLM-5.4 at AA 42; Argon deprecation; cryptography, DeepSeek and evaluator wires; half-week note",
+    items: [
+      "New model: Ling-3.2-flash (aa-ling-3.2-flash-1205). inclusionAI, launched 5 November on the Ant Ling platform with OpenAI- and Anthropic-compatible APIs. Official changelog: 560B total / 25B active, 1M context, native image, text and video input. No lasting price published and no weights, so pricing is blank and the row is proprietary. AA Intelligence Index v5.0 33 (32.66 unrounded, first published 5 December). Other boards blank. Matcher keeps it apart from Ling-3.2-air and Ling-3.1-flash-1019. Sources: https://artificialanalysis.ai/models/ling-3-2-flash https://developer.ant-ling.com/en/docs/getting-started/changelog",
+      "GLM-5.4: AA Intelligence Index v5.0 42 at max (first published 3 December, $5.08 per Index task), filled by the daily scrape (aa-glm-5.4-1203). Generally available on Amazon Bedrock since 4 December (aws-bedrock-glm-5.4-1204). Sources: https://artificialanalysis.ai/models/glm-5-4 https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/",
+      "Gemini 4 Argon: deprecated on 1 December; from 15 December it leaves Google AI Studio and API calls route to Gemini 4 Carbon (google-gemini-4-argon-deprecation-1201). Row and scores kept. Source: https://aistudio.google.com/docs/changelog",
+      "Wires: Anthropic and OpenAI joint statement on cryptography weaknesses found by unreleased models (anthropic-openai-cryptography-1205); METR note on OpenAI's perplexity trend break (metr-perplexity-trend-break-1205); Kaplan publishes Anthropic's pretraining loss curve (anthropic-kaplan-pacing-loss-1204); Apollo Research and OpenAI dispute evaluator access (techcrunch-apollo-openai-access-1204); OpenAI on how it measures alignment (openai-how-we-measure-alignment-1203); DeepSeek systemic risk policy (deepseek-systemic-risk-policy-1203).",
+      "Daily scrape: dates to 7 December. /voice refreshed to AA's current Speech to Speech values: Phonic 1.1 (High) 90.1 leads, Phonic 1 (High) 88.9, Grok Voice 3.0 85.5, Gemini 4 Live (High) 84.7. Source: https://artificialanalysis.ai/speech-to-speech",
+      "Half-week note: halfweek-opinion-1207. Every public-opinion rating holds.",
+    ],
+  },
+  {
     date: "2026-12-05",
     title: "MiniMax M4 fills AA Intelligence Index at 47",
     items: [
