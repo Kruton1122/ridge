@@ -1099,6 +1099,26 @@ export const MODELS: Model[] = [
       "Meta's smallest Muse, released 9 November 2026 on the Meta Model API (muse-ember-1.0) and Muse Code, for agent subtasks such as tool calls, coding steps, routing and extraction. $0.10 in, $0.50 out per 1M tokens, cached input $0.004. 1M token context, up to 512K output. Closed weights, parameter count not disclosed. Artificial Analysis Intelligence Index v5.0 36 at max effort, level with Claude Haiku 5.5. The list price is flat. Haiku 5.5 is $0.50 / $2.50 above 100K tokens. AA lists Ember at $0.14 per Index task. Meta says Haiku costs about $0.41 per task. Meta's own table (AutomationBench-AA 37.8%, Coding Agent Index 46, Terminal-Bench 4.0 40.9) is its claim and not a Ridge board. No Vals, Arena+, CursorBench, AA Cyber or Harvey LAB-AA score yet.",
   }),
   m({
+    id: "muse-ember-1.1",
+    name: "Muse Ember 1.1",
+    shortName: "Ember 1.1",
+    lab: "meta",
+    labName: "Meta",
+    released: "2026-12-08",
+    contextTokens: 1_000_000,
+    pricing: { inputPerM: 0.07, outputPerM: 0.35 },
+    license: "proprietary",
+    aliases: [
+      "muse ember 1.1",
+      "muse-ember-1.1",
+      "muse-ember-1-1",
+      "ember 1.1",
+      "ember-1.1",
+    ],
+    summary:
+      "Meta released Muse Ember 1.1 on 8 December 2026 as the update to Muse Ember 1.0, on Muse Code and the Meta Model API (muse-ember-1.1), and through Google Cloud, Cloudflare, Oracle, OpenCode, OpenRouter, Vercel and Box. Free through 15 December 2026 at 11:59 PM PT; after that, list $0.07 in, $0.35 out per 1M tokens, cached input $0.002, 30% below 1.0, with no long-context premium. 1M token context. Closed weights, parameter count not disclosed. Independent scores: AA Intelligence Index v5.0 41 at max (40.76 unrounded; Muse Ember 1.0 is 36), about $0.077 per Index task; Vals Terminal-Bench 4.0 45.96 with Mini-SWE-agent, #19 of 73 (Muse Ember 1.0 is 39.39). No Arena+, CursorBench, Harvey LAB-AA or AA Cyber score yet. Meta's table also lists Agent Arena Index 1,125, Arena-3D 1,690 and Vals Index 61.7, which are not Ridge columns.",
+  }),
+  m({
     id: "claude-fable-5.2",
     name: "Claude Fable 5.2",
     shortName: "Fable 5.2",
@@ -1149,7 +1169,7 @@ export const MODELS: Model[] = [
     released: "2026-11-05",
     contextTokens: 1_000_000,
     pricing: null,
-    license: "proprietary",
+    license: "open-weight",
     aliases: [
       "ling-3.2-flash",
       "ling 3.2 flash",
@@ -1157,7 +1177,7 @@ export const MODELS: Model[] = [
       "ling 3.2-flash",
     ],
     summary:
-      "Native multimodal mixture of experts from inclusionAI, Ant Group's AI team, launched on 5 November 2026 on the Ant Ling platform. The official changelog lists 560 billion total parameters and 25 billion active, a 1M token context, and native image, text and video input, with API access through OpenAI- and Anthropic-compatible endpoints and two free weeks after launch. Ant has not published a lasting per-token price, so pricing is blank. The weights are not out, so Ridge marks it proprietary; Artificial Analysis also lists it as proprietary with no public API. Independent scores: AA Intelligence Index v5.0 33 (32.66 unrounded, first published 5 December). No Arena+, Vals Terminal-Bench, CursorBench, Harvey LAB-AA, AA Cyber or AA-Robotics score yet. AA's component results, such as Terminal-Bench 4.1 35.4%, are part of the Index and are not Ridge columns. It is a different model from Ling-3.1-flash-1019 and from the open-weight Ling-3.2-air, and at 560B it is far above the /small cutoff.",
+      "Native multimodal mixture of experts from inclusionAI, Ant Group's AI team, launched on 5 November 2026 on the Ant Ling platform. The official changelog lists 560 billion total parameters and 25 billion active, a 1M token context, and native image, text and video input, with API access through OpenAI- and Anthropic-compatible endpoints and two free weeks after launch. Ant has not published a lasting per-token price, so pricing is blank. inclusionAI published the weights on Hugging Face on 7 December 2026 (inclusionAI/Ling-3.2-flash), and the model card lists the license as MIT, so Ridge marks it open-weight; Hugging Face safetensors metadata counts 572.6 billion parameters. Independent scores: AA Intelligence Index v5.0 33 (32.66 unrounded, first published 5 December). No Arena+, Vals Terminal-Bench, CursorBench, Harvey LAB-AA, AA Cyber or AA-Robotics score yet. AA's component results, such as Terminal-Bench 4.1 35.4%, are part of the Index and are not Ridge columns. It is a different model from Ling-3.1-flash-1019 and from the open-weight Ling-3.2-air, and at 560B it is far above the /small cutoff.",
   }),
   m({
     id: "ernie-5.5-flash-preview",
@@ -1382,6 +1402,7 @@ export const SCORES: Score[] = [
   s("muse-wonder", "aa-intelligence", 44, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-07", "best effort/variant: max"),
   s("step-5", "aa-intelligence", 40, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-07", "best listed row"),
   s("claude-haiku-5.5", "aa-intelligence", 37, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-07", "best effort/variant: max"),
+  s("muse-ember-1.1", "aa-intelligence", 41, "Artificial Analysis", "https://artificialanalysis.ai/models/muse-ember-1-1", "2026-12-08", "best effort/variant: max; 40.76 unrounded"),
   s("muse-ember", "aa-intelligence", 36, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-07", "best effort/variant: max"),
   s("muse-spark-1.3-max", "aa-intelligence", 37, "Artificial Analysis", "https://artificialanalysis.ai/models/muse-spark-1-3", "2026-11-09", "best effort/variant: max"),
   s("grok-4.7", "aa-intelligence", 35, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-07", "best effort/variant: xhigh"),
@@ -1641,6 +1662,7 @@ export const SCORES: Score[] = [
   s("kimi-k3.1-pro", "terminal-bench-4", 63.64, "Vals AI", "https://www.vals.ai/benchmarks/terminal-bench-4", "2026-12-07", "Mini-SWE-agent; #4 of 72"),
   s("inkling-2-small", "terminal-bench-4", 12.63, "Vals AI", "https://www.vals.ai/benchmarks/terminal-bench-4", "2026-12-07", "Mini-SWE-agent; #51 of 72"),
   s("inkling-2-mini", "terminal-bench-4", 6.57, "Vals AI", "https://www.vals.ai/benchmarks/terminal-bench-4", "2026-11-21", "Mini-SWE-agent; #57 of 70"),
+  s("muse-ember-1.1", "terminal-bench-4", 45.96, "Vals AI", "https://www.vals.ai/benchmarks/terminal-bench-4", "2026-12-08", "Vals lists it as Ember 1.1; Mini-SWE-agent; #19 of 73"),
   s("muse-ember", "terminal-bench-4", 39.39, "Vals AI", "https://www.vals.ai/benchmarks/terminal-bench-4", "2026-12-07", "Mini-SWE-agent; #23 of 72"),
   s("gpt-6.2-astra", "terminal-bench-4", 63.13, "Vals AI", "https://www.vals.ai/benchmarks/terminal-bench-4", "2026-12-07", "Mini-SWE-agent; #5 of 72"),
   s("gpt-6.2-sol", "terminal-bench-4", 60.61, "Vals AI", "https://www.vals.ai/benchmarks/terminal-bench-4", "2026-12-07", "Mini-SWE-agent; #8 of 72"),

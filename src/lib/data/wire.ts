@@ -11,6 +11,28 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "meta-muse-ember-1.1-1208",
+    title: "Meta's Muse Ember 1.1 scores 41 on AA's Intelligence Index, up from 36 for 1.0",
+    blurb:
+      "Meta released Muse Ember 1.1 on 8 December 2026, the update to Muse Ember 1.0, on Muse Code and the Meta Model API (muse-ember-1.1), and through Google Cloud, Cloudflare, Oracle, OpenCode, OpenRouter, Vercel and Box. It is free through 15 December at 11:59 PM PT. After that the list price is $0.07 in, $0.35 out per 1M tokens, with cached input at $0.002, which Meta says is 30% below 1.0, and there is no long-context premium. Artificial Analysis scores Muse Ember 1.1 (Max) at 41 on Intelligence Index v5.0.2 (40.76 unrounded), against 36 for 1.0, at about $0.077 per Index task. Vals lists it as Ember 1.1 on Terminal-Bench 4.0 at 45.96% with Mini-SWE-agent, #19 of 73, against 39.39% for Muse Ember. Ridge adds a separate row for 1.1 and keeps the 1.0 row. Arena+ does not list it. Meta's own table gives Agent Arena Index 1,125, Arena-3D 1,690 and Vals Index 61.7, which are not Ridge columns.",
+    date: "2026-12-08",
+    outlet: "Meta",
+    url: "https://research.meta.ai/blog/muse-ember-1-1",
+    beat: "release",
+    models: ["muse-ember-1.1", "muse-ember"],
+  },
+  {
+    id: "inclusionai-ling-3.2-flash-weights-1207",
+    title: "inclusionAI publishes Ling-3.2-flash weights under MIT",
+    blurb:
+      "inclusionAI, Ant Group's AI team, published the weights for Ling-3.2-flash on Hugging Face on 7 December 2026 as inclusionAI/Ling-3.2-flash. The model card lists the license as MIT and describes a native multimodal mixture of experts with 560B total parameters and 25B active, text, image and video input, and a 1M token context; Hugging Face safetensors metadata counts 572.6 billion parameters. The Ridge row, added 5 December at AA Intelligence Index v5.0 33, moves from proprietary to open-weight. Pricing stays blank because Ant has not published a lasting per-token price. The card's DeepSWE 72.1% is Ant's claim, not a Ridge board.",
+    date: "2026-12-07",
+    outlet: "Hugging Face",
+    url: "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+    beat: "release",
+    models: ["ling-3.2-flash"],
+  },
+  {
     id: "aa-ling-3.2-flash-1205",
     title: "Artificial Analysis scores Ant's Ling-3.2-flash at 33, and Ridge adds a row",
     blurb:

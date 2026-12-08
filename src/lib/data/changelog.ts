@@ -1,5 +1,13 @@
 export const CHANGELOG = [
   {
+    date: "2026-12-08",
+    title: "Muse Ember 1.1 row at AA 41 and Vals TB4 45.96; Ling-3.2-flash weights under MIT",
+    items: [
+      "New model: Muse Ember 1.1 (meta-muse-ember-1.1-1208). Meta, 8 December, API id muse-ember-1.1. Free through 15 December 11:59 PM PT, then $0.07 / $0.35 per 1M tokens, cached input $0.002. AA Intelligence Index v5.0 41 at max (40.76 unrounded). Vals Terminal-Bench 4.0 45.96, #19 of 73. Separate row from Muse Ember (1.0), which is kept. Sources: https://research.meta.ai/blog/muse-ember-1-1 https://artificialanalysis.ai/models/muse-ember-1-1 https://www.vals.ai/benchmarks/terminal-bench-4",
+      "Ling-3.2-flash: weights published on Hugging Face 7 December, model card license MIT, so the row moves from proprietary to open-weight (inclusionai-ling-3.2-flash-weights-1207). Pricing still blank. Scores unchanged: AA 33. Source: https://huggingface.co/inclusionAI/Ling-3.2-flash",
+    ],
+  },
+  {
     date: "2026-12-07",
     title: "Ling-3.2-flash row at AA 33; GLM-5.4 at AA 42; Argon deprecation; cryptography, DeepSeek and evaluator wires; half-week note",
     items: [

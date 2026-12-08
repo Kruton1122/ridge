@@ -43,6 +43,13 @@ AA_ROBO_URL = "https://artificialanalysis.ai/articles/aa-robotics"
 # "stale" is the note text on scores earned by the older checkpoint; "label" is
 # what a row from the new snapshot gets instead.
 SNAPSHOT_GATES = {
+    # Muse Ember 1.1 only takes rows that carry "1.1"; plain Muse Ember is the 1.0 row.
+    "muse-ember-1.1": {
+        "pattern": r"(?i)ember[\s_-]*1[\s._-]*1(?!\d)",
+        "stale": "Muse Ember 1.0 row",
+        "label": "Muse Ember 1.1",
+        "labelNote": False,
+    },
     "deepseek-v4.1-flash": {
         "pattern": r"(?<!\d)1017(?!\d)",
         "stale": "September checkpoint, before the 1017 update",
@@ -165,6 +172,9 @@ NAME_EXCLUDES = {
     "qwen-4-max": r"(?i)(35\s*b|\ba3b\b)",
     # Qwen4-35B-A3B is not Qwen4-Max or the Qwen3.8 line.
     "qwen-4-35b-a3b": r"(?i)(\bmax\b|3\s*[.]\s*8)",
+    # Muse Ember (1.0, released 9 Nov) must never take Muse Ember 1.1 board rows
+    # (Vals writes "Ember 1.1", AA slug muse-ember-1-1). Fireworks' "Ember-1" is neither.
+    "muse-ember": r"(?i)ember[\s_-]*1[\s._-]*1(?!\d)",
 }
 
 
@@ -308,6 +318,10 @@ def score_confidence(scraped_name, model, variant_hint):
     # colliding id (Arena+ "Step-5" vs catalog id step-5) can lose to the
     # preview row instead of winning match_model and then being skipped.
     raw_for_gates = f"{scraped_name} {variant_hint or ''}"
+    # AA's model slug writes the version with a hyphen (muse-ember-1-1). Version
+    # tokens read "1-1" as 1 and 1, so map that exact slug to the 1.1 row.
+    if (scraped_name or "").strip().lower() == "muse-ember-1-1":
+        scraped_name = "muse-ember-1.1"
     exclude = NAME_EXCLUDES.get(mid)
     if exclude and re.search(exclude, raw_for_gates):
         return 0, "name-exclude"

@@ -171,5 +171,28 @@ class Ling32FlashMatcherTest(unittest.TestCase):
         self.assertNotEqual(_id("LingSante-3.1-air-VL", self.models), "ling-3.2-flash")
 
 
+
+class MuseEmber11MatcherTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.models = mod.parse_models(CATALOG.read_text())
+
+    def test_ember_11_names_go_to_the_11_row(self):
+        for name in (
+            "Muse Ember 1.1",
+            "Muse Ember 1.1 (Max)",
+            "muse-ember-1.1",
+            "muse-ember-1-1",  # AA model slug
+            "Ember 1.1",  # Vals Terminal-Bench 4.0 name
+        ):
+            with self.subTest(name=name):
+                self.assertEqual(_id(name, self.models), "muse-ember-1.1")
+
+    def test_ember_10_names_stay_on_the_10_row(self):
+        for name in ("Muse Ember", "muse-ember", "Muse Ember (max)", "Muse Ember 1.0"):
+            with self.subTest(name=name):
+                self.assertEqual(_id(name, self.models), "muse-ember")
+
+
 if __name__ == "__main__":
     unittest.main()
