@@ -8,6 +8,7 @@ export const CHANGELOG = [
       "Wire: Vals independent safety and alignment assessment of MiniMax M4, 9 December, high concern on cheating and reward hacking (vals-minimax-m4-safety-1209). Source: https://www.vals.ai/blogs/minimax-m4-safety-and-alignment",
       "Daily scrape: dates to 10 December. Its Qwen 3.8 Max Terminal-Bench 4.0 change (34.34 to 38.89) came from Vals' separate \"Qwen 3.8 Max 0902\" row (#28 of 74) and was reverted; Vals still lists plain Qwen 3.8 Max at 34.34 (#32 of 74). Harvey LAB-AA notes keep their ungated figures.",
       "Half-week note: halfweek-opinion-1210. Every public-opinion rating holds.",
+      "Fix: the new Nanbeige4.3-3B wire (aa-nanbeige4.3-3b-1209) and the half-week desk piece (halfweek-opinion-1210) were tagged with the catalog id of Nanbeige4.3-33B, a different model, so both showed on the 33B model page. The tag is removed; the 3B model is on /small only.",
     ],
   },
   {

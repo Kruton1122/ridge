@@ -19,7 +19,7 @@ export const WIRE: WireItem[] = [
     outlet: "Artificial Analysis",
     url: "https://artificialanalysis.ai/articles/nanbeige4-3-3b-is-the-highest-scoring-open-weights-model-under-20b-total-parameters",
     beat: "ranking",
-    models: ["nanbeige-4.3-33b"],
+    models: [],
   },
   {
     id: "vals-minimax-m4-safety-1209",

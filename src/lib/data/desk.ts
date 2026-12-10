@@ -20,7 +20,7 @@ export const NEWS: NewsItem[] = [
     date: "2026-12-10",
     sourceName: "Ridge",
     sourceUrl: "https://artificialanalysis.ai/articles/nanbeige4-3-3b-is-the-highest-scoring-open-weights-model-under-20b-total-parameters",
-    models: ["nanbeige-4.3-33b", "glm-5.4", "minimax-m4", "muse-ember-1.1", "claude-fable-5.2"],
+    models: ["glm-5.4", "minimax-m4", "muse-ember-1.1", "claude-fable-5.2"],
     tags: ["opinion", "ranking"],
     body: [
       "The most interesting model of this half-week is also the smallest. Nanbeige released Nanbeige4.3-3B, a dense looped Transformer with 4.17 billion parameters, and on 9 December Artificial Analysis scored it 15 on Intelligence Index v5. That is the best AA has recorded for an open-weights model under 20 billion total parameters, ahead of MiniCPM5-15B-A2.5B at 11. It now leads Ridge's small-model board at /small. The catch is that it talks a lot: AA counted 121,000 output tokens per Index task, against 84,000 for MiniCPM. Small on disk does not mean cheap to run.",
