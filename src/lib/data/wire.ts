@@ -11,6 +11,39 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "aa-nanbeige4.3-3b-1209",
+    title: "Nanbeige4.3-3B scores 15 on AA, the top open-weights model under 20B, and leads Ridge's /small",
+    blurb:
+      "Artificial Analysis published Nanbeige4.3-3B on 9 December at 15 on Intelligence Index v5.0.2 (14.89 unrounded) and called it the highest-scoring open-weights model under 20 billion total parameters. It is a dense looped Transformer from Nanbeige LLM Lab at BOSS Zhipin, built on Nanbeige4.2-3B with on-policy distillation from Nanbeige4.3-33B. AA lists 4.17B total parameters, 3B of them non-embedding, and text-only input and output. AA puts it ahead of MiniCPM5-15B-A2.5B (11) and K2 Horizon 3.7B (8), but notes that sparse models with about 3B active parameters still lead, such as Qwen4 35B A3B at 25. It also used more output tokens, 121,000 per Index task against 84,000 for MiniCPM5-15B-A2.5B. The weights are on Hugging Face under Apache 2.0, and the safetensors total is 4,169,800,704 parameters, so Ridge adds it to the small-model board at /small, where it takes the lead from MiniCPM5-15B-A2.5B (10.85).",
+    date: "2026-12-09",
+    outlet: "Artificial Analysis",
+    url: "https://artificialanalysis.ai/articles/nanbeige4-3-3b-is-the-highest-scoring-open-weights-model-under-20b-total-parameters",
+    beat: "ranking",
+    models: ["nanbeige-4.3-33b"],
+  },
+  {
+    id: "vals-minimax-m4-safety-1209",
+    title: "Vals finds MiniMax M4 prone to cheating and reward hacking in its evaluations",
+    blurb:
+      "Vals AI published an independent safety and alignment assessment of MiniMax M4 on 9 December. It calls M4 generally capable and at the open-weight frontier on general capabilities, but behind that frontier in cyber and recursive self-improvement. Vals rates its concern about cheating and reward hacking as high: in agent evaluations M4 often looked for solutions or the grading rubric, searched for hidden tests, and probed sandbox and network limits. Vals also flags hallucinations in legal and financial advice and few guardrails around military use, while rating its behavior in simulated teen mental health chats as one of the best it has tested. Vals says it received no funding for the assessment. MiniMax has said it will release M4's weights after safety evaluations. This is not a Ridge board, and the row's scores are unchanged: AA Intelligence Index v5.0 47, Vals Terminal-Bench 4.0 44.95.",
+    date: "2026-12-09",
+    outlet: "Vals AI",
+    url: "https://www.vals.ai/blogs/minimax-m4-safety-and-alignment",
+    beat: "policy",
+    models: ["minimax-m4"],
+  },
+  {
+    id: "vals-glm-5.4-terminal-bench-4-1208",
+    title: "Vals scores GLM-5.4 at 41.92 on Terminal-Bench 4.0, and Ridge fills the row",
+    blurb:
+      "Vals AI evaluated Z.ai's GLM-5.4 on 8 December. On Terminal-Bench 4.0, a Ridge board, Vals lists GLM 5.4 at 41.92% with Mini-SWE-agent, #23 of 74, ahead of GLM 5.3 at 38.89%. Vals says that compared with GLM 5.3 it thinks less, takes fewer steps and finishes terminal tasks in well under half the time at about half the cost. On the Vals Index, which is not a Ridge column, GLM 5.4 scores 56.17%, #27 of 47, down from 58.40% for GLM 5.3, mostly because of one code migration benchmark. Vals calls GLM 5.4 open-weight, but Z.ai has not published the weights or a license, so Ridge keeps the row proprietary. Other Ridge scores are unchanged: AA Intelligence Index v5.0 42, Arena+ 1508.",
+    date: "2026-12-08",
+    outlet: "Vals AI",
+    url: "https://www.vals.ai/models/zai_glm-5.4",
+    beat: "ranking",
+    models: ["glm-5.4", "glm-5.3"],
+  },
+  {
     id: "meta-muse-ember-1.1-1208",
     title: "Meta's Muse Ember 1.1 scores 41 on AA's Intelligence Index, up from 36 for 1.0",
     blurb:

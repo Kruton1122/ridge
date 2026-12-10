@@ -911,3 +911,16 @@ Two new labs (`stepfun`, `xiaomi`) and two rows (`step-5-preview`, `mimo-v2.6-pr
 - Ling-3.2-flash: HF inclusionAI/Ling-3.2-flash is public, ungated; README front matter "license: mit" and tag license:mit; repo createdAt 2026-12-07T02:55:30Z (6 Dec, 9:55 PM ET). Card: 560B total / 25B active, 1M context; HF safetensors total 572,572,234,288. Row license proprietary -> open-weight; summary updated. Pricing still blank. DeepSWE 72.1% is Ant's claim, wire prose only. Stale "weights are not out" in the 5 Dec wire aa-ling-3.2-flash-1205 left as dated history.
 - Wires: meta-muse-ember-1.1-1208, inclusionai-ling-3.2-flash-weights-1207. changelog.ts 8 Dec entry. llms.txt: new 8 Dec line, 7 Dec update line, 5 Dec Ling line license wording updated.
 - Skipped: none of the two leads. GPT-6.3 Astra not in this lead set.
+
+## 2026-12-10: Half-week news pass; Nanbeige4.3-3B leads /small; GLM-5.4 Vals TB4 fill
+
+- Includes the 10 Dec 07:30 daily scrape (snapshot 2026-12-10, desk isFresh, small/voice asOf, TB4 ranks renumbered to "of 74"), committed with this pass. Two scrape side effects were undone before commit:
+  - terminal-bench-4 qwen-3.8-max 34.34 -> 38.89 came from Vals' separate "Qwen 3.8 Max 0902" row (#28 of 74). Vals still lists plain "Qwen 3.8 Max" at 34.34% (#32 of 74). Restored 34.34, rank note #32 of 74. The matcher has no gate for 0902, so the next daily run will likely reapply it; a SNAPSHOT/NAME_EXCLUDES gate for 0902 is still to do.
+  - Harvey LAB-AA notes lost their "; X% before the hallucination gate" segments (the pull had 0 of 49 rows with ungatedAllPass, so rows came from the HTML table), and four Claude rows picked up "max with fallback". AA's page data still carries ungatedAverageAllPass (Argon 0.2083, Fable 5.1 0.1444). Restored the committed Harvey notes, kept asOf 2026-12-10. Scraper fix still to do.
+- AA Cyber Index scrape parsed 0 models again; cyber board asOf stays 2026-12-08.
+- /small: Nanbeige4.3-3B added to scripts/small-models.py REGISTRY (HF Nanbeige/Nanbeige4.3-3B safetensors 4,169,800,704 BF16, Apache 2.0, public, repo created 2026-12-08T01:40Z = 7 Dec 8:40 PM ET). AA 14.89 displayed 15 (article 9 Dec). Regenerated small.ts: 9 scored, leader Nanbeige4.3-3B 14.89 over MiniCPM5-15B-A2.5B 10.85. Granite 4.2 8B and 3B still unscored (pre-existing).
+- GLM-5.4: Vals TB4 41.92 (#23 of 74) from the scrape, confirmed on the live Vals TB4 page (updated 12/8/2026) and Vals model page. Row summary updated.
+- Wires: aa-nanbeige4.3-3b-1209, vals-minimax-m4-safety-1209 (Vals blog 9 Dec), vals-glm-5.4-terminal-bench-4-1208. Desk halfweek-opinion-1210. changelog 10 Dec entry, llms.txt three lines.
+- Stars: all held. Public chatter pulled with the built-in x namespace (no Grok Build): 20 posts since 8 Dec on Fable 5.2 / GPT-6.2 Astra / Gemini 4 Neon. Mostly usage-limit complaints about OpenAI and rumors about GPT-6.3 / Gemini 4 Krypton / Opus 5.6; no clear quality-sentiment shift.
+- Skipped: AA Safety Index update for Muse Wonder / Ember 1.1 (9 Dec, scores only in an image); Solar Mini 4.5 AA 24 (Upstage, no Ridge row); Vals SalesBench; Google Gemini agent third-party models; Anthropic async tools; Nano Banana 3 (image); rumor pile (GPT-6.3, Gemini 4 Krypton).
+- Left untracked z9, scripts/__pycache__/ and *.bak-20261127 alone.

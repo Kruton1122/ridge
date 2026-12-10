@@ -18,7 +18,7 @@ export interface SmallRow {
   weightsUrl: string;
 }
 
-export const SMALL_AS_OF = "2026-12-07";
+export const SMALL_AS_OF = "2026-12-10";
 export const SMALL_SOURCE = { name: "Artificial Analysis", url: "https://artificialanalysis.ai/leaderboards/models" };
 /** Inclusive cutoff for official total parameters, in billions. */
 export const SMALL_MAX_PARAMS_B = 20;
@@ -40,6 +40,7 @@ export function smallPtsPerB(index: string, officialParams: number): string {
 }
 
 export const SMALL_ROWS: SmallRow[] = [
+  { id: "nanbeige4.3-3b", lab: "Nanbeige (BOSS Zhipin)", name: "Nanbeige4.3-3B", index: "14.89", officialParams: 4169800704, cardNote: "dense looped Transformer; card: 3B non-embedding parameters", license: "Apache 2.0", licenseUrl: "https://www.apache.org/licenses/LICENSE-2.0", weightsUrl: "https://huggingface.co/Nanbeige/Nanbeige4.3-3B" },
   { id: "minicpm5-15b-a2.5b", lab: "OpenBMB", name: "MiniCPM5-15B-A2.5B", index: "10.85", officialParams: 15002556640, cardNote: "MoE; AA counts 2.77B active per token", license: "Apache 2.0", licenseUrl: "https://www.apache.org/licenses/LICENSE-2.0", weightsUrl: "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B" },
   { id: "k2-horizon-7b", lab: "Institute of Foundation Models", name: "K2 Horizon 7B", index: "10.56", officialParams: 8999178240, cardNote: "7B-core on the official card", license: "Apache 2.0", licenseUrl: "https://www.apache.org/licenses/LICENSE-2.0", weightsUrl: "https://huggingface.co/IFM/K2-Horizon-7B" },
   { id: "k2-horizon-3.7b", lab: "Institute of Foundation Models", name: "K2 Horizon 3.7B", index: "8.02", officialParams: 5058255360, cardNote: "3.7B-core on the official card", license: "Apache 2.0", licenseUrl: "https://www.apache.org/licenses/LICENSE-2.0", weightsUrl: "https://huggingface.co/IFM/K2-Horizon-3.7B" },

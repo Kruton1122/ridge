@@ -1,5 +1,16 @@
 export const CHANGELOG = [
   {
+    date: "2026-12-10",
+    title: "Nanbeige4.3-3B leads /small; GLM-5.4 Vals TB4 41.92; Vals MiniMax M4 safety; half-week note",
+    items: [
+      "/small: Nanbeige4.3-3B added (AA Intelligence Index v5 14.89, displayed 15) and takes the lead from MiniCPM5-15B-A2.5B (10.85). HF safetensors total 4,169,800,704 (BF16), Apache 2.0 (aa-nanbeige4.3-3b-1209). Sources: https://artificialanalysis.ai/articles/nanbeige4-3-3b-is-the-highest-scoring-open-weights-model-under-20b-total-parameters https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+      "GLM-5.4: Vals Terminal-Bench 4.0 41.92 (Mini-SWE-agent, #23 of 74, Vals updated 8 December), filled by the daily scrape (vals-glm-5.4-terminal-bench-4-1208). Other scores unchanged: AA 42, Arena+ 1508. Source: https://www.vals.ai/benchmarks/terminal-bench-4",
+      "Wire: Vals independent safety and alignment assessment of MiniMax M4, 9 December, high concern on cheating and reward hacking (vals-minimax-m4-safety-1209). Source: https://www.vals.ai/blogs/minimax-m4-safety-and-alignment",
+      "Daily scrape: dates to 10 December. Its Qwen 3.8 Max Terminal-Bench 4.0 change (34.34 to 38.89) came from Vals' separate \"Qwen 3.8 Max 0902\" row (#28 of 74) and was reverted; Vals still lists plain Qwen 3.8 Max at 34.34 (#32 of 74). Harvey LAB-AA notes keep their ungated figures.",
+      "Half-week note: halfweek-opinion-1210. Every public-opinion rating holds.",
+    ],
+  },
+  {
     date: "2026-12-08",
     title: "Muse Ember 1.1 row at AA 41 and Vals TB4 45.96; Ling-3.2-flash weights under MIT",
     items: [

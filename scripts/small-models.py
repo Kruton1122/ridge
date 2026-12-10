@@ -34,6 +34,18 @@ MAX_TOTAL_B = 20.0
 # card's own size wording when it differs from the weight total.
 REGISTRY = [
     {
+        # Confirmed 2026-12-10: HF safetensors total 4,169,800,704 (BF16), Apache 2.0.
+        "id": "nanbeige4.3-3b",
+        "aaSlug": "nanbeige4-3-3b",
+        "lab": "Nanbeige (BOSS Zhipin)",
+        "name": "Nanbeige4.3-3B",
+        "officialParams": 4169800704,
+        "cardNote": "dense looped Transformer; card: 3B non-embedding parameters",
+        "license": "Apache 2.0",
+        "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "weightsUrl": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+    },
+    {
         # Confirmed 2026-12-03: HF safetensors total 15,002,556,640 (BF16), Apache 2.0.
         "id": "minicpm5-15b-a2.5b",
         "aaSlug": "minicpm5-15b-a2-5b",

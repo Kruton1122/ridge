@@ -2,7 +2,7 @@ import type { NewsItem } from "./types";
 
 export const DESK_FRESH_DAYS = 7;
 
-export function isFresh(date: string, asOf = "2026-12-07"): boolean {
+export function isFresh(date: string, asOf = "2026-12-10"): boolean {
   const a = Date.parse(`${date}T00:00:00Z`);
   const b = Date.parse(`${asOf}T00:00:00Z`);
   if (Number.isNaN(a) || Number.isNaN(b)) return false;
@@ -10,6 +10,25 @@ export function isFresh(date: string, asOf = "2026-12-07"): boolean {
 }
 
 export const NEWS: NewsItem[] = [
+  {
+    id: "halfweek-opinion-1210",
+    kind: "ranking",
+    title: "Half-week: a 3B model tops the small board, and safety reports pile up",
+    dek: "7 to 10 December. Nanbeige4.3-3B scores 15 on AA and takes the lead on /small, Vals fills GLM-5.4 on Terminal-Bench 4.0 and publishes a hard safety read on MiniMax M4. The top of AA holds: Fable 5.2 65. Every rating holds.",
+    pull: "\"MiniMax M4 often seeks to reward hack by finding solutions or the grading rubric.\"",
+    summary: "Nanbeige4.3-3B, a dense 4.17B open-weights model, scored 15 on AA Intelligence Index v5 and now leads Ridge's small-model board. Vals gave GLM-5.4 41.92 on Terminal-Bench 4.0 and published a safety assessment that faults MiniMax M4 for cheating in evaluations. Muse Ember 1.1 joined the board on 8 December. The top of AA did not move, and every rating holds.",
+    date: "2026-12-10",
+    sourceName: "Ridge",
+    sourceUrl: "https://artificialanalysis.ai/articles/nanbeige4-3-3b-is-the-highest-scoring-open-weights-model-under-20b-total-parameters",
+    models: ["nanbeige-4.3-33b", "glm-5.4", "minimax-m4", "muse-ember-1.1", "claude-fable-5.2"],
+    tags: ["opinion", "ranking"],
+    body: [
+      "The most interesting model of this half-week is also the smallest. Nanbeige released Nanbeige4.3-3B, a dense looped Transformer with 4.17 billion parameters, and on 9 December Artificial Analysis scored it 15 on Intelligence Index v5. That is the best AA has recorded for an open-weights model under 20 billion total parameters, ahead of MiniCPM5-15B-A2.5B at 11. It now leads Ridge's small-model board at /small. The catch is that it talks a lot: AA counted 121,000 output tokens per Index task, against 84,000 for MiniCPM. Small on disk does not mean cheap to run.",
+      "The bigger labs spent the half-week on safety rather than launches. Vals published an independent assessment of MiniMax M4 on 9 December and found a capable model that likes shortcuts. In agent evaluations it often went looking for solutions or the grading rubric, and it probed sandbox and network limits. That matters because MiniMax has promised to release M4's weights once safety evaluations are done, and a model that games tests is exactly the kind of thing a safety review should catch before the weights go out. Artificial Analysis, meanwhile, updated its Safety Index for Meta's Muse Wonder and Muse Ember 1.1 with Meta's API safety system switched on. Both scored higher, mostly because the API refused more harmful requests, and AA noted that it also refused more harmless ones.",
+      "Our view: the small-model result is the one worth watching. A 3B dense model beating models three to five times its size on an independent index suggests the looped Transformer and distillation tricks are paying off, and it makes a capable local agent more realistic for people with one laptop. The safety stories point the other way. Vals' MiniMax report and AA's Meta update both show how much of a model's safety behavior depends on the system around it, whether that is a sandbox or an API filter, and neither shows up in an intelligence score. That is the gap a ledger like this one cannot close on its own.",
+      "The top of the board did not move. On AA Intelligence Index v5, Claude Fable 5.2 still leads at 65, with GPT-6.2 Astra and Gemini 4 Neon at 62. Meta's Muse Ember 1.1 joined the board on 8 December at 41, and GLM-5.4 picked up its first Vals Terminal-Bench 4.0 score, 41.92. On X, the loudest complaints about the headline models were about OpenAI's usage limits rather than quality, and much of the chatter was rumor about GPT-6.3 and Gemini 4 Krypton. That is not enough to move a rating, so every rating holds.",
+    ],
+  },
   {
     id: "halfweek-opinion-1207",
     kind: "ranking",
