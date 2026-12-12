@@ -19,6 +19,8 @@ Frontier model benchmark ledger. Cite source URL and as-of date.
 
 Cite the source URL and the as-of date.
 
+New model (2026-12-11): GPT-6.3 Astra (OpenAI, proprietary, API id gpt-6.3-astra, 1,050,000-token context, $8 / $40 per 1M tokens, cached input $0.40). AA Intelligence Index v5.0 64 at max, #2 behind Claude Fable 5.2 at 65. Vals Terminal-Bench 4.0 68.69, #1 of 75. Harvey LAB-AA 17.5 at max, #2 of 50. Arena+, CursorBench and AA Cyber blank. Separate row from GPT-6.2 Astra. Sources: https://openai.com/index/introducing-gpt-6-3-astra https://artificialanalysis.ai/models/gpt-6-3-astra https://www.vals.ai/benchmarks/terminal-bench-4 https://artificialanalysis.ai/evaluations/harvey-lab-aa
+News (2026-12-11): Thinking Machines released Inkling 2 Mini Base weights on Hugging Face under Apache 2.0. The Inkling 2 Mini row is unchanged. Source: https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base
 News (2026-12-10): Half-week note. Nanbeige4.3-3B (AA 15, 4.17B, Apache 2.0) leads the small-model board /small; GLM-5.4 Vals Terminal-Bench 4.0 41.92; Vals safety assessment of MiniMax M4. Ratings hold. Source: https://ridgebench.com/news
 Small-model board (2026-12-09): Nanbeige4.3-3B added to /small at AA Intelligence Index v5 14.89, ahead of MiniCPM5-15B-A2.5B (10.85). HF safetensors total 4,169,800,704, Apache 2.0. Sources: https://artificialanalysis.ai/articles/nanbeige4-3-3b-is-the-highest-scoring-open-weights-model-under-20b-total-parameters https://huggingface.co/Nanbeige/Nanbeige4.3-3B
 Update (2026-12-08): GLM-5.4 now has Vals Terminal-Bench 4.0 41.92 (Mini-SWE-agent, #23 of 74). Source: https://www.vals.ai/benchmarks/terminal-bench-4

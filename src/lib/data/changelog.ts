@@ -1,5 +1,13 @@
 export const CHANGELOG = [
   {
+    date: "2026-12-12",
+    title: "GPT-6.3 Astra row at AA 64, Vals TB4 68.69 and Harvey 17.5; Inkling 2 Mini Base weights",
+    items: [
+      "New model: GPT-6.3 Astra (openai-gpt-6.3-astra-1211). OpenAI, 11 December, API id gpt-6.3-astra, $8 / $40 per 1M tokens, cached input $0.40, unchanged from GPT-6.2 Astra. AA Intelligence Index v5.0 64 at max (64.03 unrounded), #2 of 111, behind Claude Fable 5.2 at 65. Vals Terminal-Bench 4.0 68.69, #1 of 75. Harvey LAB-AA 17.5 at max, #2 of 50. Arena+, CursorBench and AA Cyber blank. Separate row from GPT-6.2 Astra, which is kept. Best for: Agents & terminal now names GPT-6.3 Astra, and Legal agent now names GPT-6.3 Astra at 17.5 ahead of GPT-6.2 Astra at 15.0. The matcher keeps 6.3, 6.2 and GPT-6 Astra names apart. Sources: https://openai.com/index/introducing-gpt-6-3-astra https://developers.openai.com/api/docs/models/gpt-6.3-astra https://artificialanalysis.ai/models/gpt-6-3-astra https://www.vals.ai/benchmarks/terminal-bench-4 https://artificialanalysis.ai/evaluations/harvey-lab-aa",
+      "Wire: Thinking Machines released Inkling 2 Mini Base weights on Hugging Face on 11 December under Apache 2.0, the same license as Inkling 2 Mini, so the row is unchanged (thinkingmachines-inkling-2-mini-base-1211). Source: https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
+    ],
+  },
+  {
     date: "2026-12-10",
     title: "Nanbeige4.3-3B leads /small; GLM-5.4 Vals TB4 41.92; Vals MiniMax M4 safety; half-week note",
     items: [

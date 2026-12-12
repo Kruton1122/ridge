@@ -11,6 +11,28 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "openai-gpt-6.3-astra-1211",
+    title: "OpenAI's GPT-6.3 Astra scores 64 on AA's Intelligence Index, #2 behind Claude Fable 5.2, and leads Vals Terminal-Bench 4.0",
+    blurb:
+      "OpenAI released GPT-6.3 Astra (gpt-6.3-astra) on 11 December 2026 as its new flagship. List price is unchanged from GPT-6.2 Astra at $8 in, $40 out per 1M tokens, with cached input at $0.40. Requests over 272K input tokens pay $16 input, $0.80 cached and $60 output. It takes text, image and audio input, handles video through a video understanding tool, and adds a Persistent reasoning mode; fixed reasoning effort runs from low to max. Artificial Analysis scores GPT-6.3 Astra (Max) at 64 on Intelligence Index v5.0.2 (64.03 unrounded), #2 of 111, one point behind Claude Fable 5.2 at 65, at $6.13 per Index task against $26.54 for Fable 5.2. AA now marks GPT-6.2 Astra (62) deprecated. Vals lists GPT-6.3 Astra first on Terminal-Bench 4.0 at 68.69% with Mini-SWE-agent, #1 of 75, ahead of Claude Fable 5.2 and Claude Opus 5.5 at 65.15%. On Harvey LAB-AA it scores 17.5% at max, #2 of 50, behind OpenAI's Astra for Law 6.2 configuration (20.8%) and ahead of GPT-6.2 Astra (15.0%). Arena+ and CursorBench do not list it yet. Ridge adds a separate row for 6.3 and keeps the 6.2 row. OpenAI's launch table gives Vals Index v2.3 71.7%, Terminal-Bench 4.1 67.3% and Vals Code Migration 89.6%, which are OpenAI's figures and not Ridge columns.",
+    date: "2026-12-11",
+    outlet: "OpenAI",
+    url: "https://openai.com/index/introducing-gpt-6-3-astra",
+    beat: "release",
+    models: ["gpt-6.3-astra", "gpt-6.2-astra"],
+  },
+  {
+    id: "thinkingmachines-inkling-2-mini-base-1211",
+    title: "Thinking Machines releases Inkling 2 Mini Base weights under Apache 2.0",
+    blurb:
+      "Thinking Machines published Inkling 2 Mini Base on Hugging Face (thinkingmachines/Inkling-2-Mini-Base) on 11 December 2026. The model card calls it a pretrained multimodal base model released before post-training, meant for research and fine-tuning rather than direct use as an assistant, and lists the license as Apache 2.0, the same as Inkling 2 Mini. It is also on Tinker for LoRA fine-tuning. The Inkling 2 Mini row and its license are unchanged, and the base checkpoint has no separate score.",
+    date: "2026-12-11",
+    outlet: "Thinking Machines",
+    url: "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
+    beat: "release",
+    models: ["inkling-2-mini"],
+  },
+  {
     id: "aa-nanbeige4.3-3b-1209",
     title: "Nanbeige4.3-3B scores 15 on AA, the top open-weights model under 20B, and leads Ridge's /small",
     blurb:

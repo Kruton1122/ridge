@@ -194,5 +194,36 @@ class MuseEmber11MatcherTest(unittest.TestCase):
                 self.assertEqual(_id(name, self.models), "muse-ember")
 
 
+class Gpt63AstraMatcherTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.models = mod.parse_models(CATALOG.read_text())
+
+    def test_63_names_go_to_the_63_row(self):
+        for name in (
+            "GPT-6.3 Astra",
+            "GPT-6.3 Astra (Max)",
+            "gpt-6.3-astra",
+            "gpt-6-3-astra",  # AA model slug
+            "openai/gpt-6.3-astra",  # Vals slug
+        ):
+            with self.subTest(name=name):
+                self.assertEqual(_id(name, self.models), "gpt-6.3-astra")
+
+    def test_older_astra_names_stay_on_their_rows(self):
+        for name, want in (
+            ("GPT-6.2 Astra", "gpt-6.2-astra"),
+            ("GPT-6.2 Astra (Max)", "gpt-6.2-astra"),
+            ("GPT-6 Astra", "gpt-6-astra"),
+            ("GPT-6 Astra (Max)", "gpt-6-astra"),
+        ):
+            with self.subTest(name=name):
+                self.assertEqual(_id(name, self.models), want)
+
+    def test_astra_for_law_is_not_a_row(self):
+        self.assertNotEqual(_id("Astra for Law 6.2 (Max)", self.models), "gpt-6.3-astra")
+        self.assertNotEqual(_id("Astra for Law 6.2 (Max)", self.models), "gpt-6.2-astra")
+
+
 if __name__ == "__main__":
     unittest.main()

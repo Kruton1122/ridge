@@ -59,6 +59,7 @@ BOARD_WATCH = (
     "claude-fable-5.2",    # Anthropic, 2026-11-09; AA v5 65 max, Arena+ 1538, CursorBench 60.0 max, Harvey 7.2, TB4 65.15, AA-Robotics 75; blank Cyber
     "gpt-6.1-sol",         # launched 2026-09-29; blank SWE/TB/CursorBench
     "gpt-6.2-astra",       # OpenAI, 2026-11-17; AA v5 62 max, Harvey 15.0 max, AA-Robotics 79 (post); gated to "6.2" names
+    "gpt-6.3-astra",       # OpenAI, 2026-12-11; AA v5 64 max (#2), Vals TB4 68.69 (#1), Harvey 17.5 max (#2); gated to "6.3" names
     "gpt-6.2-sol",         # OpenAI, 2026-11-17; AA v5 57 max, Harvey 11.1 max, AA-Robotics 78 (post); gated to "6.2" names
     "gemini-4-carbon",     # GA 2026-11-10; AA 60 high, Arena+ 1528, TB4 63.13, CursorBench 60.4 high; blank Cyber/Harvey/Robotics
     "qwen-4-max",          # Alibaba, GA 2026-11-16; AA v5 43, Harvey 9.4, TB4 48.49; blank Arena+/CursorBench/Cyber/Robotics

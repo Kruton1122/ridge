@@ -88,8 +88,10 @@ SNAPSHOT_GATES = {
     # GPT-6.2 Astra / Sol (17 Nov 2026) share stems with GPT-6 Astra, GPT-6 Sol and
     # GPT-6.1 Sol. A "6.2" row may only land on a 6.2 row, and never on the older ones.
     "gpt-6.2-astra": {"pattern": r"6[.\-]2", "stale": "row not labelled 6.2", "label": "GPT-6.2", "labelNote": False},
+    # GPT-6.3 Astra (11 Dec 2026) only takes rows that say 6.3 (AA slug gpt-6-3-astra).
+    "gpt-6.3-astra": {"pattern": r"6[.\-_\s]3(?!\d)", "stale": "row not labelled 6.3", "label": "GPT-6.3", "labelNote": False},
     "gpt-6.2-sol": {"pattern": r"6[.\-]2", "stale": "row not labelled 6.2", "label": "GPT-6.2", "labelNote": False},
-    "gpt-6-astra": {"pattern": r"^(?!.*6[.\-]2)", "stale": "GPT-6.2 row", "label": "not 6.2", "labelNote": False},
+    "gpt-6-astra": {"pattern": r"^(?!.*6[.\-\s_][23](?!\d))", "stale": "GPT-6.2/6.3 row", "label": "not 6.2/6.3", "labelNote": False},
     "gpt-6-sol": {"pattern": r"^(?!.*6[.\-][12])", "stale": "GPT-6.1/6.2 row", "label": "not 6.1/6.2", "labelNote": False},
     "gpt-6.1-sol": {"pattern": r"^(?!.*6[.\-]2)", "stale": "GPT-6.2 row", "label": "not 6.2", "labelNote": False},
     # Step 5 Preview vs Step 5. AA, AA Cyber and Vals label the preview
@@ -322,6 +324,11 @@ def score_confidence(scraped_name, model, variant_hint):
     # tokens read "1-1" as 1 and 1, so map that exact slug to the 1.1 row.
     if (scraped_name or "").strip().lower() == "muse-ember-1-1":
         scraped_name = "muse-ember-1.1"
+    # Same for the GPT Astra slugs (gpt-6-3-astra, gpt-6-2-astra).
+    slug = (scraped_name or "").strip().lower()
+    for v in ("2", "3"):
+        if slug in (f"gpt-6-{v}-astra", f"openai/gpt-6-{v}-astra"):
+            scraped_name = f"gpt-6.{v}-astra"
     exclude = NAME_EXCLUDES.get(mid)
     if exclude and re.search(exclude, raw_for_gates):
         return 0, "name-exclude"
