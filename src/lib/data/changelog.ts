@@ -1,5 +1,13 @@
 export const CHANGELOG = [
   {
+    date: "2026-12-13",
+    title: "Nex N3-Flash-Preview row at AA 30; Nex N3-266B-Base open weights",
+    items: [
+      "New model: Nex N3-Flash-Preview (sii-nex-n3-1208). Shanghai Innovation Institute, proprietary preview, released 11 December 2026 per Artificial Analysis, 1M token context, no public price listed. AA Intelligence Index v5.0 30 at max (30.32 unrounded), #100 of 187. Other boards blank. New lab: Shanghai Innovation Institute. Sources: https://artificialanalysis.ai/models/nex-n3-flash-preview",
+      "Wire: SII open-sourced Nex N3-266B-Base on 8 December under Apache 2.0: 265.4B total, 13.8B active, 15.8T tokens, 1M context. Base checkpoint, no row. Sources: https://huggingface.co/nex-agi/Nex-N3-266B-Base https://www.sii.edu.cn/2026/1208/c14a1472/page.htm",
+    ],
+  },
+  {
     date: "2026-12-12",
     title: "GPT-6.3 Astra row at AA 64, Vals TB4 68.69 and Harvey 17.5; Inkling 2 Mini Base weights",
     items: [

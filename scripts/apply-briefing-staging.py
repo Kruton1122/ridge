@@ -177,6 +177,9 @@ NAME_EXCLUDES = {
     # Muse Ember (1.0, released 9 Nov) must never take Muse Ember 1.1 board rows
     # (Vals writes "Ember 1.1", AA slug muse-ember-1-1). Fireworks' "Ember-1" is neither.
     "muse-ember": r"(?i)ember[\s_-]*1[\s._-]*1(?!\d)",
+    # Nex N3-Flash-Preview is not the open base checkpoints (Nex N3-266B-Base,
+    # Nex-N3-266B-Phase3) or the older Nex-N2 line (Nex-N2-Pro, Nex-N2.6).
+    "nex-n3-flash-preview": r"(?i)(\bbase\b|phase[\s_-]*3|266\s*b|nex[\s_-]*n?2)",
 }
 
 

@@ -225,5 +225,33 @@ class Gpt63AstraMatcherTest(unittest.TestCase):
         self.assertNotEqual(_id("Astra for Law 6.2 (Max)", self.models), "gpt-6.2-astra")
 
 
+class NexN3FlashPreviewMatcherTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.models = mod.parse_models(CATALOG.read_text())
+
+    def test_flash_preview_names_go_to_the_preview_row(self):
+        for name in (
+            "Nex N3-Flash-Preview",  # AA leaderboard name
+            "Nex N3-Flash-Preview (max)",
+            "nex-n3-flash-preview",  # AA model slug
+            "Nex N3 Flash Preview",
+        ):
+            with self.subTest(name=name):
+                self.assertEqual(_id(name, self.models), "nex-n3-flash-preview")
+
+    def test_other_nex_names_are_not_the_preview_row(self):
+        for name in (
+            "Nex N3-266B-Base",
+            "nex-agi/Nex-N3-266B-Base",
+            "Nex N3-266B-Phase3",
+            "Nex-N2-Pro",
+            "Nex-N2.6",
+            "nex-agi/Nex-N2.6",
+        ):
+            with self.subTest(name=name):
+                self.assertNotEqual(_id(name, self.models), "nex-n3-flash-preview")
+
+
 if __name__ == "__main__":
     unittest.main()

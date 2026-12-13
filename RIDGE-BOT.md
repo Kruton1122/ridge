@@ -934,3 +934,12 @@ Two new labs (`stepfun`, `xiaomi`) and two rows (`step-5-preview`, `mimo-v2.6-pr
 - Wires: openai-gpt-6.3-astra-1211, thinkingmachines-inkling-2-mini-base-1211. changelog 12 Dec entry. llms.txt two lines. No desk piece (AA #2; the wire covers the TB4 lead).
 - Skipped: Reflection Beam 2.0 pre-RL checkpoint (not released).
 - Checks: check:data 0 errors; 3 warnings before stash restore (standing trump-ai-guardrails-0914 plus TB4/Harvey score dated 12 Dec after board asOf 10 Dec, which clears once the stashed 12 Dec board dates return). Typecheck clean. apply-briefing-staging_test 24 OK, briefing_lab_test OK.
+
+## 2026-12-13: ModelWatch Dec 13 lead; Nex N3-Flash-Preview row
+
+- Local commit only, no push, no deploy. ridge.service and nginx untouched. Untracked z9, scripts/__pycache__/ and *.bak-20261127 untouched. Unrelated 13 Dec daily-scrape changes (snapshot and score asOf to 13 Dec, TB4/Harvey rank notes, Ling-3.2-flash and GPT-6.3 Astra Arena+ inserts, Qwen 3.8 Max TB4 38.89 from the 0902 row, /voice refresh) were stashed as "WIP unrelated 13 Dec daily-scrape changes (nex task)" before the edit and popped after the commit. Older stash (Sept) untouched.
+- Verified AA https://artificialanalysis.ai/models/nex-n3-flash-preview (13 Dec): Nex N3-Flash-Preview (max), creator Shanghai Innovation Institute (slug sii), proprietary, weights not available, Intelligence Index v5.0.2 30 (30.321 unrounded), #100 of 187, released 11 December 2026 per AA, 1M context (1,048,576), no price (all price fields null), 137k output tokens per Index task. AA lists 266B total / 13B active for the preview itself. The 13 Dec 07:30 pull has "Nex N3-Flash-Preview" 30.0 on aa_index only.
+- New row nex-n3-flash-preview (lab sii, new lab "Shanghai Innovation Institute"; types, LABS, colors, profiles), proprietary, preview, released 2026-12-11, context 1,048,576 from AA, pricing null. Score AA 30. Name follows AA. No earlier Nex row exists; Nex-N2.6 is wire-only (nex-agi-nex-n2.6-1110).
+- Matcher: NAME_EXCLUDES nex-n3-flash-preview rejects base, Phase3, 266B and Nex-N2 names. AA names and slug match exactly. Tests added (NexN3FlashPreviewMatcherTest). briefing.py BOARD_WATCH adds the row.
+- Base weights: HF nex-agi/Nex-N3-266B-Base card license apache-2.0, 265.4B total / 13.8B active, 15.8T tokens, 1,048,576 context. SII page dated 2026.12.08. Wire sii-nex-n3-1208 covers the open base and the preview score. changelog 13 Dec entry. llms.txt one line.
+- Skipped: Aleph Alpha Bienenelfe-Mini (no independent score), Ai2 Olmo preview (not released).

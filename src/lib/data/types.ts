@@ -19,6 +19,7 @@ export type LabId =
   | "tencent"
   | "baidu"
   | "amazon"
+  | "sii"
   | "other";
 
 export type License = "proprietary" | "open-weight";

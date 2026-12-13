@@ -279,6 +279,7 @@ export const LAB_THEME: Record<LabId, { motif: string }> = {
   thinkingmachines: { motif: "Orange #EA580C. San Francisco lab behind Tinker; Inkling weights promised, not yet public." },
   tencent: { motif: "Tencent blue #0052D9. Hy team; Hy4 open weights under the Tencent Hy License." },
   baidu: { motif: "Baidu blue #4E6EF2. ERNIE line; 5.5 Flash Preview weights under Apache 2.0." },
+  sii: { motif: "SII blue #0351BC (AA uses the same). Shanghai Innovation Institute; Nex N3 line, open Nex-N3-266B-Base under Apache 2.0." },
   amazon: { motif: "Amazon orange #FF9900. Ergo open weights under the Amazon Ergo Open-Weights License." },
   other: { motif: "Neutral slate." },
 };

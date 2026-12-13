@@ -11,6 +11,17 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "sii-nex-n3-1208",
+    title: "Shanghai Innovation Institute open-sources the Nex N3-266B-Base model, and Nex N3-Flash-Preview scores 30 on AA",
+    blurb:
+      "The Shanghai Innovation Institute (SII) announced on 8 December 2026 that it had open-sourced Nex N3-266B-Base, a mixture-of-experts base model trained from scratch. The Hugging Face card (nex-agi/Nex-N3-266B-Base) lists the license as Apache 2.0 and gives 265.4B total parameters, 13.8B active per token, 15.8T training tokens and a 1,048,576-token (1M) context. SII also released a pre-annealing checkpoint, Nex N3-266B-Phase3, plus pretraining and Tiny-SFT data. The card says the base checkpoint has no instruction tuning or safety alignment. Separately, Artificial Analysis lists the API-only Nex N3-Flash-Preview, released 11 December 2026 per AA, as proprietary with weights not available, and scores it 30 at max on Intelligence Index v5.0 (30.32 unrounded), #100 of 187. Ridge adds a row for the Flash Preview and none for the base checkpoint. SII's base-model benchmark averages are its own evaluations.",
+    date: "2026-12-08",
+    outlet: "Shanghai Innovation Institute",
+    url: "https://huggingface.co/nex-agi/Nex-N3-266B-Base",
+    beat: "release",
+    models: ["nex-n3-flash-preview"],
+  },
+  {
     id: "openai-gpt-6.3-astra-1211",
     title: "OpenAI's GPT-6.3 Astra scores 64 on AA's Intelligence Index, #2 behind Claude Fable 5.2, and leads Vals Terminal-Bench 4.0",
     blurb:

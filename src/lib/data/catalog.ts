@@ -26,6 +26,7 @@ export const LABS: Record<Model["lab"], { name: string; short: string; color: st
   tencent: { name: "Tencent", short: "Tencent", color: "#0052D9" },
   baidu: { name: "Baidu", short: "Baidu", color: "#4E6EF2" },
   amazon: { name: "Amazon", short: "Amazon", color: "#FF9900" },
+  sii: { name: "Shanghai Innovation Institute", short: "SII", color: "#0351BC" },
   other: { name: "Other", short: "Other", color: "#8EA0B0" },
 };
 
@@ -1241,6 +1242,27 @@ export const MODELS: Model[] = [
     summary:
       "Published 1 December 2026 by Amazon Frontier Model Research as open weights and on Amazon Bedrock. Official announcement and Hugging Face card: a mixture-of-experts transformer with 1.1 trillion total parameters, 55 billion active per token, a 1,048,576-token context, and a 128K maximum output. Default repo Amazon-FMR/Ergo (MXFP4), plus MXFP8 and BF16. Text only. Weights under the Amazon Ergo Open-Weights License, which allows commercial use subject to an acceptable use policy. Bedrock list $1 / $3 per 1M tokens, with cached input at $0.03. Independent scores: AA Intelligence Index v5.0 38 (v5.0.2 page; no effort published), Arena+ 1503, and Vals Terminal-Bench 4.0 42.93 (listed there as Ergo 1.0; Mini-SWE-agent, #20 of 71). No CursorBench, Harvey LAB-AA, AA Cyber or AA-Robotics score yet. Amazon's own DeepSWE 74.2% and Terminal-Bench 4.0 46.2% are vendor scores, not Ridge boards; Vals's own Terminal-Bench 4.0 run is the 42.93 above. AA's Terminal-Bench 4.1 component is not the Vals Terminal-Bench 4.0 column. At 1.1T total it is above the 20B cutoff for the /small board.",
   }),
+  m({
+    id: "nex-n3-flash-preview",
+    name: "Nex N3-Flash-Preview",
+    shortName: "Nex N3 Flash",
+    lab: "sii",
+    labName: "Shanghai Innovation Institute",
+    released: "2026-12-11",
+    contextTokens: 1_048_576,
+    pricing: null,
+    license: "proprietary",
+    status: "preview",
+    aliases: [
+      "nex n3-flash-preview",
+      "nex n3 flash preview",
+      "nex-n3-flash-preview",
+      "nex n3 flash",
+      "sii nex n3-flash-preview",
+    ],
+    summary:
+      "Preview model from the Shanghai Innovation Institute (SII), the lab behind the Nex N3 line. Artificial Analysis dates its release to 11 December 2026 and lists it as proprietary, with weights not available, no public API price and a 1,048,576-token (1M) context. AA lists 266B total parameters and 13B active at inference time. SII released the open base checkpoint Nex-N3-266B-Base (Apache 2.0, 265.4B total, 13.8B active) on 8 December 2026; that is a base model, not this preview, and only the base weights are open, so Ridge marks this row proprietary. Pricing is blank because neither AA nor an official API page states a price. Independent scores: AA Intelligence Index v5.0 30 at max (30.32 unrounded), #100 of 187, below the median of 31, and very verbose at 137k output tokens per Index task (median 72.2k). No Arena+, Vals Terminal-Bench, CursorBench, Harvey LAB-AA, AA Cyber or AA-Robotics score yet.",
+  }),
 ];
 
 
@@ -1448,6 +1470,7 @@ export const SCORES: Score[] = [
   s("ling-3.2-flash", "aa-intelligence", 33, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-10", "best listed row"),
   s("ernie-5.5-flash-preview", "aa-intelligence", 31, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-10", "best listed row"),
   s("amazon-ergo", "aa-intelligence", 38, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-10", "best listed row"),
+  s("nex-n3-flash-preview", "aa-intelligence", 30, "Artificial Analysis", "https://artificialanalysis.ai/models/nex-n3-flash-preview", "2026-12-13", "best effort/variant: max; 30.32 unrounded; #100 of 187"),
   s("glm-5.4", "aa-intelligence", 42, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-10", "best effort/variant: max"),
   s("minimax-m4", "aa-intelligence", 47, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-10", "best effort/variant: max"),
   // AA Intelligence Index v4.3.2, archived 28 Oct 2026 when AA moved to v5.0. Frozen; never rescraped.
