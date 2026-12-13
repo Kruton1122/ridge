@@ -248,6 +248,8 @@ class NexN3FlashPreviewMatcherTest(unittest.TestCase):
             "Nex-N2-Pro",
             "Nex-N2.6",
             "nex-agi/Nex-N2.6",
+            "Gemini 3 Flash Preview",  # SWE-bench row; shares "Flash Preview"
+            "Gemini 3 Flash",
         ):
             with self.subTest(name=name):
                 self.assertNotEqual(_id(name, self.models), "nex-n3-flash-preview")

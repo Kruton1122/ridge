@@ -90,6 +90,9 @@ SNAPSHOT_GATES = {
     "gpt-6.2-astra": {"pattern": r"6[.\-]2", "stale": "row not labelled 6.2", "label": "GPT-6.2", "labelNote": False},
     # GPT-6.3 Astra (11 Dec 2026) only takes rows that say 6.3 (AA slug gpt-6-3-astra).
     "gpt-6.3-astra": {"pattern": r"6[.\-_\s]3(?!\d)", "stale": "row not labelled 6.3", "label": "GPT-6.3", "labelNote": False},
+    # Nex N3-Flash-Preview shares "Flash Preview" with other labs (SWE-bench
+    # "Gemini 3 Flash Preview" matched it as contains). Only names that say Nex land here.
+    "nex-n3-flash-preview": {"pattern": r"(?i)\bnex\b", "stale": "row not labelled Nex", "label": "Nex", "labelNote": False},
     "gpt-6.2-sol": {"pattern": r"6[.\-]2", "stale": "row not labelled 6.2", "label": "GPT-6.2", "labelNote": False},
     "gpt-6-astra": {"pattern": r"^(?!.*6[.\-\s_][23](?!\d))", "stale": "GPT-6.2/6.3 row", "label": "not 6.2/6.3", "labelNote": False},
     "gpt-6-sol": {"pattern": r"^(?!.*6[.\-][12])", "stale": "GPT-6.1/6.2 row", "label": "not 6.1/6.2", "labelNote": False},
