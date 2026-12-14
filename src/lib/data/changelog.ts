@@ -1,5 +1,14 @@
 export const CHANGELOG = [
   {
+    date: "2026-12-14",
+    title: "GPT-6.3 Astra AA-Robotics 96 and Arena+ 1538; Vals Index, Agent Arena and Beam 2.0 checkpoint wires; half-week note",
+    items: [
+      "Daily scrape 14 December: GPT-6.3 Astra Arena+ 1538, level with Claude Fable 5.2; Ling-3.2-flash Arena+ 1494; Qwen 3.8 Max Vals Terminal-Bench 4.0 34.34 to 38.89. Source: https://openlm.ai/chatbot-arena/ https://www.vals.ai/benchmarks/terminal-bench-4",
+      "GPT-6.3 Astra: AA-Robotics v0.1 96, the highest AA has measured, from AA's 11 December post (aa-robotics-gpt-6.3-astra-1211). Source: https://x.com/ArtificialAnlys/status/2131542968603668871",
+      "Wires: Vals Index #1 for GPT-6.3 Astra at 71.74 (vals-index-gpt-6.3-astra-1211); GPT-6.3 Astra #2 on Arena's Agent Arena Index (arena-agent-gpt-6.3-astra-1212); AA scores a Beam 2.0 pre-RL checkpoint at 31, no row (aa-beam-2.0-pre-rl-1211). Sources: https://www.vals.ai/blogs/gpt-6-3-astra-evaluation https://x.com/arena/status/2131851654983221346 https://artificialanalysis.ai/articles/beam-2-0-pre-rl-checkpoint",
+    ],
+  },
+  {
     date: "2026-12-13",
     title: "Nex N3-Flash-Preview row at AA 30; Nex N3-266B-Base open weights",
     items: [

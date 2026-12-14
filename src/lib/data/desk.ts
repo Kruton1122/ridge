@@ -2,7 +2,7 @@ import type { NewsItem } from "./types";
 
 export const DESK_FRESH_DAYS = 7;
 
-export function isFresh(date: string, asOf = "2026-12-10"): boolean {
+export function isFresh(date: string, asOf = "2026-12-14"): boolean {
   const a = Date.parse(`${date}T00:00:00Z`);
   const b = Date.parse(`${asOf}T00:00:00Z`);
   if (Number.isNaN(a) || Number.isNaN(b)) return false;
@@ -10,6 +10,24 @@ export function isFresh(date: string, asOf = "2026-12-10"): boolean {
 }
 
 export const NEWS: NewsItem[] = [
+  {
+    id: "halfweek-opinion-1214",
+    kind: "ranking",
+    title: "Half-week: GPT-6.3 Astra closes on Fable 5.2 across the independent boards",
+    dek: "11 to 14 December. GPT-6.3 Astra sits one point behind Claude Fable 5.2 on AA, ties it on Arena+, leads the Vals Index and sets a new high on AA-Robotics. Every rating holds.",
+    pull: "\"Give it work it can verify, start at High effort, and give it a check that can actually fail.\"",
+    summary:
+      "OpenAI's GPT-6.3 Astra spent its first days near the top of every independent board Ridge follows: 64 on AA against 65 for Claude Fable 5.2, 1538 on Arena+ level with Fable 5.2, #1 on the Vals Index at 71.74, #2 on Arena's Agent Arena Index and 96 on AA-Robotics. AA also scored a pre-RL Beam 2.0 checkpoint at 31. Every rating holds.",
+    date: "2026-12-14",
+    sourceName: "Ridge",
+    sourceUrl: "https://www.vals.ai/blogs/gpt-6-3-astra-evaluation",
+    models: ["gpt-6.3-astra", "claude-fable-5.2", "beam-1.0"],
+    tags: ["opinion", "ranking"],
+    body: [
+      "GPT-6.3 Astra is the story of the half-week. Artificial Analysis has it at 64 on Intelligence Index v5, one point behind Claude Fable 5.2, and the daily Arena+ scrape lists both at 1538. Vals puts it first on its own index at 71.74 against 70.35 for Fable 5.2, Arena ranks it second on the Agent Arena Index at a median $4.00 per task, and AA measured 96 on AA-Robotics v0.1, 17 points above GPT-6.2 Astra.",
+      "Vals adds the useful caveat. Six of the nine benchmarks where Astra set a new best are graded by tests or proof checks, and it trails the previous best on 9 of 12 graded by rubrics or answer keys. Our view: Astra is the model to try for builds, migrations and proofs where it can check its own work, and Fable 5.2 still holds the edge where nobody can run a grader. AA also scored a pre-RL checkpoint of Reflection's Beam 2.0 at 31, up from 18 for Beam 1.0, which is a preview rather than a release. Every rating holds; Ridge had no sourced public-chatter read this half-week.",
+    ],
+  },
   {
     id: "halfweek-opinion-1210",
     kind: "ranking",

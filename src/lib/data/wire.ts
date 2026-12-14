@@ -11,6 +11,50 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "aa-robotics-gpt-6.3-astra-1211",
+    title: "GPT-6.3 Astra scores 96 on AA-Robotics v0.1, the highest Artificial Analysis has measured",
+    blurb:
+      "Artificial Analysis said on 11 December 2026 that GPT-6.3 Astra scores 96 on AA-Robotics v0.1, its zero-shot robotics research preview, the highest it has measured and 17 points above GPT-6.2 Astra at 79. AA says the Astra family has gained 27 points on the measure in the 14 weeks since GPT-6 Astra launched. AA's post gives a whole number and its article table is not updated yet, so Ridge fills the AA-Robotics cell at 96 from the post.",
+    date: "2026-12-11",
+    outlet: "Artificial Analysis",
+    url: "https://x.com/ArtificialAnlys/status/2131542968603668871",
+    beat: "ranking",
+    models: ["gpt-6.3-astra", "gpt-6.2-astra"],
+  },
+  {
+    id: "vals-index-gpt-6.3-astra-1211",
+    title: "Vals: GPT-6.3 Astra takes #1 on the Vals Index at 71.74, but trails on rubric-graded work",
+    blurb:
+      "Vals published its evaluation of GPT-6.3 Astra on 11 December 2026. At max effort it scores 71.74% on the Vals Index, ahead of the previous leader Claude Fable 5.2 (High) at 70.35%, and set a new best on 9 of 23 benchmarks. Vals says six of those nine are graded by tests or proof checks, while Astra trails the previous best on 9 of the 12 benchmarks graded by rubrics or answer keys, including tax research at 31.0% against a previous best of 54.9%. Vals advises starting at High effort, which came within 2 points of Max on 12 of 21 benchmarks and ran much faster. The Vals Index is not a Ridge column; Ridge carries Vals Terminal-Bench 4.0, where the row already shows 68.69.",
+    date: "2026-12-11",
+    outlet: "Vals AI",
+    url: "https://www.vals.ai/blogs/gpt-6-3-astra-evaluation",
+    beat: "ranking",
+    models: ["gpt-6.3-astra", "claude-fable-5.2", "claude-opus-5.5"],
+  },
+  {
+    id: "arena-agent-gpt-6.3-astra-1212",
+    title: "GPT-6.3 Astra debuts at #2 on Arena's Agent Arena Index, behind Claude Fable 5.2",
+    blurb:
+      "Arena said on 12 December 2026 that GPT-6.3 Astra (Max) debuts at #2 on its Agent Arena Index with 1,385 points, 46 points behind Claude Fable 5.2 (Max), at a median cost of $4.00 per task against $10.99 for Fable 5.2 and $7.93 for Claude Opus 5.5 (Max) at #3. Arena puts it on the price-performance Pareto frontier. The Agent Arena Index is separate from the Arena+ text column on Ridge, where the daily scrape now lists GPT-6.3 Astra at 1538, level with Claude Fable 5.2.",
+    date: "2026-12-12",
+    outlet: "Arena",
+    url: "https://x.com/arena/status/2131851654983221346",
+    beat: "ranking",
+    models: ["gpt-6.3-astra", "claude-fable-5.2", "claude-opus-5.5"],
+  },
+  {
+    id: "aa-beam-2.0-pre-rl-1211",
+    title: "Artificial Analysis scores a pre-RL checkpoint of Reflection's Beam 2.0 at 31, up 13 points on Beam 1.0",
+    blurb:
+      "Artificial Analysis evaluated a pre-RL checkpoint of Reflection's upcoming Beam 2.0 and published the results on 11 December 2026. It scores 31 on the Intelligence Index, 13 points above Beam 1.0 at 18. AA reports Terminal-Bench 4.1 up from 3% to 36%, Terminal-Bench-Science from under 1% to 23%, AA-Briefcase Elo from 976 to 1595, and AA Cyber Index from 34 to 47. Reflection has not released Beam 2.0, and a pre-RL checkpoint is not the shipping model, so Ridge adds no row and the Beam 1.0 row is unchanged.",
+    date: "2026-12-11",
+    outlet: "Artificial Analysis",
+    url: "https://artificialanalysis.ai/articles/beam-2-0-pre-rl-checkpoint",
+    beat: "ranking",
+    models: ["beam-1.0"],
+  },
+  {
     id: "sii-nex-n3-1208",
     title: "Shanghai Innovation Institute open-sources the Nex N3-266B-Base model, and Nex N3-Flash-Preview scores 30 on AA",
     blurb:
