@@ -11,6 +11,28 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "deepseek-v4.1-flash-1214",
+    title: "DeepSeek updates V4.1 Flash to the 1214 checkpoint and releases the weights under MIT",
+    blurb:
+      "DeepSeek released DeepSeek-V4.1-Flash-1214 on 14 December 2026, an updated checkpoint of DeepSeek V4.1 Flash that is live on DeepSeek Web, App and API, with API calls unchanged. DeepSeek says it has stronger agentic capabilities and long-horizon computer use, and finishes tasks faster through parallel tool calls. The weights are on Hugging Face (deepseek-ai/DeepSeek-V4.1-Flash-1214) and ModelScope; the Hugging Face card lists the license as MIT, the same as the earlier builds, and gives a 1M token context. The card states no parameter count; Hugging Face safetensors metadata counts 763.2 billion parameters for the mixed-precision checkpoint. DeepSeek's card reports Terminal-Bench 4.1 at 61.1 against 39.2 for the 1017 build, and DeepSeek says the performance against wall-clock time improved on DeepSWE v1.1 and Terminal-Bench 4.1. Those are DeepSeek's claims, and Terminal-Bench 4.1 is not the Ridge Vals Terminal-Bench 4.0 column. As of 14 December, Artificial Analysis, Vals Terminal-Bench 4.0 and Arena+ list no 1214 score (AA still lists DeepSeek V4.1 Flash 1017), so Ridge adds no row and leaves the DeepSeek V4.1 Flash row, which carries the 1017 scores, unchanged.",
+    date: "2026-12-14",
+    outlet: "DeepSeek",
+    url: "https://api-docs.deepseek.com/news/news261214/",
+    beat: "release",
+    models: ["deepseek-v4.1-flash"],
+  },
+  {
+    id: "aa-fish-audio-realtime1-mini-1214",
+    title: "Fish Audio Realtime1-Mini scores 85 on AA's Speech to Speech Index, fifth on the Voice board",
+    blurb:
+      "Fish Audio open-sourced Realtime1-Mini on 14 December 2026, the open-weight core of its full-duplex real-time voice agent: a 35B-A3B audio reasoning model (Realtime1-Mini-Thinker) paired with its streaming turn-detection model. Artificial Analysis's Speech to Speech table lists Fish Audio Realtime1-Mini at a Speech to Speech Index of 85, fifth of the 23 systems with an Index, behind Phonic 1.1 (High) at 90, Phonic 1 (High) at 89, Gemini 4 Live (High) at 87 and Grok Voice 3.0 at 86, and ahead of GPT-Live-1 (Astra, medium) at 84. AA's other cells are 99.7% Speech Reasoning, Arena Preference Elo 1008, Task Success Rate 82.6% and 1.45 seconds to first audio; Conversational Dynamics and Agentic Performance are blank. AA lists $1.20 per hour of input audio. Fish Audio reports 84.9 and calls it the first open-weights model on the Index. Ridge adds the row to the Voice board with AA's cells.",
+    date: "2026-12-14",
+    outlet: "Artificial Analysis",
+    url: "https://artificialanalysis.ai/speech-to-speech",
+    beat: "ranking",
+    models: [],
+  },
+  {
     id: "aa-robotics-gpt-6.3-astra-1211",
     title: "GPT-6.3 Astra scores 96 on AA-Robotics v0.1, the highest Artificial Analysis has measured",
     blurb:

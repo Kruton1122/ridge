@@ -24,6 +24,7 @@ export const VOICE_ROWS: VoiceRow[] = [
   { provider: "Phonic", model: "Phonic 1 (High)", index: "89", reasoning: "98.9%", dynamics: null, agentic: "79.9%", arenaElo: "1016", taskSuccess: "94.4%", ttfa: "0.61" },
   { provider: "Google", model: "Gemini 4 Live (High)", index: "87", reasoning: "97.9%", dynamics: "95.6%", agentic: "75.0%", arenaElo: "1023", taskSuccess: "90.7%", ttfa: "0.41" },
   { provider: "SpaceXAI", model: "Grok Voice 3.0", index: "86", reasoning: "98.5%", dynamics: "97.0%", agentic: "71.6%", arenaElo: "1068", taskSuccess: "94.8%", ttfa: "0.81" },
+  { provider: "Fish Audio", model: "Realtime1-Mini", index: "85", reasoning: "99.7%", dynamics: null, agentic: null, arenaElo: "1008", taskSuccess: "82.6%", ttfa: "1.45" },
   { provider: "OpenAI", model: "GPT-Live-1 (Astra, medium)", index: "84", reasoning: "90.1%", dynamics: "94.9%", agentic: "74.5%", arenaElo: "965", taskSuccess: "89.6%", ttfa: "1.34" },
   { provider: "OpenAI", model: "GPT-Live-1 (Sol, low)", index: "83", reasoning: "89.0%", dynamics: "97.3%", agentic: "59.3%", arenaElo: "987", taskSuccess: "90.4%", ttfa: "1.24" },
   { provider: "ElevenLabs", model: "Eleven Realtime v1 Max", index: "80", reasoning: "98.8%", dynamics: "94.1%", agentic: "47.6%", arenaElo: "995", taskSuccess: "89.1%", ttfa: "0.57" },

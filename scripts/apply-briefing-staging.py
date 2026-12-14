@@ -180,6 +180,10 @@ NAME_EXCLUDES = {
     # Muse Ember (1.0, released 9 Nov) must never take Muse Ember 1.1 board rows
     # (Vals writes "Ember 1.1", AA slug muse-ember-1-1). Fireworks' "Ember-1" is neither.
     "muse-ember": r"(?i)ember[\s_-]*1[\s._-]*1(?!\d)",
+    # DeepSeek-V4.1-Flash-1214 (14 Dec 2026) is a newer checkpoint with no Ridge row.
+    # The 1017 snapshot gate reads the name plus the variant hint, so a 1214 row
+    # whose hint mentions 1017 could otherwise land on the 1017 row.
+    "deepseek-v4.1-flash": r"(?<!\d)1214(?!\d)",
     # Nex N3-Flash-Preview is not the open base checkpoints (Nex N3-266B-Base,
     # Nex-N3-266B-Phase3) or the older Nex-N2 line (Nex-N2-Pro, Nex-N2.6).
     "nex-n3-flash-preview": r"(?i)(\bbase\b|phase[\s_-]*3|266\s*b|nex[\s_-]*n?2)",

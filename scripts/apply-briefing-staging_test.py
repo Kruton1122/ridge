@@ -7,6 +7,7 @@ hyphenated "Step-5" must stay on the preview.
 Run: python3 scripts/apply-briefing-staging_test.py
 """
 import importlib.util
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -223,6 +224,53 @@ class Gpt63AstraMatcherTest(unittest.TestCase):
     def test_astra_for_law_is_not_a_row(self):
         self.assertNotEqual(_id("Astra for Law 6.2 (Max)", self.models), "gpt-6.3-astra")
         self.assertNotEqual(_id("Astra for Law 6.2 (Max)", self.models), "gpt-6.2-astra")
+
+
+def _lands_on(name, model_id, models, variant_hint=None):
+    """True when a scraped row named NAME would be applied to MODEL_ID,
+    using the same matcher and gate checks as the apply loop."""
+    matched = mod.match_model(name, models, variant_hint)
+    if not matched or matched.get("ambiguous") or matched["model"]["id"] != model_id:
+        return False
+    raw = f"{name} {variant_hint or ''}"
+    exclude = mod.NAME_EXCLUDES.get(model_id)
+    if exclude and re.search(exclude, raw):
+        return False
+    gate = mod.SNAPSHOT_GATES.get(model_id)
+    if gate and not re.search(gate["pattern"], raw):
+        return False
+    return True
+
+
+class DeepSeek1214MatcherTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.models = mod.parse_models(CATALOG.read_text())
+
+    def test_1214_names_never_land_on_the_1017_row(self):
+        for name in (
+            "DeepSeek-V4.1-Flash-1214",
+            "DeepSeek V4.1 Flash 1214",
+            "DeepSeek V4.1 Flash 1214 (Max)",
+            "deepseek-v4-1-flash-1214",  # AA-style slug
+            "deepseek/deepseek-v4.1-flash-1214",  # Vals-style slug
+            "DeepSeek V4.1 Flash (1214)",
+        ):
+            for hint in (None, "1017 snapshot", "DeepSeek V4.1 Flash 1017"):
+                with self.subTest(name=name, hint=hint):
+                    self.assertFalse(_lands_on(name, "deepseek-v4.1-flash", self.models, hint))
+
+    def test_1017_names_still_land_on_the_row(self):
+        # A bare trailing "1017" with no hint is stripped by match_model as a date
+        # before the snapshot gate sees it (pre-existing; the apply loop passes the
+        # row note as the hint). Not covered here.
+
+        for name, hint in (
+            ("DeepSeek V4.1 Flash 1017 (Max)", None),
+            ("DeepSeek V4.1 Flash", "DeepSeek V4.1 Flash 1017"),
+        ):
+            with self.subTest(name=name, hint=hint):
+                self.assertTrue(_lands_on(name, "deepseek-v4.1-flash", self.models, hint))
 
 
 class NexN3FlashPreviewMatcherTest(unittest.TestCase):
