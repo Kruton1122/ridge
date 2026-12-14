@@ -944,3 +944,12 @@ Two new labs (`stepfun`, `xiaomi`) and two rows (`step-5-preview`, `mimo-v2.6-pr
 - Base weights: HF nex-agi/Nex-N3-266B-Base card license apache-2.0, 265.4B total / 13.8B active, 15.8T tokens, 1,048,576 context. SII page dated 2026.12.08. Wire sii-nex-n3-1208 covers the open base and the preview score. changelog 13 Dec entry. llms.txt one line.
 - Skipped: Aleph Alpha Bienenelfe-Mini (no independent score), Ai2 Olmo preview (not released).
 - Follow-up: the dry-run apply showed SWE-bench "Gemini 3 Flash Preview" matching nex-n3-flash-preview (contains, 91) and proposing a SWE insert of 75. Added a SNAPSHOT_GATES entry for nex-n3-flash-preview requiring "nex" in the scraped name, plus test cases for Gemini 3 Flash Preview and Gemini 3 Flash. Dry-run after: AA Nex N3-Flash-Preview accepted exactly, no Nex insert from other names; remaining material changes are the scrape-owned Arena+ inserts for GPT-6.3 Astra and Ling-3.2-flash (already in the unstaged 13 Dec scrape) plus the pre-existing Qwen 3.8 Max 0902 TB4 item.
+
+## 2026-12-14: half-week routine review before push
+
+- Routine committed 7a2872b locally; its push from Frank failed (no GitHub credentials). Reviewed before pushing.
+- Verified: GPT-6.3 Astra Arena+ 1538 level with Claude Fable 5.2, Ling-3.2-flash Arena+ 1494 (openlm.ai). GPT-6.3 Astra AA-Robotics v0.1 96 from AA post 2131542968603668871 (96, 17 points above GPT-6.2 Astra 79).
+- Undone scrape side effects: Qwen 3.8 Max Vals TB4 38.89 came from the separate "Qwen 3.8 Max 0902" row; Vals lists plain Qwen 3.8 Max at 34.343, #32. Restored 34.34, #32 of 75. Harvey LAB-AA notes had again lost their ungated figures and four Claude rows said "max with fallback"; restored, keeping the of-50 ranks and asOf 2026-12-14.
+- AA-Robotics now has 11 scores; rank notes still said "of 10". Re-ranked out of 11 (GPT-6.3 Astra #1, GPT-6.2 Astra #2, Sol #3, Fable 5.2 #4).
+- Changelog and llms.txt 14 Dec lines corrected to drop the Qwen 38.89 claim.
+- Checks: check:data 0 errors, 1 standing warning; typecheck clean.
