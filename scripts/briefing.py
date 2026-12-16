@@ -593,6 +593,11 @@ def _lab_variant(v):
     if not v:
         return None
     low = v.strip().lower()
+    # AA labels Anthropic rows "Max, Default Fallback". Ridge writes that effort
+    # as plain "max" (the catalog notes never carry "with fallback" for it).
+    low = re.sub(r"\s*,\s*default fallback\s*$", "", low).strip(" ,")
+    if not low:
+        return None
     if "fallback" in low:
         base = re.sub(r",?\s*(default fallback|with fallback|fallback)", "", low).strip(" ,")
         return f"{base} with fallback" if base else "with fallback"
@@ -651,22 +656,37 @@ def parse_aa_lab(src: str):
     total = int(tm.group(1)) if tm else (len(ranks) or None)
     seen = set()
     entries = []
+    # Older AA pages carried each chart object as "harveyLab" plus a
+    # "harveyLabBreakdown" with hallucinationsPerTask and ungatedAverageAllPass.
+    # Since about mid December 2026 the page data instead has flat objects with
+    # the gated rate in "score" and ungatedAverageAllPass beside it. Read both;
+    # if neither is found, only table rows remain and those have no ungated figure.
+    objects = []
     for m in re.finditer(r'"harveyLab":(-?[0-9.]+|null),"harveyLabBreakdown"', t):
         if m.group(1) == "null":
             continue
         o = _json_object_around(t, m.start())
         if not o or not isinstance(o.get("harveyLab"), (int, float)):
             continue
+        bd = o.get("harveyLabBreakdown") or {}
+        objects.append((o, float(o["harveyLab"]), bd.get("hallucinationsPerTask"), bd.get("ungatedAverageAllPass")))
+    if not objects:
+        for m in re.finditer(r'"ungatedAverageAllPass":\s*-?[0-9.]+', t):
+            o = _json_object_around(t, m.start())
+            if not o or "slug" not in o or not isinstance(o.get("score"), (int, float)):
+                continue
+            objects.append((o, float(o["score"]), o.get("hallucinationsPerTask"), o.get("ungatedAverageAllPass")))
+    for o, frac, halluc, ungated in objects:
         display = html.unescape(o.get("name") or "").strip()
         full = html.unescape(o.get("shortName") or display).strip()
         slug = o.get("slug") or full
         if not full or slug in seen:
             continue
         seen.add(slug)
-        dec = float(o["harveyLab"]) * 100
+        dec = frac * 100
         if dec < 0 or dec > 100:
             continue
-        bd = o.get("harveyLabBreakdown") or {}
+        bd = {"hallucinationsPerTask": halluc, "ungatedAverageAllPass": ungated}
         pm = re.search(r"\(([^)]+)\)\s*$", full)
         variant = _lab_variant(pm.group(1)) if pm else None
         base = re.sub(r"\s*\([^)]*\)\s*$", "", full).strip()

@@ -213,6 +213,35 @@ def guard_note(model_id, benchmark_id, note):
     return note or None
 
 
+# Dated snapshot suffixes (MMDD, as in Vals' "Qwen 3.8 Max 0902" or
+# "DeepSeek V4 Pro 0813"). match_model strips a trailing 4-digit tag before
+# matching, so "Qwen 3.8 Max 0902" arrived as plain "Qwen 3.8 Max" and, being
+# the higher score, claimed the undated row. A dated row now stays off an
+# undated catalog row unless that row is known to be scored from the dated
+# listing. A catalog row whose own id, name or aliases carry the tag (the
+# 1017 and 1019 snapshot rows) is dated itself and keeps its rows.
+_DATE_TAG = r"(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])"
+_TRAILING_DATE_RE = re.compile(r"[\s_\-]+" + _DATE_TAG + r"\s*$")
+_PAREN_DATE_RE = re.compile(r"\(\s*" + _DATE_TAG + r"\s*\)\s*$")
+# Undated rows that Ridge scores from a dated listing on the boards.
+DATED_LISTING_OK = {
+    # AA and Vals list DeepSeek V4 Pro only as "DeepSeek V4 Pro 0813".
+    "deepseek-v4-pro": {"0813"},
+}
+
+def dated_snapshot_mismatch(scraped_name, model):
+    """True when SCRAPED_NAME carries a trailing MMDD snapshot tag that the
+    undated catalog MODEL does not stand for."""
+    name = (scraped_name or "").strip()
+    m = _TRAILING_DATE_RE.search(name) or _PAREN_DATE_RE.search(name)
+    if not m:
+        return False
+    tag = m.group(1) + m.group(2)
+    own = " ".join([model["id"], model["name"], model["shortName"], *model["aliases"]])
+    if re.search(r"(?<!\d)" + tag + r"(?!\d)", own):
+        return False
+    return tag not in DATED_LISTING_OK.get(model["id"], set())
+
 def snapshot_note(model_id, note):
     """Swap the stale-checkpoint text in a score note for the snapshot label."""
     gate = SNAPSHOT_GATES.get(model_id)
@@ -494,7 +523,7 @@ def dot_claude_versions(name):
     )
 
 def match_model(scraped_name, models, variant_hint):
-    scraped_name = dot_claude_versions(scraped_name)
+    dated_name = dot_claude_versions(scraped_name)
     scraped_name = re.sub(r"\s*\b\d{4}\b\s*$", "", scraped_name or "").strip()
     thinking_base = None
     tm = re.match(r"^(.*?)\s+Thinking\s*$", scraped_name or "", re.I)
@@ -545,6 +574,8 @@ def match_model(scraped_name, models, variant_hint):
                 pass
             else:
                 return {"ambiguous": True, "top": top, "second": sec}
+    if dated_snapshot_mismatch(dated_name, top):
+        return None
     return {"model": top, "score": top_sc, "why": top_why}
 
 def format_snapshot_label(iso):
@@ -567,6 +598,8 @@ def fmt_score(n, benchmark_id):
         d = Decimal(str(n)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
         return str(int(d)) if d == d.to_integral() else format(d.normalize(), "f")
     return format_num(n)
+
+_UNGATED_RE = re.compile(r"\d+(?:\.\d+)?% before the hallucination gate")
 
 def tb4_note(prev_note, rank, total):
     """Refresh the "#N of M" rank in a Terminal-Bench 4.0 note and keep the rest."""
@@ -800,6 +833,12 @@ def main():
                     continue
                 snapshot_ok = True
                 logs.append("snapshot gate: %s row %r accepted for %s (%s)" % (benchmark_id, name, model_id, gate["label"]))
+            # Belt and braces with the same check inside match_model.
+            if dated_snapshot_mismatch(name, model):
+                if DRY_RUN:
+                    logs.append("dated snapshot: skip %s %r for undated row %s" % (benchmark_id, name, model_id))
+                unmatched.append({"benchmarkId": benchmark_id, "name": name, "value": num_val})
+                continue
             if model_id in used:
                 # keep higher sourced value for this model/benchmark
                 prev_u = next((u for u in updates if u["modelId"]==model_id and u["benchmarkId"]==benchmark_id), None)
@@ -920,6 +959,13 @@ def main():
             # Harvey LAB-AA: the note is built only from AA's figures, so take it whole.
             if benchmark_id in ("harvey-lab-aa", "aa-robotics"):
                 next_note = note or prev.get("note")
+            # Harvey LAB-AA: a row AA only lists in its HTML table (no chart
+            # object, e.g. GLM-5.3) has no ungated figure. Keep the one already
+            # on the board rather than dropping it.
+            if benchmark_id == "harvey-lab-aa" and next_note and prev_note:
+                prev_ungated = _UNGATED_RE.search(prev_note)
+                if prev_ungated and not _UNGATED_RE.search(next_note):
+                    next_note = f"{next_note}; {prev_ungated.group(0)}"
             if snapshot_ok:
                 next_note = snapshot_note(model_id, next_note)
             next_note = guard_note(model_id, benchmark_id, next_note)

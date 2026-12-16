@@ -303,5 +303,66 @@ class NexN3FlashPreviewMatcherTest(unittest.TestCase):
                 self.assertNotEqual(_id(name, self.models), "nex-n3-flash-preview")
 
 
+class DatedSnapshotMatcherTest(unittest.TestCase):
+    """A dated snapshot row (trailing MMDD) must not land on the undated base row.
+
+    Vals Terminal-Bench 4.0 lists "Qwen 3.8 Max 0902" (38.889) beside plain
+    "Qwen 3.8 Max" (34.343). match_model strips the trailing date, so the 0902
+    row matched the plain row and, scoring higher, overwrote 34.34.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.models = mod.parse_models(CATALOG.read_text())
+
+    def test_qwen_0902_never_lands_on_plain_qwen_38_max(self):
+        for name in (
+            "Qwen 3.8 Max 0902",  # Vals Terminal-Bench 4.0 name
+            "Qwen3.8-Max-0902",
+            "qwen3.8-max-0902",  # Vals slug
+            "alibaba/qwen3.8-max-0902",
+            "Qwen 3.8 Max (0902)",
+        ):
+            with self.subTest(name=name):
+                self.assertFalse(_lands_on(name, "qwen-3.8-max", self.models))
+                self.assertIsNone(_id(name, self.models))
+
+    def test_plain_qwen_38_max_still_lands(self):
+        for name in ("Qwen 3.8 Max", "Qwen3.8-Max", "Qwen3.8 Max"):
+            with self.subTest(name=name):
+                self.assertTrue(_lands_on(name, "qwen-3.8-max", self.models))
+
+    def test_other_dated_suffixes_stay_off_undated_rows(self):
+        for name, model_id in (
+            ("GPT-6.3 Astra 1110", "gpt-6.3-astra"),
+            ("Claude Fable 5.2 1201", "claude-fable-5.2"),
+            ("GLM-5.4-0915", "glm-5.4"),
+        ):
+            with self.subTest(name=name):
+                self.assertFalse(_lands_on(name, model_id, self.models))
+
+    def test_known_dated_listings_still_land(self):
+        # AA and Vals list DeepSeek V4 Pro as "DeepSeek V4 Pro 0813".
+        for name in ("DeepSeek V4 Pro 0813", "Deepseek v4 Pro 0813"):
+            with self.subTest(name=name):
+                self.assertTrue(_lands_on(name, "deepseek-v4-pro", self.models))
+        # Rows that are themselves dated snapshots keep their dated listings.
+        self.assertTrue(_lands_on("DeepSeek V4.1 Flash 1017 (Max)", "deepseek-v4.1-flash", self.models))
+        # A bare trailing "1019" is stripped before the snapshot gate, same
+        # pre-existing quirk as "1017"; with the tag elsewhere in the name it lands.
+        self.assertTrue(_lands_on("Ling-3.1-flash-1019 (x)", "ling-3.1-flash-1019", self.models))
+
+
+class HarveyUngatedCarryTest(unittest.TestCase):
+    """Apply keeps an ungated figure already on a Harvey note when the scrape row has none."""
+
+    def test_regex_finds_the_ungated_segment(self):
+        note = "variant: max; #44 of 50; 3.94 material hallucinations per task; 13.9% before the hallucination gate"
+        m = mod._UNGATED_RE.search(note)
+        self.assertIsNotNone(m)
+        self.assertEqual(m.group(0), "13.9% before the hallucination gate")
+        self.assertIsNone(mod._UNGATED_RE.search("variant: max; #44 of 50; 3.94 material hallucinations per task"))
+
+
 if __name__ == "__main__":
     unittest.main()
