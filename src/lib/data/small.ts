@@ -18,7 +18,7 @@ export interface SmallRow {
   weightsUrl: string;
 }
 
-export const SMALL_AS_OF = "2026-12-14";
+export const SMALL_AS_OF = "2026-12-17";
 export const SMALL_SOURCE = { name: "Artificial Analysis", url: "https://artificialanalysis.ai/leaderboards/models" };
 /** Inclusive cutoff for official total parameters, in billions. */
 export const SMALL_MAX_PARAMS_B = 20;
@@ -50,3 +50,7 @@ export const SMALL_ROWS: SmallRow[] = [
   { id: "nvidia-nemotron-3-nano-4b", lab: "NVIDIA", name: "NVIDIA Nemotron 3 Nano 4B", index: "1.82", officialParams: 3973556832, cardNote: "official card: 3.97e9 parameters", license: "NVIDIA Nemotron Open Model License", licenseUrl: "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/", weightsUrl: "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16" },
   { id: "lfm3-vl-2b", lab: "Liquid AI", name: "LFM3-VL-2B", index: "1.71", officialParams: 1918181888, cardNote: "vision-language model", license: "LFM Open License v1.0", licenseUrl: "https://www.liquid.ai/lfm-license", weightsUrl: "https://huggingface.co/LiquidAI/LFM3-VL-2B" },
 ];
+
+/* Candidates noted by the last scrape (not added; official totals unconfirmed):
+   Gemma 4 12B (Reasoning) slug=gemma-4-12b index=3.43 AA 12B
+*/
