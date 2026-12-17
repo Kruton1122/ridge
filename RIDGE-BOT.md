@@ -982,3 +982,9 @@ Two new labs (`stepfun`, `xiaomi`) and two rows (`step-5-preview`, `mimo-v2.6-pr
 - Wires: aa-deepseek-v4.1-flash-1214-1216, aa-gemini-live-duplex-1-1216, arena-gpt-6.3-astra-text-3d-1216 (Arena Text 1549 is Arena, not the Arena+ column, which stays 1538), google-gemini-titanium-1216 (vendor claims only). No desk piece. Stars unchanged: Grok Build on Frank is still signed out (no ~/.grok/auth.json), so no X sentiment read.
 - Skipped: Muse Video 2 / Muse Image 2 (media, not LLM board), Seed-2.2-turbo Code Arena WebDev 1672 (no row), Arena API launch, Perplexity Hydra 1 Flash on Vals Legal Research Bench v2, Gemma 4 12B small candidate (AA 3.43; left as the scrape's note).
 - Tests: apply-briefing-staging_test 35 OK (was 33); briefing_lab_test OK. check:data 0 errors, 1 standing warning; typecheck clean.
+
+## 2026-12-17: half-week routine review before push
+
+- Reviewed local 48e444e (scrape) and e95371e (news). Qwen 3.8 Max TB4 stayed 34.34, all Harvey ungated figures kept (GLM-5.3 13.9%), no "max with fallback".
+- Qwen 3.8 Max TB4 rank note moved from #32 to #33 of 75, matching Vals. Claude Fable 5.1 Harvey note 1.32 to 1.33 (AA 1.325 rounded half-up). GPT-6.3 Astra Harvey note gained its 17.5% ungated figure.
+- Restored the GPT-6.2 Astra AA-Robotics note to "#1 of 10 on 17 November, now #2 of 11"; the known re-rank bug had rewritten it again.
