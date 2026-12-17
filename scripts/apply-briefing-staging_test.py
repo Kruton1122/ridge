@@ -260,6 +260,20 @@ class DeepSeek1214MatcherTest(unittest.TestCase):
                 with self.subTest(name=name, hint=hint):
                     self.assertFalse(_lands_on(name, "deepseek-v4.1-flash", self.models, hint))
 
+    def test_1214_names_land_on_the_1214_row(self):
+        for name in (
+            "DeepSeek V4.1 Flash 1214",  # AA leaderboard name
+            "DeepSeek-V4.1-Flash-1214",
+        ):
+            with self.subTest(name=name):
+                self.assertTrue(_lands_on(name, "deepseek-v4.1-flash-1214", self.models, "best effort/variant: max"))
+
+    def test_other_v4_1_flash_names_never_land_on_the_1214_row(self):
+        for name in ("DeepSeek V4.1 Flash", "DeepSeek V4.1 Flash 1017", "DeepSeek V4.1 Flash (max)"):
+            for hint in (None, "best effort/variant: max", "1017 snapshot"):
+                with self.subTest(name=name, hint=hint):
+                    self.assertFalse(_lands_on(name, "deepseek-v4.1-flash-1214", self.models, hint))
+
     def test_1017_names_still_land_on_the_row(self):
         # A bare trailing "1017" with no hint is stripped by match_model as a date
         # before the snapshot gate sees it (pre-existing; the apply loop passes the

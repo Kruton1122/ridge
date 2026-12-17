@@ -62,6 +62,12 @@ SNAPSHOT_GATES = {
         "stale": "earlier Ling-3.1-flash checkpoint",
         "label": "1019 snapshot",
     },
+    # DeepSeek-V4.1-Flash-1214 (14 Dec 2026); only rows tagged 1214 count.
+    "deepseek-v4.1-flash-1214": {
+        "pattern": r"(?<!\d)1214(?!\d)",
+        "stale": "1017 snapshot",
+        "label": "1214 snapshot",
+    },
     # Inkling 2 Small vs Inkling 2 Mini and vs earlier Inkling Small (no Ridge row).
     "inkling-2-small": {
         "pattern": r"(?i)inkling\s*[-_]?2\s*[-_]?small",
@@ -180,10 +186,12 @@ NAME_EXCLUDES = {
     # Muse Ember (1.0, released 9 Nov) must never take Muse Ember 1.1 board rows
     # (Vals writes "Ember 1.1", AA slug muse-ember-1-1). Fireworks' "Ember-1" is neither.
     "muse-ember": r"(?i)ember[\s_-]*1[\s._-]*1(?!\d)",
-    # DeepSeek-V4.1-Flash-1214 (14 Dec 2026) is a newer checkpoint with no Ridge row.
+    # DeepSeek-V4.1-Flash-1214 (14 Dec 2026) is a newer checkpoint with its own row.
     # The 1017 snapshot gate reads the name plus the variant hint, so a 1214 row
     # whose hint mentions 1017 could otherwise land on the 1017 row.
     "deepseek-v4.1-flash": r"(?<!\d)1214(?!\d)",
+    # The 1214 row never takes 1017 snapshot listings.
+    "deepseek-v4.1-flash-1214": r"(?<!\d)1017(?!\d)",
     # Nex N3-Flash-Preview is not the open base checkpoints (Nex N3-266B-Base,
     # Nex-N3-266B-Phase3) or the older Nex-N2 line (Nex-N2-Pro, Nex-N2.6).
     "nex-n3-flash-preview": r"(?i)(\bbase\b|phase[\s_-]*3|266\s*b|nex[\s_-]*n?2)",
@@ -525,6 +533,11 @@ def dot_claude_versions(name):
 def match_model(scraped_name, models, variant_hint):
     dated_name = dot_claude_versions(scraped_name)
     scraped_name = re.sub(r"\s*\b\d{4}\b\s*$", "", scraped_name or "").strip()
+    # Keep a stripped MMDD tag visible to the snapshot gates and name excludes
+    # in score_confidence, so "DeepSeek V4.1 Flash 1214" can reach the 1214 row.
+    tag_m = _TRAILING_DATE_RE.search((dated_name or "").strip())
+    if tag_m:
+        variant_hint = f"{variant_hint or ''} {tag_m.group(1)}{tag_m.group(2)}".strip()
     thinking_base = None
     tm = re.match(r"^(.*?)\s+Thinking\s*$", scraped_name or "", re.I)
     if tm:

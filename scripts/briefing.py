@@ -88,6 +88,7 @@ BOARD_WATCH = (
     "minimax-m4",          # MiniMax, API 2026-12-03 ($0.80/$3.10, 1M ctx); Vals TB4 44.95; blank AA/Arena+/CursorBench/Harvey; proprietary until weights; not M3.1 Flash
     "qwen-4-35b-a3b",      # Alibaba, Apache 2.0 weights 2026-12-03; AA v5 25 xhigh; blank Arena+/Vals/CursorBench/Harvey; not Qwen4-Max or Qwen3.8
     "nex-n3-flash-preview", # SII, preview per AA 2026-12-11; AA v5 30 max; proprietary, API-only; not Nex N3-266B-Base or Nex-N2
+    "deepseek-v4.1-flash-1214", # DeepSeek 1214 checkpoint; AA v5 41 max (16 Dec); MIT; never the 1017 row
 )
 
 

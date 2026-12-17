@@ -1,5 +1,14 @@
 export const CHANGELOG = [
   {
+    date: "2026-12-17",
+    title: "DeepSeek V4.1 Flash 1214 row at AA 41; Gemini Live Duplex 1 tops /voice; GPT-6.3 Astra Text and 3D wires",
+    items: [
+      "New model: DeepSeek V4.1 Flash 1214 (aa-deepseek-v4.1-flash-1214-1216). DeepSeek, MIT weights, released 14 December 2026, 1M context, $0.30 / $1.20 per 1M at peak; the deepseek-flash API id now serves it. AA Intelligence Index v5 41 at max (40.64 unrounded), up from 32 for 1017. Vals Terminal-Bench 4.0 and Arena+ blank. The matcher now passes a trailing MMDD tag to the snapshot gates, so names tagged 1214 reach the new row and never the DeepSeek V4.1 Flash row, which keeps its 1017 scores. Sources: https://artificialanalysis.ai/leaderboards/models https://api-docs.deepseek.com/quick_start/pricing",
+      "Daily scrape 17 December: as-of dates only, no score value changes. Voice: Gemini Live Duplex 1 (Medium) 91 and Gemini Live 1 (High) 90 join the top of /voice from AA's Speech to Speech table (aa-gemini-live-duplex-1-1216). Source: https://artificialanalysis.ai/speech-to-speech",
+      "Wires: GPT-6.3 Astra #1 in Arena's Text Arena at 1549 and on Arena 3D and AA-3D v2 (arena-gpt-6.3-astra-text-3d-1216); Google DeepMind's Gemini Titanium cybersecurity model, vendor claims only, no row (google-gemini-titanium-1216). Sources: https://x.com/arena/status/2132948985224794121 https://x.com/GoogleDeepMind/status/2133231054593167371",
+    ],
+  },
+  {
     date: "2026-12-14",
     title: "GPT-6.3 Astra AA-Robotics 96 and Arena+ 1538; Vals Index, Agent Arena and Beam 2.0 checkpoint wires; half-week note",
     items: [

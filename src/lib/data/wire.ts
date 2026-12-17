@@ -11,6 +11,50 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "aa-deepseek-v4.1-flash-1214-1216",
+    title: "Artificial Analysis scores DeepSeek V4.1 Flash 1214 at 41, and Ridge adds a row",
+    blurb:
+      "Artificial Analysis now scores DeepSeek-V4.1-Flash-1214, the checkpoint DeepSeek released on 14 December 2026. Its leaderboard lists DeepSeek V4.1 Flash 1214 at max effort at 41 on the Intelligence Index v5 (40.64 unrounded), against 32 for the 1017 build, at $0.86 per Index task. On AA's Coding Agent Index it gains 12 points to 49, level with Kimi K3.1 Pro as the top open-weights model, measured in DeepSeek Harness; AA measures 54% on Terminal-Bench 4.1 there, against DeepSeek's own 61.1% with Claude Code. AA gives 552B total and 16B active parameters. Vals puts it #2 among open-weight models on the Vals Index, 1.8 points above the 1017 release and less than half a point behind MiniMax-M4, and Arena's Agent Arena Index has it at 1152, the #3 open model and the only open-weight model on its cost frontier at a $0.15 median per task. DeepSeek's pricing page says the deepseek-flash API id now serves the 1214 checkpoint at the same price. Ridge adds a DeepSeek V4.1 Flash 1214 row with the AA score; Vals Terminal-Bench 4.0 and Arena+ do not list it yet, and the DeepSeek V4.1 Flash row keeps its 1017 scores.",
+    date: "2026-12-16",
+    outlet: "Artificial Analysis",
+    url: "https://x.com/ArtificialAnlys/status/2133008110524805444",
+    beat: "ranking",
+    models: ["deepseek-v4.1-flash-1214", "deepseek-v4.1-flash", "minimax-m4"],
+  },
+  {
+    id: "aa-gemini-live-duplex-1-1216",
+    title: "Google's Gemini Live Duplex 1 takes #1 on AA's Speech to Speech Index and the Voice board",
+    blurb:
+      "Google DeepMind rolled out Gemini Live Duplex 1, which can see, listen and talk at once, in Google AI Studio on 16 December 2026, alongside Gemini Live 1, an upgraded audio model for real-time voice apps. Artificial Analysis puts Gemini Live Duplex 1 (Medium) #1 on its Speech to Speech Index at 90.9 and Gemini Live 1 (High) #3 at 89.6, with Phonic 1.1 (High) between them at 90.2. On τ-Voice 2.0, Gemini Live 1 is #2 at 86.9% and Duplex #4 at 84.7%, and Gemini Live 1 has the top Task Success Rate in AA's Speech Agent Arena at 95.8%. Both start speaking in under 0.6 seconds. AA lists $3.59 per hour for Gemini Live 1 and $8.12 for Duplex. Ridge's Voice board, refreshed from AA's table on 17 December, now leads with Gemini Live Duplex 1 (Medium) at 91 (Arena Preference Elo 1112), then Gemini Live 1 (High) and Phonic 1.1 (High) at 90 each.",
+    date: "2026-12-16",
+    outlet: "Artificial Analysis",
+    url: "https://x.com/ArtificialAnlys/status/2133291149771334036",
+    beat: "ranking",
+    models: [],
+  },
+  {
+    id: "arena-gpt-6.3-astra-text-3d-1216",
+    title: "GPT-6.3 Astra takes #1 in Arena's Text Arena and leads both 3D benchmarks",
+    blurb:
+      "Arena said on 15 December that GPT-6.3 Astra (Max) is the new #1 in its Text Arena at 1549, ahead of Gemini 4 Carbon (High) by 21 points, Gemini 4 Argon (High) by 26, Muse Wonder (Max) by 36 and Gemini 4 Neon (xHigh) by 38. On 16 December it also took #1 on the Arena 3D Leaderboard at 2070, 156 points ahead of Claude Fable 5.2 (xHigh), at a median $9.42 per task against $12.16 for Fable. The same day Artificial Analysis launched AA-3D v2, which gives models an L4 GPU, internet access and up to 20 hours and 1,000 turns per scene (v1 had neither tool, and 3 hours and 250 turns). AA names GPT-6.3 Astra, GPT-6.2 Sol, Gemini 4 Neon and Claude Fable 5.2 as its top four, and Kimi K3.1 Pro as the top open-weights model at #8. Ridge's Arena column reads Arena+ at openlm.ai, which lists GPT-6.3 Astra at 1538 as of 17 December, so the row does not change. Neither 3D board is a Ridge column.",
+    date: "2026-12-16",
+    outlet: "Arena",
+    url: "https://x.com/arena/status/2132948985224794121",
+    beat: "ranking",
+    models: ["gpt-6.3-astra", "claude-fable-5.2", "gemini-4-neon", "gemini-4-carbon", "gemini-4-argon", "muse-wonder", "gpt-6.2-sol", "kimi-k3.1-pro"],
+  },
+  {
+    id: "google-gemini-titanium-1216",
+    title: "Google DeepMind introduces Gemini Titanium, a cybersecurity model",
+    blurb:
+      "Google DeepMind introduced Gemini Titanium on 16 December 2026 as its frontier cybersecurity model, built to outpace automated attacks. Google says it reaches state-of-the-art results on external benchmarks including CWE-Bench v2, for patching code vulnerabilities, and WebExploitBench v1.2, for penetration testing. Those are Google's claims. Ridge adds no row until an independent score appears.",
+    date: "2026-12-16",
+    outlet: "Google DeepMind",
+    url: "https://x.com/GoogleDeepMind/status/2133231054593167371",
+    beat: "labs",
+    models: [],
+  },
+  {
     id: "deepseek-v4.1-flash-1214",
     title: "DeepSeek updates V4.1 Flash to the 1214 checkpoint and releases the weights under MIT",
     blurb:
