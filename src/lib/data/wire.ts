@@ -11,6 +11,28 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "mistral-5-nano-flash-1217",
+    title: "Mistral and NVIDIA release Mistral 5 Nano and Flash previews, with no independent score yet",
+    blurb:
+      "Mistral AI, with NVIDIA and the Nemotron Coalition, released previews of Mistral 5 Nano and Mistral 5 Flash, which it calls the NemoChonks, on 17 December 2026. Both are open-weight mixture-of-experts models with a 1M token context, on Hugging Face as mistralai/NemoChonk-Nano-95B-A7B-Preview and mistralai/NemoChonk-Flash-422B-A24B-Preview, under the Mistral 5 Ecosystem Open-Weight License, a modified MIT license. Mistral gives Nano 95B total and 7B active parameters, small enough to run on a single NVIDIA Hopper GPU, and Flash 422B total and 24B active. Preview API prices are $0.105 input, $0.0125 cached input and $0.30 output per 1M tokens for Nano, and $0.21, $0.025 and $0.60 for Flash. Mistral says Flash scores 40.4 on the AA Intelligence Index and that the two take 2 of the top 5 open-weight spots there; those are Mistral's claims. As of 17 December, Artificial Analysis, Vals Terminal-Bench 4.0, Arena+, CursorBench, Harvey LAB-AA, AA Cyber and AA-Robotics list neither model, so Ridge adds no row. Neither qualifies for /small, since both are well over 20B total parameters.",
+    date: "2026-12-17",
+    outlet: "Mistral AI",
+    url: "https://mistral.ai/news/mistral-5/",
+    beat: "release",
+    models: [],
+  },
+  {
+    id: "aa-muse-realtime-voice-1217",
+    title: "Meta's Muse Realtime Voice scores 87 on AA's Speech to Speech Index, sixth on the Voice board",
+    blurb:
+      "Meta introduced Muse Realtime Voice on 17 December 2026, a speech-to-speech model that already powers voice in Muse and is now in the Meta Model API. Artificial Analysis's Speech to Speech table lists Muse Realtime Voice at a Speech to Speech Index of 87, sixth of the 26 systems with an Index, tied at 87 with Gemini 4 Live (High) and ahead of Grok Voice 3.0 at 86. AA's other cells are 98.4% Speech Reasoning, 94.3% Conversational Dynamics, Arena Preference Elo 1059, Task Success Rate 82.7% and 0.88 seconds to first audio; Agentic Performance is blank. AA lists $1.41 per hour of input audio. Meta says the AA score uses a Muse Ember 1.0 Max backend. Ridge adds the row to the Voice board with AA's cells.",
+    date: "2026-12-17",
+    outlet: "Artificial Analysis",
+    url: "https://artificialanalysis.ai/speech-to-speech",
+    beat: "ranking",
+    models: [],
+  },
+  {
     id: "aa-deepseek-v4.1-flash-1214-1216",
     title: "Artificial Analysis scores DeepSeek V4.1 Flash 1214 at 41, and Ridge adds a row",
     blurb:
