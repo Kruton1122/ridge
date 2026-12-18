@@ -612,6 +612,73 @@ def fmt_score(n, benchmark_id):
         return str(int(d)) if d == d.to_integral() else format(d.normalize(), "f")
     return format_num(n)
 
+_HIST_RANK_RE = re.compile(
+    r"#\d+ of \d+(?= on \d{1,2} [A-Z][a-z]+\b)"
+)
+
+
+def robotics_rank_note(old, rank, total):
+    """Refresh the current "#N of M" in an AA-Robotics note.
+
+    A historical rank tied to a date ("#1 of 10 on 17 November, now #2 of 11")
+    is never rewritten: when the note has "now #N of M", only that part moves,
+    and a dated rank is skipped when picking the rank to refresh.
+    """
+    tag = f"#{rank} of {total}"
+    if not old:
+        return tag
+    now = re.search(r"\bnow #\d+ of \d+", old)
+    if now:
+        return old[: now.start()] + "now " + tag + old[now.end():]
+    for m in re.finditer(r"#\d+ of \d+", old):
+        if _HIST_RANK_RE.match(old, m.start()):
+            continue
+        return old[: m.start()] + tag + old[m.end():]
+    if _HIST_RANK_RE.search(old):
+        # Only a historical dated rank: keep it and append the current rank.
+        return f"{old}; now {tag}"
+    return f"{tag}; {old}"
+
+
+def aa_version_key(label):
+    """(major, minor) of an AA Index version label; patch levels (v5.0.2) stay in the v5.0 series."""
+    if not label:
+        return None
+    m = re.search(r"v?(\d+)(?:\.(\d+))?", str(label))
+    if not m:
+        return None
+    return (int(m.group(1)), int(m.group(2) or 0))
+
+
+def ridge_aa_version(catalog_src):
+    """Version label of Ridge's live aa-intelligence board, e.g. "v5.0"."""
+    m = re.search(r'id: "aa-intelligence",\s*name: "([^"]+)"', catalog_src)
+    if not m:
+        return None
+    v = re.search(r"v\d+(?:\.\d+)*", m.group(1))
+    return v.group(0) if v else None
+
+
+def aa_version_block_reason(pull, catalog_src):
+    """Why the aa-intelligence bucket must be skipped, or None when versions agree.
+
+    Ridge never mixes AA Intelligence Index versions in one column. If AA's live
+    version (recorded by briefing.py as pull["aa_index_version"]) is a different
+    series from Ridge's board label, or cannot be read, the AA scores are not applied.
+    """
+    ridge = ridge_aa_version(catalog_src)
+    live = pull.get("aa_index_version")
+    rk = aa_version_key(ridge)
+    lk = aa_version_key(live)
+    if rk is None:
+        return f"Ridge aa-intelligence board label carries no version ({ridge!r})"
+    if lk is None:
+        return f"AA live Intelligence Index version not recorded in the pull ({live!r}); Ridge board is {ridge}"
+    if lk != rk:
+        return f"AA live Intelligence Index is {live}, Ridge aa-intelligence column is {ridge}"
+    return None
+
+
 _UNGATED_RE = re.compile(r"\d+(?:\.\d+)?% before the hallucination gate")
 
 def tb4_note(prev_note, rank, total):
@@ -1010,10 +1077,19 @@ def main():
                 "matchWhy": matched["why"], "note": next_note, "scrapedName": name,
             })
     # aa-intelligence from AA site ONLY — never aaii_openlm
-    apply_bucket("aa-intelligence", pull.get("aa_index") or [], lambda r: {
-        "name": r["name"], "value": r.get("score"), "note": r.get("note"), "variantHint": r.get("note"),
-        "decimal": r.get("scoreDecimal"),
-    })
+    # Version guard: skip the whole AA bucket when AA's live Index version is not
+    # the version Ridge's column holds (e.g. AA moved to v5.1 while Ridge stays v5.0).
+    aa_block = aa_version_block_reason(pull, catalog_src)
+    if aa_block:
+        msg = f"aa-intelligence SKIPPED (version guard): {aa_block}; AA scores left unchanged"
+        logs.append(msg)
+        safety_skips.append(msg)
+        print(msg, file=sys.stderr)
+    else:
+        apply_bucket("aa-intelligence", pull.get("aa_index") or [], lambda r: {
+            "name": r["name"], "value": r.get("score"), "note": r.get("note"), "variantHint": r.get("note"),
+            "decimal": r.get("scoreDecimal"),
+        })
     # aa-cyber from AA's Cyber Index page data (unrounded score, refusal rates)
     apply_bucket("aa-cyber", pull.get("aa_cyber") or [], lambda r: {
         "name": r["name"], "value": r.get("score"), "note": r.get("note"),
@@ -1070,7 +1146,7 @@ def main():
             rank = 1 + sum(1 for o in u_vals if o > v)
             old = sc.get("note") or ""
             tag = f"#{rank} of {u_total}"
-            new = re.sub(r"#\d+ of \d+", tag, old, count=1) if re.search(r"#\d+ of \d+", old) else (f"{tag}; {old}" if old else tag)
+            new = robotics_rank_note(old, rank, u_total)
             if new == old:
                 continue
             nxt = {"modelId": sc["modelId"], "benchmarkId": "aa-robotics", "value": v,

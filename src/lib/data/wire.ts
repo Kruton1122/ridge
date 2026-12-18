@@ -11,6 +11,61 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "google-gemini-helium-1218",
+    title: "Google DeepMind releases Gemini Helium, CursorBench 57.4 at Extra High",
+    blurb:
+      "Google DeepMind released Gemini Helium on 18 December 2026, its successor to Gemini 4 Hydrogen, built for speed, efficiency and high-volume workloads. It has a 1M token context and costs $1.50 / $7.50 per 1M input / output tokens, the same as Hydrogen, with cached input at $0.075. It is available in the Gemini API, Google AI Studio and Google Antigravity, and is rolling out in the Gemini app and in AI Mode in Search. CursorBench 4.1 lists Gemini Helium at 57.4% at Extra High, its best published setting (High 54.7%, Medium 45.3%, Low 29.0%, Minimal 25.4%), and Ridge adds a Gemini Helium row with that score. Artificial Analysis scores Helium 55 at xhigh and 50 at default high on its Intelligence Index v5.1, which AA launched the same day; Ridge's AA column stays on v5.0, so the AA cell is blank. AA also reports 251 output tokens per second and $3.80 per Index task at xhigh. Vals Terminal-Bench 4.0 and Arena+ do not list Helium yet.",
+    date: "2026-12-18",
+    outlet: "Google",
+    url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+    beat: "release",
+    models: ["gemini-helium"],
+  },
+  {
+    id: "aa-cyber-mistral-5-flash-nano-1218",
+    title: "Mistral 5 Flash and Nano score 65 and 64 on the AA Cyber Index, and Ridge adds rows",
+    blurb:
+      "Artificial Analysis's Cyber Index page lists Mistral 5 Flash (Max) at 65 (65.04 unrounded) and Mistral 5 Nano (Max) at 64 (64.37 unrounded), and says Flash and Nano follow GPT-6 Sol (Daybreak Blue, max) at 69. Neither declined any tasks. Mistral AI and NVIDIA released both as open-weight previews on 17 December 2026: Flash has 422B total and 24B active parameters, Nano 95B total and 7B active, both under the Mistral 5 Ecosystem Open-Weight License. Ridge adds a row for each with the AA Cyber score. AA's live Intelligence Index is now v5.1, where it lists Flash at 37 and Nano at 33; Ridge's AA column stays on v5.0, so those AA cells are blank. Neither is on /small, since both are well over 20B total parameters.",
+    date: "2026-12-18",
+    outlet: "Artificial Analysis",
+    url: "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index",
+    beat: "ranking",
+    models: ["mistral-5-flash", "mistral-5-nano"],
+  },
+  {
+    id: "aa-inkling-interaction-1218",
+    title: "Thinking Machines' Inkling Interaction scores 87 on AA's Speech to Speech Index, and /voice adds both rows",
+    blurb:
+      "Thinking Machines Lab introduced Inkling Interaction on 17 December 2026, an always-on real-time interaction model that can run parallel output streams for agentic tasks. It is available in the Thinking Machines playground, and the Interaction API has a waitlist. Artificial Analysis's Speech to Speech table lists two rows, both at a Speech to Speech Index of 87. Inkling Interaction (Inkling 2) is 87.24 unrounded, with 99.1% Speech Reasoning, Arena Preference Elo 970, Task Success Rate 88.8% and 0.79 seconds to first audio. Inkling Interaction is 86.77 unrounded, with 97.7% Speech Reasoning, Arena Preference Elo 1041, Task Success Rate 90.4% and 0.63 seconds to first audio. Conversational Dynamics and Agentic Performance are blank for both, and AA lists no hourly cost. Ridge adds both rows to the Voice board with AA's cells.",
+    date: "2026-12-17",
+    outlet: "Thinking Machines Lab",
+    url: "https://thinkingmachines.ai/news/inkling-interaction/",
+    beat: "release",
+    models: [],
+  },
+  {
+    id: "openai-gpt-live-1.2-1218",
+    title: "OpenAI releases GPT-Live-1.2 with full-duplex video, not yet on AA Speech to Speech",
+    blurb:
+      "OpenAI released GPT-Live-1.2 on 18 December 2026, a full-duplex voice model with native live video input that can listen, speak and see at the same time, plus screen sharing on phones. It is the default voice model for ChatGPT Plus, Pro, Business and Enterprise and powers voice in Codex; GPT-Live-1.2 Quip is the default voice model for ChatGPT Free and Go. OpenAI adds 15 new ChatGPT voices, for 41 in total, and 10 new API voices, for 40 in total, and the model is available in the API as gpt-live-1.2. OpenAI says GPT-Live-1.2 scored higher than or tied every other model it evaluated on 4 of 5 video benchmarks, and higher than every other model on 4 of 5 voice benchmarks; those are OpenAI's claims. Artificial Analysis's Speech to Speech table does not list GPT-Live-1.2 yet, so /voice adds no row.",
+    date: "2026-12-18",
+    outlet: "OpenAI",
+    url: "https://openai.com/index/introducing-gpt-live-1-2/",
+    beat: "release",
+    models: [],
+  },
+  {
+    id: "aa-intelligence-index-v5.1-1218",
+    title: "Artificial Analysis moves its Intelligence Index to v5.1; Ridge's AA column stays on v5.0 for now",
+    blurb:
+      "On 18 December 2026 Artificial Analysis switched its live Intelligence Index from v5.0.2 to v5.1. FrontierPhysics, a BenchFlow benchmark, replaces CritPt v2 (Hard Subset) at the same 10% weight, AutomationBench-AA moves to 1.5, and GDP.pdf v1.1 is now agentic. AA says scores fall about 3 points on average and are not directly comparable with v5.0.2. On v5.1, AA lists Claude Fable 5.2 (max) at 62, GPT-6.3 Astra (max) at 61 and Gemini 4 Neon (xhigh) at 59. AA's live board no longer shows a v5.1 score for 20 of the models on Ridge's AA column, including GPT-6.2 Astra, Gemini 4 Argon and Claude Fable 5.1. Ridge's AA column stays on v5.0 until a cutover is decided, and a new version guard stops the daily scrape from writing v5.1 scores into it.",
+    date: "2026-12-18",
+    outlet: "Artificial Analysis",
+    url: "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
+    beat: "ranking",
+    models: [],
+  },
+  {
     id: "mistral-5-nano-flash-1217",
     title: "Mistral and NVIDIA release Mistral 5 Nano and Flash previews, with no independent score yet",
     blurb:

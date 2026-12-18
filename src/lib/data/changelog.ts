@@ -1,5 +1,15 @@
 export const CHANGELOG = [
   {
+    date: "2026-12-18",
+    title: "Gemini Helium row at CursorBench 57.4; Mistral 5 Flash and Nano rows at AA Cyber 65 and 64; Inkling Interaction on /voice; AA Index v5.1 guard",
+    items: [
+      "New model: Gemini Helium (Google DeepMind, released 18 December 2026, successor to Gemini 4 Hydrogen, 1M context, $1.50 / $7.50 per 1M tokens). CursorBench 4.1 57.4 (Extra High, best published; High 54.7, Medium 45.3, Low 29.0, Minimal 25.4). AA Intelligence Index blank because Ridge's AA column stays on v5.0 while AA's live Index is v5.1 (AA v5.1: 55 at xhigh, 50 at high). Vals Terminal-Bench 4.0 and Arena+ blank. Wire google-gemini-helium-1218. Sources: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/ https://cursor.com/cursorbench https://artificialanalysis.ai/articles/gemini-helium",
+      "New models: Mistral 5 Flash (422B total, 24B active) and Mistral 5 Nano (95B total, 7B active), open-weight previews released 17 December 2026 under the Mistral 5 Ecosystem Open-Weight License. AA Cyber Index 65 (max, 65.04 unrounded) and 64 (max, 64.37 unrounded), no tasks declined. AA Intelligence Index blank (Ridge's AA column stays on v5.0; AA v5.1 lists 37 and 33). Not on /small, both over 20B total. Wire aa-cyber-mistral-5-flash-nano-1218. Sources: https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index https://mistral.ai/news/mistral-5/",
+      "Voice: the 18 December scrape refresh of /voice from AA's Speech to Speech table, with Arena Preference Elo updates, plus Thinking Machines Inkling Interaction and Inkling Interaction (Inkling 2), both at Speech to Speech Index 87 (86.77 and 87.24 unrounded). Wire aa-inkling-interaction-1218. GPT-Live-1.2 and GPT-Live-1.2 Quip are not on AA Speech to Speech yet, so no /voice row; wire openai-gpt-live-1.2-1218, with OpenAI's benchmark figures labelled as its claims. Source: https://artificialanalysis.ai/speech-to-speech",
+      "AA Intelligence Index: AA moved its live Index from v5.0.2 to v5.1 on 18 December (FrontierPhysics replaces CritPt v2 Hard Subset, AutomationBench-AA 1.5, GDP.pdf v1.1; scores not comparable with v5.0.2). Ridge's AA column stays on v5.0 pending a cutover decision. The daily scrape now records AA's live Index version, and the apply step skips the AA column when it differs from the column's version or is missing. The AA-Robotics rank refresh no longer rewrites a historical dated rank such as #1 of 10 on 17 November. The 18 December 7:30 AM scrape had rewritten GPT-6.2 Astra's note that way, and it is restored. Wire aa-intelligence-index-v5.1-1218. Source: https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
+    ],
+  },
+  {
     date: "2026-12-17",
     title: "DeepSeek V4.1 Flash 1214 row at AA 41; Gemini Live Duplex 1 tops /voice; GPT-6.3 Astra Text and 3D wires",
     items: [

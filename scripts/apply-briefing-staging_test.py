@@ -378,5 +378,68 @@ class HarveyUngatedCarryTest(unittest.TestCase):
         self.assertIsNone(mod._UNGATED_RE.search("variant: max; #44 of 50; 3.94 material hallucinations per task"))
 
 
+
+class RoboticsHistoricalRankTest(unittest.TestCase):
+    """Rank refresh keeps a historical dated rank such as "#1 of 10 on 17 November"."""
+
+    NOTE = (
+        "#1 of 10 on 17 November, now #2 of 11, behind GPT-6.3 Astra; "
+        "AA's post gives whole numbers and its article table is not updated yet"
+    )
+
+    def test_historical_rank_stays_when_current_rank_is_refreshed(self):
+        self.assertEqual(mod.robotics_rank_note(self.NOTE, 2, 11), self.NOTE)
+        moved = mod.robotics_rank_note(self.NOTE, 3, 12)
+        self.assertEqual(
+            moved,
+            "#1 of 10 on 17 November, now #3 of 12, behind GPT-6.3 Astra; "
+            "AA's post gives whole numbers and its article table is not updated yet",
+        )
+
+    def test_plain_rank_still_refreshes(self):
+        self.assertEqual(mod.robotics_rank_note("#3 of 11; AA's post gives whole numbers", 4, 12), "#4 of 12; AA's post gives whole numbers")
+        self.assertEqual(mod.robotics_rank_note("high effort; #5 of 11", 5, 11), "high effort; #5 of 11")
+
+    def test_dated_rank_without_now_is_kept(self):
+        self.assertEqual(mod.robotics_rank_note("#1 of 10 on 17 November", 2, 11), "#1 of 10 on 17 November; now #2 of 11")
+
+    def test_catalog_gpt_6_2_astra_note_is_intact(self):
+        rows = [s for s in mod.parse_scores(CATALOG.read_text()) if s["modelId"] == "gpt-6.2-astra" and s["benchmarkId"] == "aa-robotics"]
+        self.assertEqual(len(rows), 1)
+        self.assertTrue(rows[0]["note"].startswith("#1 of 10 on 17 November, now #2 of 11"))
+
+
+class AAIndexVersionGuardTest(unittest.TestCase):
+    """AA scores are applied only when AA's live Index version matches Ridge's AA column."""
+
+    CATALOG_SRC = CATALOG.read_text()
+
+    def test_ridge_board_label_is_v5_0(self):
+        self.assertEqual(mod.ridge_aa_version(self.CATALOG_SRC), "v5.0")
+
+    def test_same_series_passes(self):
+        for live in ("v5.0", "v5.0.1", "v5.0.2"):
+            with self.subTest(live=live):
+                self.assertIsNone(mod.aa_version_block_reason({"aa_index_version": live}, self.CATALOG_SRC))
+
+    def test_v5_1_is_blocked(self):
+        reason = mod.aa_version_block_reason({"aa_index_version": "v5.1"}, self.CATALOG_SRC)
+        self.assertIsNotNone(reason)
+        self.assertIn("v5.1", reason)
+
+    def test_missing_version_is_blocked(self):
+        self.assertIsNotNone(mod.aa_version_block_reason({}, self.CATALOG_SRC))
+        self.assertIsNotNone(mod.aa_version_block_reason({"aa_index_version": None}, self.CATALOG_SRC))
+
+    def test_briefing_reads_version_from_aa_page_data(self):
+        spec = importlib.util.spec_from_file_location("briefing", Path(__file__).resolve().parent / "briefing.py")
+        b = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(b)
+        page = 'x{\\"generalEvaluations\\":[{\\"name\\":\\"Artificial Analysis Intelligence Index v5.1\\",\\"shortName\\":\\"x\\"}]}'
+        self.assertEqual(b.aa_index_version(page), "v5.1")
+        page502 = '{"name":"Artificial Analysis Intelligence Index v5.0.2"} "summary":"Intelligence Index v5.0.2 to v5.1"'
+        self.assertEqual(b.aa_index_version(page502), "v5.0.2")
+        self.assertIsNone(b.aa_index_version("<html>no version</html>"))
+
 if __name__ == "__main__":
     unittest.main()

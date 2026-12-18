@@ -2,7 +2,7 @@
 
 Frontier model benchmark ledger. Cite source URL and as-of date.
 
-- Snapshot: 2026-12-17
+- Snapshot: 2026-12-18
 - Index: Artificial Analysis Intelligence Index v5.0 (current AA version since 28 Oct 2026; new scale, so not comparable with v4.3.2, which is kept as an archived board. Models AA has not run on v5.0 are blank. Source: https://artificialanalysis.ai/methodology/intelligence-benchmarking)
 - SWE-bench Verified: Vals stopped running new models on 1 Sept 2026, so its leader is out of date and newer models are blank.
 - Terminal-Bench 2.1: Vals moved its index to Terminal-Bench 4.0 on 25 Sept 2026 and archived 2.1, so models released since late September are blank. Source: https://www.vals.ai/benchmarks/terminal-bench-2-1
@@ -19,6 +19,7 @@ Frontier model benchmark ledger. Cite source URL and as-of date.
 
 Cite the source URL and the as-of date.
 
+News (2026-12-18): Gemini Helium (Google DeepMind, successor to Gemini 4 Hydrogen, 1M context, $1.50 / $7.50 per 1M tokens) added with CursorBench 4.1 57.4 at Extra High. Mistral 5 Flash and Mistral 5 Nano open-weight previews added with AA Cyber Index 65 and 64. The AA Intelligence Index cells for all three are blank: AA moved its live Index to v5.1 on 18 December, and Ridge's AA column stays on v5.0 pending a cutover decision. /voice adds Thinking Machines Inkling Interaction and Inkling Interaction (Inkling 2), both at AA Speech to Speech Index 87. GPT-Live-1.2 is not on AA Speech to Speech yet, so no /voice row. Sources: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/ https://cursor.com/cursorbench https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index https://artificialanalysis.ai/speech-to-speech https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1
 News (2026-12-17): Meta Muse Realtime Voice added to /voice at AA Speech to Speech Index 87, sixth of 26, tied at 87 with Gemini 4 Live (High). Mistral AI and NVIDIA released Mistral 5 Nano and Mistral 5 Flash open-weight previews; no independent score on a Ridge column yet, so no row, and Mistral's 40.4 AA Intelligence Index figure for Flash is a vendor claim. Sources: https://artificialanalysis.ai/speech-to-speech https://research.meta.ai/blog/muse-realtime-voice https://mistral.ai/news/mistral-5/
 News (2026-12-14): DeepSeek released DeepSeek-V4.1-Flash-1214, an updated V4.1 Flash checkpoint with MIT weights. No independent 1214 score yet, so no row; the DeepSeek V4.1 Flash row keeps its 1017 scores. Fish Audio Realtime1-Mini added to /voice at AA Speech to Speech Index 85, fifth of 23. Sources: https://api-docs.deepseek.com/news/news261214/ https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214 https://artificialanalysis.ai/speech-to-speech
 Update (2026-12-14): GPT-6.3 Astra Arena+ 1538 (level with Claude Fable 5.2) and AA-Robotics v0.1 96, the highest AA has measured (AA post, 11 December 2026). Ling-3.2-flash Arena+ 1494. Sources: https://openlm.ai/chatbot-arena/ https://x.com/ArtificialAnlys/status/2131542968603668871 https://www.vals.ai/benchmarks/terminal-bench-4

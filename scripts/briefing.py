@@ -263,6 +263,19 @@ def pick_decimal(cands, display):
     return best if abs(best - display) <= 1.0 else None
 
 
+def aa_index_version(src: str):
+    """AA's live Intelligence Index version label, e.g. "v5.1".
+
+    Read from the evaluation name AA embeds in its leaderboard page data
+    ("Artificial Analysis Intelligence Index v5.1"). None if not found or ambiguous.
+    """
+    t = src.replace(chr(92) + chr(34), chr(34))
+    found = set(re.findall(r'"name":"Artificial Analysis Intelligence Index (v[0-9]+(?:\.[0-9]+)*)"', t))
+    if len(found) == 1:
+        return found.pop()
+    return None
+
+
 def parse_aa_index(src: str):
     """Best-effort / best-variant Intelligence Index from AA SSR table.
 
@@ -987,6 +1000,7 @@ def main():
     arena_entries = []
     aaii_openlm_entries = []
     aa_entries = []
+    aa_version = None
     cyber_entries = []
     swe_entries = []
     tb4_entries = []
@@ -1027,6 +1041,7 @@ def main():
     try:
         aa_src = fetch("https://artificialanalysis.ai/leaderboards/models")
         aa_entries = parse_aa_index(aa_src)
+        aa_version = aa_index_version(aa_src)
         sources.append(
             {
                 "id": "aa-intelligence",
@@ -1223,6 +1238,7 @@ def main():
         "sources": sources,
         "arena": arena_entries,
         "aaii_openlm": aaii_openlm_entries,
+        "aa_index_version": aa_version,
         "aa_index": [
             {
                 "name": e["name"], "score": e["score"], "note": e.get("note"),
