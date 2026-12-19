@@ -11,6 +11,50 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "aa-gpt-live-1.2-1219",
+    title: "GPT-Live-1.2 (Astra, high) scores 88 on AA's Speech to Speech Index, fifth, and /voice adds it",
+    blurb:
+      "Artificial Analysis's Speech to Speech table now lists OpenAI GPT-Live-1.2 (Astra, high) at a Speech to Speech Index of 88 (88.30 unrounded), fifth of 29 models with an Index, behind Gemini Live Duplex 1 (Medium) 91, Gemini Live 1 (High) 90, Phonic 1.1 (High) 90 and Phonic 1 (High) 89. It is the highest OpenAI model on the Index, ahead of GPT-Live-1 (Astra, medium) at 84. AA lists 97.4% Speech Reasoning, 93.8% Conversational Dynamics, Arena Preference Elo 995, Task Success Rate 91.3%, 1.40 seconds to first audio and $7.50 per hour of input audio; Agentic Performance is blank. AA's data puts it at 89.1% on τ-Voice, and its overall Speech Agent Arena rank is 18. Ridge adds the row to /voice with AA's cells, and refreshes Arena Preference Elo for the other rows. GPT-Live-1.1, Qwen-Audio-3.1-Live and SOV-Omni-1-Mini still have no Speech to Speech Index on AA's table.",
+    date: "2026-12-19",
+    outlet: "Artificial Analysis",
+    url: "https://artificialanalysis.ai/speech-to-speech",
+    beat: "ranking",
+    models: [],
+  },
+  {
+    id: "aa-cyber-muse-glimmer-1.5-1219",
+    title: "Meta releases Muse Glimmer 1.5 open weights; AA Cyber Index 55, and Ridge adds a row",
+    blurb:
+      "Meta released Muse Glimmer 1.5 on 18 December 2026, a 30B dense multimodal open-weights model under Apache 2.0 with a 1M token context, built for local agentic and coding use. Artificial Analysis's Cyber Index lists Muse Glimmer 1.5 (Xhigh) at 55 (54.76 unrounded), just behind Step 5 at 55 (54.88 unrounded), with no tasks declined. Ridge adds a Muse Glimmer 1.5 row with that score. AA scores it 31 at xhigh on its Intelligence Index v5.1 and calls it the highest-scoring open-weights model under 40B parameters; Ridge's AA column stays on v5.0, so the AA cell is blank. It is not on Vals Terminal-Bench 4.0, Arena+, CursorBench or Harvey LAB-AA yet. AA's Terminal-Bench 4.1 figure of 34.8% is not the Vals Terminal-Bench 4.0 column. At 30B it is above the 20B cutoff for /small.",
+    date: "2026-12-18",
+    outlet: "Meta",
+    url: "https://research.meta.ai/blog/muse-glimmer-1-5",
+    beat: "release",
+    models: ["muse-glimmer-1.5"],
+  },
+  {
+    id: "prime-intellect-intellect-4-1219",
+    title: "Prime Intellect releases INTELLECT-4 open weights, no independent score yet",
+    blurb:
+      "Prime Intellect released INTELLECT-4 on 18 December 2026, a 284B total, 13B active mixture-of-experts model with a 1M token context, post-trained from the DeepSeek-V4-Flash base and trained natively as a recursive language model for long-horizon agentic work with Prime Agent. The weights are on Hugging Face under the MIT license, and OpenRouter lists it at $0.10 / $0.40 per 1M input / output tokens. No independent score on AA, Arena+ or Vals yet, so Ridge adds no row. Prime Intellect's benchmark table, including DeepSWE 1.1 58.0, AutomationBench 74.5 and APEX-Agents 1.1 64.3, reports its own evaluations and is a vendor claim.",
+    date: "2026-12-18",
+    outlet: "Prime Intellect",
+    url: "https://www.primeintellect.ai/blog/intellect-4",
+    beat: "release",
+    models: [],
+  },
+  {
+    id: "tinkerbench-aa-1219",
+    title: "TinkerBench-AA launches: GPT-6.3 Astra leads at 30.5, then Claude Fable 5.2 at 27.2",
+    blurb:
+      "Thinking Machines Lab and Artificial Analysis launched TinkerBench and TinkerBench-AA on 18 December 2026, a 20-task benchmark (10 public, 10 private, developed with Proximal) that tests how well an agent fine-tunes off-the-shelf models on Tinker. Agents are scored with a Pareto Lift Score. At launch GPT-6.3 Astra (max) leads with 30.5, followed by Claude Fable 5.2 (max) at 27.2 and Gemini 4 Neon (xhigh) at 23.4. TinkerBench-AA is not a Ridge column, so no column or row is added.",
+    date: "2026-12-18",
+    outlet: "Artificial Analysis",
+    url: "https://artificialanalysis.ai/articles/tinkerbench-aa",
+    beat: "ranking",
+    models: ["gpt-6.3-astra", "claude-fable-5.2", "gemini-4-neon"],
+  },
+  {
     id: "google-gemini-helium-1218",
     title: "Google DeepMind releases Gemini Helium, CursorBench 57.4 at Extra High",
     blurb:

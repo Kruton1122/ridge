@@ -1,5 +1,15 @@
 export const CHANGELOG = [
   {
+    date: "2026-12-19",
+    title: "Muse Glimmer 1.5 row at AA Cyber 55; GPT-Live-1.2 on /voice at AA Speech to Speech 88; INTELLECT-4 and TinkerBench-AA wires",
+    items: [
+      "New model: Muse Glimmer 1.5 (Meta, released 18 December 2026, 30B dense multimodal, Apache 2.0, 1M context). AA Cyber Index 55 (xhigh, 54.76 unrounded), no tasks declined. AA Intelligence Index blank because Ridge's AA column stays on v5.0 while AA's live Index is v5.1 (AA v5.1: 31 at xhigh). Vals Terminal-Bench 4.0, Arena+, CursorBench and Harvey LAB-AA blank. Not on /small, over 20B total. Wire aa-cyber-muse-glimmer-1.5-1219. Sources: https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index https://research.meta.ai/blog/muse-glimmer-1-5 https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5",
+      "Voice: the 19 December scrape refresh of /voice from AA's Speech to Speech table, with Arena Preference Elo updates, plus OpenAI GPT-Live-1.2 (Astra, high) at Speech to Speech Index 88 (88.30 unrounded), fifth of 29 with an Index and the highest OpenAI model. Speech Reasoning 97.4%, Conversational Dynamics 93.8%, Arena Preference Elo 995, Task Success 91.3%, 1.40 s to first audio, $7.50 per hour of input audio. Wire aa-gpt-live-1.2-1219, following openai-gpt-live-1.2-1218. GPT-Live-1.1, Qwen-Audio-3.1-Live and SOV-Omni-1-Mini still have no Index. Source: https://artificialanalysis.ai/speech-to-speech",
+      "Daily scrape 19 December: the AA Index version guard skipped the AA column because AA's live Index is v5.1, so all AA Intelligence Index v5.0 scores are unchanged. GPT-6.2 Astra's AA-Robotics note keeps #1 of 10 on 17 November, now #2 of 11. Gemini 3.8 Flash Harvey LAB-AA rank note moves from #45 to #49 of 50.",
+      "Wires: Prime Intellect INTELLECT-4 (284B total, 13B active, MIT, 1M context), no independent score yet, no row, with its benchmark table labelled as a vendor claim (prime-intellect-intellect-4-1219); TinkerBench-AA launch, GPT-6.3 Astra (max) 30.5, Claude Fable 5.2 (max) 27.2, Gemini 4 Neon (xhigh) 23.4, not a Ridge column (tinkerbench-aa-1219). Sources: https://www.primeintellect.ai/blog/intellect-4 https://artificialanalysis.ai/articles/tinkerbench-aa",
+    ],
+  },
+  {
     date: "2026-12-18",
     title: "Gemini Helium row at CursorBench 57.4; Mistral 5 Flash and Nano rows at AA Cyber 65 and 64; Inkling Interaction on /voice; AA Index v5.1 guard",
     items: [
