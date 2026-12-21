@@ -11,6 +11,69 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "vals-terminal-bench-4.1-1220",
+    title: "Vals AI archives Terminal-Bench 4.0 and launches Terminal-Bench 4.1; GPT-6.3 Astra leads at 71.72%",
+    blurb:
+      "Vals AI superseded Terminal-Bench 4.0 (last updated 9 December 2026) with Terminal-Bench 4.1 on 20 December 2026 across the same 66 tasks using updated 4.1 verifiers, listing 46 models. Migrated 4.0 entries regrade the published 4.0 trajectories without re-running the agents, while newer models get fresh 4.1 runs. GPT-6.3 Astra leads at 71.72% ($5.53 per test), ahead of Claude Fable 5.2 at 66.16% ($14.56), GPT-6.2 Astra at 65.66% ($4.69), and Gemini 4 Carbon and Kimi K3.1 Pro tied at 64.14%. Fresh 4.1 runs include Gemini Helium at 46.97% (#17) and DeepSeek V4.1 Flash 1214 at 44.95% (#19). Ridge's Terminal-Bench column stays on 4.0 pending a cutover decision, so no 4.1 scores are mixed into the 4.0 column.",
+    date: "2026-12-20",
+    outlet: "Vals AI",
+    url: "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+    beat: "ranking",
+    models: [
+      "gpt-6.3-astra",
+      "claude-fable-5.2",
+      "gpt-6.2-astra",
+      "gemini-4-carbon",
+      "kimi-k3.1-pro",
+      "gemini-helium",
+      "deepseek-v4.1-flash-1214",
+    ],
+  },
+  {
+    id: "anthropic-ai-research-safeguards-1218",
+    title: "Anthropic will block LLM pretraining research starting with its next Opus model",
+    blurb:
+      "Anthropic co-founder and Responsible Scaling Officer Sam McCandlish announced on 18 December 2026 that starting with Anthropic's next Opus model, Claude will block research on LLM pretraining, with visible fallback to an earlier Claude model. Non-LLM machine-learning work is not targeted. McCandlish also disclosed that since launching Claude Fable 5.2, Anthropic made targeted training changes to publicly released models to keep LLM R&D capabilities from advancing substantially beyond Claude Opus 5.5, and acknowledged that a June safeguard silently weakened replies before being changed to a visible fallback.",
+    date: "2026-12-18",
+    outlet: "Anthropic",
+    url: "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+    beat: "policy",
+    models: ["claude-fable-5.2", "claude-opus-5.5"],
+  },
+  {
+    id: "openai-etched-kimi-k3-kernel-1218",
+    title: "OpenAI models write a Kimi-K3 MLA kernel for Etched silicon to 97% of roofline in 28 hours",
+    blurb:
+      "OpenAI and Etched reported on 18 December 2026 that OpenAI models wrote a Kimi-K3 Gated MLA inference kernel from scratch for Etched's custom chip architecture, which was absent from training data, and optimized it to 97% of roofline (>0.999 cosine similarity) in 28 hours given architecture documentation. OpenAI models also improved prefill and decode performance for Kimi-K3-2.8T and DeepSeek-V3.1 on Etched hardware.",
+    date: "2026-12-18",
+    outlet: "OpenAI",
+    url: "https://openai.com/index/faster-inference-with-etched/",
+    beat: "labs",
+    models: [],
+  },
+  {
+    id: "openai-human-oversight-research-1218",
+    title: "OpenAI measures human oversight as Codex research design decisions rise 16x",
+    blurb:
+      "OpenAI published early findings on 18 December 2026 on human oversight of agent-mediated AI research. Excluding bulk workflows, research design decisions made by Codex at OpenAI rose 16x from April to November against an 8x increase in traffic. On multiple-choice quizzes about recent Codex sessions, researchers identified what their agent had done on decisions they rated most important 51% of the time, compared with a 33% random baseline.",
+    date: "2026-12-18",
+    outlet: "OpenAI",
+    url: "https://openai.com/index/human-oversight-of-ai-research",
+    beat: "labs",
+    models: [],
+  },
+  {
+    id: "anthropic-flashprove-update-1217",
+    title: "Anthropic updates FlashProve provable-inference prototype with up to 30x throughput",
+    blurb:
+      "Anthropic, with researchers from EPFL, MIT and StarkWare, updated its open-source FlashProve prototype for cryptographically proving that replies came from a committed model. Proving throughput reached up to 3,680 tokens/sec per H100 on 1k-token requests (2,900 tokens/sec with architecture hiding), up from 110 tokens/sec. The release adds architecture hiding, demonstrated across Llama 4 Maverick and NVIDIA Nemotron 3 Super, and cryptographic proofs that safeguards ran on the request and reply.",
+    date: "2026-12-17",
+    outlet: "Anthropic",
+    url: "https://www.anthropic.com/research/progress-on-flashprove",
+    beat: "labs",
+    models: [],
+  },
+  {
     id: "aa-gpt-live-1.2-1219",
     title: "GPT-Live-1.2 (Astra, high) scores 88 on AA's Speech to Speech Index, fifth, and /voice adds it",
     blurb:

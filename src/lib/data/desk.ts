@@ -11,6 +11,24 @@ export function isFresh(date: string, asOf = "2026-12-21"): boolean {
 
 export const NEWS: NewsItem[] = [
   {
+    id: "halfweek-opinion-1221",
+    kind: "ranking",
+    title: "Half-week: AA and Vals both roll benchmark versions, and Anthropic caps Claude LLM research",
+    dek: "18 to 21 December. Artificial Analysis moves to Intelligence Index v5.1 and Vals AI archives Terminal-Bench 4.0 for 4.1. Ridge holds both columns on v5.0 and 4.0 pending cutover decisions. Every rating holds.",
+    pull: "\"Starting with our next Opus model, we will block research on pretraining, the first stage of building large language models.\"",
+    summary:
+      "Both primary benchmark suites rolled versions inside 48 hours: Artificial Analysis moved its live Intelligence Index to v5.1 on 18 December, and Vals AI archived Terminal-Bench 4.0 and launched Terminal-Bench 4.1 on 20 December (GPT-6.3 Astra 71.72%, Claude Fable 5.2 66.16%). Ridge holds both columns on v5.0 and 4.0 rather than mixing versions. On policy, Anthropic said its next Opus will block LLM pretraining research and disclosed training changes since Fable 5.2 to cap LLM R&D gains near Opus 5.5. Every rating holds.",
+    date: "2026-12-21",
+    sourceName: "Ridge",
+    sourceUrl: "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+    models: ["gpt-6.3-astra", "claude-fable-5.2", "claude-opus-5.5", "gemini-helium"],
+    tags: ["opinion", "ranking", "policy"],
+    body: [
+      "Two benchmark cutovers landed back to back. Artificial Analysis moved its live Intelligence Index from v5.0.2 to v5.1 on 18 December, and Vals AI archived Terminal-Bench 4.0 on 20 December in favor of Terminal-Bench 4.1, regrading migrated 4.0 trajectories with 4.1 verifiers and adding fresh runs for Gemini Helium (46.97%) and DeepSeek V4.1 Flash 1214 (44.95%). On 4.1, GPT-6.3 Astra widens its lead to 71.72% over Claude Fable 5.2 at 66.16%. Ridge keeps both board columns on v5.0 and 4.0 until cutover decisions are made.",
+      "Outside the boards, Anthropic announced that its next Opus model will block LLM pretraining research and disclosed training changes since Claude Fable 5.2 aimed at keeping LLM R&D gains near Claude Opus 5.5. OpenAI published two research notes: models optimizing a Kimi-K3 MLA kernel for Etched silicon to 97% of roofline in 28 hours, and a study finding researchers identified Codex's key design decisions 51% of the time against a 33% random baseline. Every rating holds; Grok Build on Frank is signed out, so Ridge had no X sentiment read this pass.",
+    ],
+  },
+  {
     id: "halfweek-opinion-1214",
     kind: "ranking",
     title: "Half-week: GPT-6.3 Astra closes on Fable 5.2 across the independent boards",

@@ -1016,3 +1016,12 @@ Two new labs (`stepfun`, `xiaomi`) and two rows (`step-5-preview`, `mimo-v2.6-pr
 - Skipped: Mistral 5 Flash (Max) on Agent Arena Index (non-Ridge column).
 - Changelog 2026-12-19 and llms.txt news line added. check:data 0 errors, 1 standing warning; typecheck clean; apply-briefing-staging_test 44 OK; briefing_lab_test 9 OK.
 - Left untracked z9, scripts/__pycache__/ and *.bak-20261127 unstaged. ridge.service and nginx untouched.
+
+## 2026-12-21: half-week news pass; Vals Terminal-Bench 4.1 and Anthropic/OpenAI lab wires
+
+- Local commits only, no push, no deploy. ridge.service and nginx untouched. Untracked z9, scripts/__pycache__/ and *.bak-20261127 untouched.
+- Morning 7:30 AM scrape (as-of dates only, 0 value changes, aa-intelligence skipped by v5.1 version guard, /voice unchanged at 29 scored rows) committed on its own first before the news edit.
+- Five new wires in src/lib/data/wire.ts: vals-terminal-bench-4.1-1220 (Vals AI archived Terminal-Bench 4.0 and launched 4.1 on 20 Dec; GPT-6.3 Astra 71.72%, Fable 5.2 66.16%, GPT-6.2 Astra 65.66%, Carbon and Kimi K3.1 Pro 64.14%, fresh runs Gemini Helium 46.97% and DeepSeek V4.1 Flash 1214 44.95%; Ridge TB4 column stays on 4.0 pending cutover decision), anthropic-ai-research-safeguards-1218 (next Opus blocks LLM pretraining research; training changes since Fable 5.2 to cap LLM R&D near Opus 5.5), openai-etched-kimi-k3-kernel-1218 (97% of roofline in 28 hours on Etched silicon), openai-human-oversight-research-1218 (Codex design decisions up 16x; 51% researcher quiz accuracy vs 33% baseline), anthropic-flashprove-update-1217 (up to 30x proving throughput, architecture hiding, proof of safeguards).
+- Added desk synopsis halfweek-opinion-1221 in src/lib/data/desk.ts.
+- Skipped: ByteDance Seed TTS 3.0 on AA Controlled Voice Arena (TTS, off-lane).
+- Stars unchanged: Grok Build on Frank is signed out (no ~/.grok/auth.json), so no X sentiment read.
