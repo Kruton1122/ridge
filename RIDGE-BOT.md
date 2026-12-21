@@ -1025,3 +1025,10 @@ Two new labs (`stepfun`, `xiaomi`) and two rows (`step-5-preview`, `mimo-v2.6-pr
 - Added desk synopsis halfweek-opinion-1221 in src/lib/data/desk.ts.
 - Skipped: ByteDance Seed TTS 3.0 on AA Controlled Voice Arena (TTS, off-lane).
 - Stars unchanged: Grok Build on Frank is signed out (no ~/.grok/auth.json), so no X sentiment read.
+
+## 2026-12-21: ModelWatch Dec 21 leads; GPT-Ada wire, no row; Voxtral Mini TTS 3.1 skipped
+
+- Wire openai-gpt-ada-1221 (OpenAI, 21 December 2026). Verified: OpenAI Voyager post (first model available through Voyager, partner program for companies and research organizations); system card addendum https://deploymentsafety.openai.com/gpt-ada ("limited, invitation-only preview for a select group of trusted enterprises"; "accepts text, images, and audio as inputs and generates text as output"); Epoch AI https://epoch.ai/models/gpt-ada (ECI 177, #1 of 273; GPT-6.3 Astra 175, Claude Fable 5.2 172, Gemini 4 Neon 171; FrontierMath Erdos 37%, raw 0.368; Tier 4 (v2) 100%; MirrorCode 91%; SpireClimb 77%; Chess Puzzles 92%; Furniture Assembly 93%; SimpleQA Verified 79%). Epoch page does not print 25/68, so the wire gives 37% only. Vals model page lists Vals RSI Index 38.31%, #1 of 32 (not a Ridge column). Checked 21 December: no GPT-Ada on AA leaderboard, Arena+ (openlm.ai), CursorBench, Harvey LAB-AA, AA Cyber Index, AA-Robotics, or the Vals Terminal-Bench 4 board (GPT-Ada appears only in Vals site navigation). No Ridge column score and invitation-only access, so no ledger row.
+- Skipped: Mistral Voxtral Mini TTS 3.1 (TTS, off-lane).
+- Changelog 2026-12-21 and llms.txt news line added. The earlier 21 December half-week commit 73ff318 added wires and a desk piece but no changelog or llms.txt line.
+- Left untracked z9, scripts/__pycache__/ and *.bak-20261127 unstaged. ridge.service and nginx untouched.

@@ -11,6 +11,17 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "openai-gpt-ada-1221",
+    title: "OpenAI offers GPT-Ada through its Voyager program in a limited, invitation-only preview",
+    blurb:
+      "OpenAI introduced GPT-Ada on 21 December 2026 as the first model available through OpenAI Voyager, a new program that gives partner companies and research organizations access to emerging frontier capabilities. OpenAI's system card addendum, published the same day, says GPT-Ada is offered through OpenAI and its cloud partners in a limited, invitation-only preview for a select group of trusted enterprises. It accepts text, images, and audio as inputs and generates text as output. Epoch AI lists GPT-Ada with an Epoch Capabilities Index score of 177, first of 273 tracked models, ahead of GPT-6.3 Astra at 175, Claude Fable 5.2 at 172, and Gemini 4 Neon at 171. Epoch also lists GPT-Ada at 37% on FrontierMath Erdős (problems formulated in Lean, with complete Lean proofs or disproofs required), 100% on FrontierMath Tier 4 (v2), 91% on MirrorCode, 77% on SpireClimb, 92% on Chess Puzzles, 93% on Furniture Assembly, and 79% on SimpleQA Verified. Vals AI lists GPT-Ada first of 32 on its Vals RSI Index at 38.31%. None of these is a Ridge column, and GPT-Ada is not on AA Intelligence Index, Vals Terminal-Bench 4.0, Arena+, CursorBench, Harvey LAB-AA, AA Cyber, or AA-Robotics. With no Ridge column score and access limited to invited partners, there is no ledger row.",
+    date: "2026-12-21",
+    outlet: "OpenAI",
+    url: "https://openai.com/index/voyager/",
+    beat: "release",
+    models: [],
+  },
+  {
     id: "vals-terminal-bench-4.1-1220",
     title: "Vals AI archives Terminal-Bench 4.0 and launches Terminal-Bench 4.1; GPT-6.3 Astra leads at 71.72%",
     blurb:

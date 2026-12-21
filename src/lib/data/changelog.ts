@@ -1,5 +1,12 @@
 export const CHANGELOG = [
   {
+    date: "2026-12-21",
+    title: "GPT-Ada wire (invitation-only Voyager preview, no ledger row)",
+    items: [
+      "Wire: OpenAI introduced GPT-Ada on 21 December 2026 as the first model available through OpenAI Voyager, in a limited, invitation-only preview for trusted enterprises, with text, image, and audio input and text output (openai-gpt-ada-1221). Epoch AI lists it first of 273 on the Epoch Capabilities Index at 177, which is not a Ridge column. No score on a Ridge column, and access is limited to invited partners, so no ledger row. Sources: https://openai.com/index/voyager/ https://deploymentsafety.openai.com/gpt-ada https://epoch.ai/models/gpt-ada",
+    ],
+  },
+  {
     date: "2026-12-19",
     title: "Muse Glimmer 1.5 row at AA Cyber 55; GPT-Live-1.2 on /voice at AA Speech to Speech 88; INTELLECT-4 and TinkerBench-AA wires",
     items: [
