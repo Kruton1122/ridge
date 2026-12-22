@@ -11,6 +11,17 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "anthropic-claude-opus-sonnet-5.6-1221",
+    title: "Anthropic launches Claude Opus 5.6 and Sonnet 5.6; Opus 5.6 takes #1 on AA Intelligence Index v5.1 at 65",
+    blurb:
+      "Anthropic released Claude Opus 5.6 (API id claude-opus-5-6) and Claude Sonnet 5.6 (claude-sonnet-5-6) on 21 December 2026, both with 1M context, 128K max output, five effort levels (low, medium, high, xhigh, max), and unchanged list pricing from 5.5 ($4 / $20 per 1M tokens for Opus 5.6 with $0.20 cache read; $2 / $10 for Sonnet 5.6 with $0.10 cache read). Sonnet 5.6 is the new default on the claude.ai Free plan, and Opus 5.6 requires 30-day data retention unless an organization qualifies for zero data retention. Independent scores place Opus 5.6 at #1 on Artificial Analysis Intelligence Index v5.1 at 65 (max, 64.82 unrounded, up from Fable 5.2 at 62 and Opus 5.5 at 55), #2 of 48 on Vals Terminal-Bench 4.1 at 67.17% (behind GPT-6.3 Astra at 71.72%), #5 on CursorBench 4.1 at 63.9% (max), #1 on Arena+ at 1550, and #15 of 60 on Harvey LAB-AA v1.1 at 7.5 (low). Sonnet 5.6 scores 59 (max, 59.14 unrounded) on AA v5.1, 62.63% (#9 of 48) on Vals Terminal-Bench 4.1, 58.9% (#17, max) on CursorBench 4.1, 1529 on Arena+, and 8.1 (#13 of 60, high) on Harvey LAB-AA v1.1. Ridge has added both rows and cut the live boards over to AA Intelligence Index v5.1 (archiving v5.0) and Vals Terminal-Bench 4.1 (archiving 4.0).",
+    date: "2026-12-21",
+    outlet: "Anthropic",
+    url: "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    beat: "release",
+    models: ["claude-opus-5.6", "claude-sonnet-5.6"],
+  },
+  {
     id: "openai-gpt-ada-1221",
     title: "OpenAI offers GPT-Ada through its Voyager program in a limited, invitation-only preview",
     blurb:

@@ -8,7 +8,7 @@ Pulls:
   - artificialanalysis.ai/evaluations/artificial-analysis-cyber-index -> AA Cyber Index
     (page data: unrounded score + per-eval refusal rates)
   - vals.ai/benchmarks/swebench           -> SWE-bench Verified overall accuracy
-  - vals.ai/benchmarks/terminal-bench-4   -> Terminal-Bench 4.0 overall accuracy + rank (optional)
+  - vals.ai/benchmarks/terminal-bench-4-1 -> Terminal-Bench 4.1 overall accuracy + rank (optional)
 
 CursorBench (cursor.com/cursorbench) is NOT scraped here — Next.js/RSC payload;
 keep cursor-bench catalog rows manual / link-drop for now (see RIDGE.md).
@@ -794,11 +794,11 @@ def parse_vals_swebench(src: str):
     return [{"name": pretty(slug), "accuracy": float(acc), "slug": slug} for slug, acc in pairs]
 
 
-TB4_URL = "https://www.vals.ai/benchmarks/terminal-bench-4"
+TB4_URL = "https://www.vals.ai/benchmarks/terminal-bench-4-1"
 
 
 def parse_vals_tb4(src: str):
-    """Vals Terminal-Bench 4.0: raw overall accuracy per model from the page data,
+    """Vals Terminal-Bench 4.1: raw overall accuracy per model from the page data,
     joined to the display name and rank in the server-rendered table."""
     islands = re.findall(r'<astro-island[^>]*props="([^"]*)"[^>]*>', src)
     best = None

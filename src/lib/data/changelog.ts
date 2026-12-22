@@ -1,5 +1,15 @@
 export const CHANGELOG = [
   {
+    date: "2026-12-22",
+    title: "Claude Opus 5.6 and Sonnet 5.6 added; AA Intelligence Index moves to v5.1 and Terminal-Bench to 4.1",
+    items: [
+      "New model: Claude Opus 5.6 (claude-opus-5.6). Anthropic, 21 December 2026, API id claude-opus-5-6, 1M context, 128K max output, closed weights, list $4 / $20 per 1M tokens ($0.20 cache read), unchanged from Opus 5.5. AA Intelligence Index v5.1 65 at max (64.82 unrounded, #1), Vals Terminal-Bench 4.1 67.17 (#2 of 48; 24 fallbacks, 2 refusals), CursorBench 4.1 63.9 (max, #5), Arena+ 1550 (#1), Harvey LAB-AA v1.1 7.5 (low, #15 of 60). AA Cyber and AA-Robotics blank. Sources: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 https://platform.claude.com/docs/en/models/opus-5-6/overview https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6 https://www.vals.ai/benchmarks/terminal-bench-4-1 https://cursor.com/cursorbench",
+      "New model: Claude Sonnet 5.6 (claude-sonnet-5.6). Anthropic, 21 December 2026, API id claude-sonnet-5-6, 1M context, 128K max output, closed weights, list $2 / $10 per 1M tokens ($0.10 cache read), new default on claude.ai Free. AA Intelligence Index v5.1 59 at max (59.14 unrounded), Vals Terminal-Bench 4.1 62.63 (#9 of 48; 12 fallbacks), CursorBench 4.1 58.9 (max, #17), Arena+ 1529, Harvey LAB-AA v1.1 8.1 (high, #13 of 60). AA Cyber and AA-Robotics blank. Sources: https://platform.claude.com/docs/en/models/sonnet-5-6/overview https://artificialanalysis.ai/models/claude-sonnet-5-6 https://www.vals.ai/models/anthropic_claude-sonnet-5-6",
+      "AA Intelligence Index cutover to v5.1: all 51 prior v5.0 scores moved to archived board aa-intelligence-v5 (frozen at 18 December 2026). Live aa-intelligence now holds 38 verified v5.1 scores (including Opus 5.6 65, Fable 5.2 62, GPT-6.3 Astra 61, Sonnet 5.6 59, Gemini 4 Neon 59, Gemini Helium 55, Opus 5.5 55, Sonnet 5.5 52, Mistral 5 Flash 37, Mistral 5 Nano 33, Muse Glimmer 1.5 31); 32 older or unscored models stay blank on v5.1. The AA version guard now expects v5.1 and blocks v5.0 or v5.2+. /small stays clearly labelled on AA v5.0 because AA has not run the <=20B small-model registry on v5.1 yet.",
+      "Vals Terminal-Bench cutover to 4.1: all 55 prior 4.0 scores stay frozen on archived board terminal-bench-4 (frozen at 9 December 2026, including Qwen 3.8 Max at 34.34). Live board terminal-bench-4-1 now holds 38 verified 4.1 scores led by GPT-6.3 Astra (71.72), Claude Opus 5.6 (67.17), Claude Fable 5.2 (66.16), and GPT-6.2 Astra (65.66). Best-for Agents & terminal, ledger API, and daily scraper now read terminal-bench-4-1.",
+    ],
+  },
+  {
     date: "2026-12-21",
     title: "GPT-Ada wire (invitation-only Voyager preview, no ledger row)",
     items: [

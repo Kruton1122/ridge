@@ -162,7 +162,7 @@ export function bestPicks(): Pick[] {
     fromBoard("smartest", "aa-intelligence", "Smartest overall", "Which model is the smartest all-round?"),
     fromBoard("ide", "cursor-bench", "Coding in an editor", "Which handles messy multi-file work best?", undefined,
       "Cursor runs this board on its own harness, so it measures models as Cursor uses them."),
-    fromBoard("agents", "terminal-bench-4", "Agents & terminal", "Which gets the most done on its own at a command line?"),
+    fromBoard("agents", "terminal-bench-4-1", "Agents & terminal", "Which gets the most done on its own at a command line?"),
     fromBoard("cyber", "aa-cyber", "Cyber security", "Which finds and patches security bugs best?", undefined,
       "Several frontier models refuse a large share of these tasks on safety grounds, so a low score here often means “declined”, not “can’t”."),
     fromBoard("legal", "harvey-lab-aa", "Legal agent", "Which turns case files into legal work product best?", undefined,

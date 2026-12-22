@@ -22,7 +22,7 @@ AA_URL = "https://artificialanalysis.ai/leaderboards/models"
 AA_CYBER_URL = "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index"
 ARENA_URL = "https://openlm.ai/chatbot-arena/"
 SWE_URL = "https://vals.ai/benchmarks/swebench"
-TB4_URL = "https://www.vals.ai/benchmarks/terminal-bench-4"
+TB4_URL = "https://www.vals.ai/benchmarks/terminal-bench-4-1"
 AA_LAB_URL = "https://artificialanalysis.ai/evaluations/harvey-lab-aa"
 
 # Large-delta safety rails (absolute points). Exceeding these without a
@@ -607,7 +607,7 @@ def format_num(n):
 def fmt_score(n, benchmark_id):
     """Value as written to catalog.ts. Terminal-Bench 4.0 keeps two decimals
     (Vals' raw figure, half-up); every other board keeps format_num."""
-    if benchmark_id == "terminal-bench-4":
+    if benchmark_id == "terminal-bench-4-1":
         d = Decimal(str(n)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
         return str(int(d)) if d == d.to_integral() else format(d.normalize(), "f")
     return format_num(n)
@@ -692,7 +692,7 @@ def tb4_note(prev_note, rank, total):
     return prev_note
 
 def values_differ(a, b, benchmark_id):
-    if benchmark_id == "terminal-bench-4":
+    if benchmark_id == "terminal-bench-4-1":
         return abs(a - b) >= 0.005
     if benchmark_id in ("swe-bench", "harvey-lab-aa", "aa-robotics"):
         return abs(a - b) >= 0.05
@@ -767,7 +767,7 @@ def safety_delta_limit(benchmark_id):
         return ARENA_DELTA_MAX
     if benchmark_id == "swe-bench":
         return SWE_DELTA_MAX
-    if benchmark_id == "terminal-bench-4":
+    if benchmark_id == "terminal-bench-4-1":
         return TB4_DELTA_MAX
     if benchmark_id in ("aa-intelligence", "aa-cyber"):
         return AA_DELTA_MAX
@@ -942,7 +942,7 @@ def main():
                 source_name, source_url = "Artificial Analysis", AA_CYBER_URL
             elif benchmark_id == "arena-elo":
                 source_name, source_url = "Arena+", ARENA_URL
-            elif benchmark_id == "terminal-bench-4":
+            elif benchmark_id == "terminal-bench-4-1":
                 source_name, source_url = "Vals AI", TB4_URL
             elif benchmark_id == "harvey-lab-aa":
                 source_name, source_url = "Artificial Analysis", AA_LAB_URL
@@ -951,7 +951,7 @@ def main():
             else:
                 source_name, source_url = "Vals AI", SWE_URL
             if not prev:
-                next_note = note if benchmark_id in ("aa-intelligence", "aa-cyber", "terminal-bench-4", "harvey-lab-aa", "aa-robotics") else (
+                next_note = note if benchmark_id in ("aa-intelligence", "aa-cyber", "terminal-bench-4-1", "harvey-lab-aa", "aa-robotics") else (
                     "Arena lists Thinking" if (
                         benchmark_id == "arena-elo"
                         and re.search(r"\bThinking\b", name or "", re.I)
@@ -1034,7 +1034,7 @@ def main():
             if benchmark_id == "aa-intelligence" and note and prev_note.startswith(note + ";"):
                 next_note = prev_note
             next_note = keep_variant(benchmark_id, prev_note, next_note)
-            if benchmark_id == "terminal-bench-4":
+            if benchmark_id == "terminal-bench-4-1":
                 next_note = tb4_note(prev_note, mapped.get("rank"), mapped.get("total"))
             # Harvey LAB-AA: the note is built only from AA's figures, so take it whole.
             if benchmark_id in ("harvey-lab-aa", "aa-robotics"):
@@ -1055,7 +1055,7 @@ def main():
             ) or (
                 benchmark_id == "aa-intelligence" and next_note != prev.get("note")
             ) or (benchmark_id == "aa-cyber" and next_note != prev.get("note")) or (
-                benchmark_id in ("terminal-bench-4", "harvey-lab-aa", "aa-robotics") and next_note != prev.get("note")
+                benchmark_id in ("terminal-bench-4-1", "harvey-lab-aa", "aa-robotics") and next_note != prev.get("note")
             )
             if not changed_val and not changed_meta:
                 continue
@@ -1102,9 +1102,9 @@ def main():
     apply_bucket("swe-bench", pull.get("swe") or [], lambda r: {
         "name": r["name"], "value": r.get("accuracy"), "note": None, "variantHint": None,
     })
-    # Terminal-Bench 4.0 from Vals: raw accuracy half-up to two decimals, rank from Vals' table.
+    # Terminal-Bench 4.1 from Vals: raw accuracy half-up to two decimals, rank from Vals' table.
     # variantHint is the display name so the rank note never feeds the matcher.
-    apply_bucket("terminal-bench-4", pull.get("tb4") or [], lambda r: {
+    apply_bucket("terminal-bench-4-1", pull.get("tb4") or [], lambda r: {
         "name": r["name"],
         "value": (
             float(Decimal(str(r["accuracy"])).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
@@ -1208,9 +1208,9 @@ def main():
                 rf'\1"{as_of}"',
                 catalog_src, count=1,
             )
-        if "terminal-bench-4" in touched:
+        if "terminal-bench-4-1" in touched:
             catalog_src = re.sub(
-                r'(id: "terminal-bench-4"[\s\S]*?asOf: )"[^"]+"',
+                r'(id: "terminal-bench-4-1"[^}]*?asOf: )"[^"]+"',
                 rf'\1"{as_of}"',
                 catalog_src, count=1,
             )

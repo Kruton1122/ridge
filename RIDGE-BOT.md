@@ -1032,3 +1032,8 @@ Two new labs (`stepfun`, `xiaomi`) and two rows (`step-5-preview`, `mimo-v2.6-pr
 - Skipped: Mistral Voxtral Mini TTS 3.1 (TTS, off-lane).
 - Changelog 2026-12-21 and llms.txt news line added. The earlier 21 December half-week commit 73ff318 added wires and a desk piece but no changelog or llms.txt line.
 - Left untracked z9, scripts/__pycache__/ and *.bak-20261127 unstaged. ridge.service and nginx untouched.
+
+### 2026-12-22 - AA v5.1 & Terminal-Bench 4.1 cutover; Claude Opus 5.6 & Sonnet 5.6
+- Archived 51 AA Intelligence Index v5.0 scores to aa-intelligence-v5 (frozen at 2026-12-18) and moved live aa-intelligence to AA Intelligence Index v5.1 (38 scored, 32 blank; includes Opus 5.5 at 55 and Sonnet 5.5 at 52 from AA model pages, plus newly scored Gemini Helium 55, Mistral 5 Flash 37, Mistral 5 Nano 33, Muse Glimmer 1.5 31). AA version guard now expects v5.1 (blocking v5.0 and v5.2+). /small stays clearly labelled on AA v5.0 (0 registry models scored on v5.1 yet).
+- Archived 55 Vals Terminal-Bench 4.0 scores on terminal-bench-4 (frozen at 2026-12-09, keeping Qwen 3.8 Max at 34.34) and added live terminal-bench-4-1 (38 scored). Updated best.ts, ledger.ts, derived.ts, briefing.py, and apply-briefing-staging.py (tightened terminal-bench-4-1 asOf regex so it cannot cross a closing brace into an archived board).
+- Added claude-opus-5.6 (AA v5.1 65 max #1, TB 4.1 67.17 #2/48, CursorBench 4.1 63.9 max #5, Arena+ 1550 #1, Harvey LAB-AA 7.5 low #15/60; $4/$20, 1M context) and claude-sonnet-5.6 (AA v5.1 59 max, TB 4.1 62.63 #9/48, CursorBench 4.1 58.9 max #17, Arena+ 1529, Harvey LAB-AA 8.1 high #13/60; $2/$10, 1M context), plus wire, changelog, methodology, and llms.txt updates.

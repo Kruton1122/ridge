@@ -414,18 +414,20 @@ class AAIndexVersionGuardTest(unittest.TestCase):
 
     CATALOG_SRC = CATALOG.read_text()
 
-    def test_ridge_board_label_is_v5_0(self):
-        self.assertEqual(mod.ridge_aa_version(self.CATALOG_SRC), "v5.0")
+    def test_ridge_board_label_is_v5_1(self):
+        self.assertEqual(mod.ridge_aa_version(self.CATALOG_SRC), "v5.1")
 
     def test_same_series_passes(self):
-        for live in ("v5.0", "v5.0.1", "v5.0.2"):
+        for live in ("v5.1", "v5.1.1", "v5.1.2"):
             with self.subTest(live=live):
                 self.assertIsNone(mod.aa_version_block_reason({"aa_index_version": live}, self.CATALOG_SRC))
 
-    def test_v5_1_is_blocked(self):
-        reason = mod.aa_version_block_reason({"aa_index_version": "v5.1"}, self.CATALOG_SRC)
-        self.assertIsNotNone(reason)
-        self.assertIn("v5.1", reason)
+    def test_other_versions_are_blocked(self):
+        for live in ("v5.0", "v5.2"):
+            with self.subTest(live=live):
+                reason = mod.aa_version_block_reason({"aa_index_version": live}, self.CATALOG_SRC)
+                self.assertIsNotNone(reason)
+                self.assertIn(live, reason)
 
     def test_missing_version_is_blocked(self):
         self.assertIsNotNone(mod.aa_version_block_reason({}, self.CATALOG_SRC))

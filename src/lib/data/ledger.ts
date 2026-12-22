@@ -17,7 +17,7 @@ export const LEDGER_SOURCES = [
   { name: "Vals AI", url: "https://vals.ai/benchmarks/swebench" },
   { name: "Cursor (CursorBench 4.1)", url: "https://cursor.com/cursorbench" },
   { name: "Artificial Analysis Cyber Index", url: "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index" },
-  { name: "Vals AI (Terminal-Bench 4.0)", url: "https://www.vals.ai/benchmarks/terminal-bench-4" },
+  { name: "Vals AI (Terminal-Bench 4.1)", url: "https://www.vals.ai/benchmarks/terminal-bench-4-1" },
   { name: "Artificial Analysis (Harvey LAB-AA v1.1)", url: "https://artificialanalysis.ai/evaluations/harvey-lab-aa" },
   { name: "Artificial Analysis (AA-Robotics v0.1)", url: "https://artificialanalysis.ai/articles/aa-robotics" },
 ];
@@ -117,7 +117,7 @@ export function buildLedger(mode: "list" | "promo" = "promo"): LedgerRow[] {
     const swe = scoreOf(model.id, "swe-bench");
     const arena = scoreOf(model.id, "arena-elo");
     const cyber = scoreOf(model.id, "aa-cyber");
-    const tb4 = scoreOf(model.id, "terminal-bench-4");
+    const tb4 = scoreOf(model.id, "terminal-bench-4-1");
     const harveyLab = scoreOf(model.id, "harvey-lab-aa");
     const robotics = scoreOf(model.id, "aa-robotics");
     const promoLive =

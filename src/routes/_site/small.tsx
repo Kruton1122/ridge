@@ -20,7 +20,7 @@ export const Route = createFileRoute("/_site/small")({
       {
         name: "description",
         content:
-          "Open-weight models at or under 20 billion total parameters, ranked on the Artificial Analysis Intelligence Index v5, with score per billion parameters, license, and a plain VRAM-fit estimate.",
+          "Open-weight models at or under 20 billion total parameters, ranked on the Artificial Analysis Intelligence Index v5.0 (frozen until AA runs small models on v5.1), with score per billion parameters, license, and a plain VRAM-fit estimate.",
       },
     ],
   }),
@@ -129,7 +129,7 @@ function Small() {
         <h1>Small models</h1>
         <p className="dek">
           Open-weight models at or under about {SMALL_MAX_PARAMS_B} billion total parameters, ranked on the{" "}
-          <a className="rx-link" href={SMALL_SOURCE.url}>Artificial Analysis Intelligence Index v5</a>. Points per
+          <a className="rx-link" href={SMALL_SOURCE.url}>Artificial Analysis Intelligence Index v5.0</a> (frozen at 18 December until AA runs these models on v5.1). Points per
           billion uses official weight counts, not AA&apos;s rounded size. This board is kept apart from the text
           ledger: these models are listed here only. Click a column header to sort.
         </p>
