@@ -20,6 +20,7 @@ export type LabId =
   | "baidu"
   | "amazon"
   | "sii"
+  | "subquadratic"
   | "other";
 
 export type License = "proprietary" | "open-weight";

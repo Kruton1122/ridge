@@ -11,6 +11,50 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "moonshot-kimi-k3.2-flash-1222",
+    title: "Moonshot releases Kimi K3.2 Flash; AA Intelligence Index v5.1 scores it 43, level with Kimi K3.1 Pro",
+    blurb:
+      "Moonshot AI released Kimi K3.2 Flash on 22 December 2026, its first Flash model, built for speed and cost on everyday work. It has a 1M token context and native image and video input, and it is rolling out in Kimi Work, Kimi Code, Kimi.ai and the Kimi apps. Moonshot says API access and open weights will follow in the coming weeks, and Artificial Analysis lists the weights as not yet published, with the license to be announced then. Moonshot's planned API price is $0.30 per 1M input tokens and $1.20 per 1M output tokens, with cached input at $0.006. AA scores it 43 on Intelligence Index v5.1 (42.86 unrounded), level with Kimi K3.1 Pro (max, 43) and MiniMax-M4 (max, 43), and 5 points ahead of DeepSeek V4.1 Flash 1214 (max, 38). AA's leaderboard row carries no effort label. AA puts it at 1,747 Elo on AA-Briefcase, about level with GPT-6.3 Astra, and notes 277K output tokens per Index task. Ridge adds a row on the AA score. Not yet on Vals Terminal-Bench 4.1, Arena+, CursorBench 4.1 or Harvey LAB-AA.",
+    date: "2026-12-22",
+    outlet: "Moonshot AI",
+    url: "https://kimi.ai/blog/kimi-k3-2-flash",
+    beat: "release",
+    models: ["kimi-k3.2-flash", "kimi-k3.1-pro"],
+  },
+  {
+    id: "aa-inboxbench-1222",
+    title: "Artificial Analysis launches AA-InboxBench; GPT-6.3 Astra (max) leads at 60.0%",
+    blurb:
+      "Artificial Analysis launched AA-InboxBench, an agentic inbox-assistant benchmark. In each of 15 scenarios, messages arrive across email, chat, texts and voicemail over 10 simulated minutes, and the model must triage them, answer in time, flag drafts for review and see through scams. The headline metric, pass^3, is the share of scenarios where all 3 runs pass, and a run passes when it scores at least 90% of the scenario's points with no hard fail. AA's page lists GPT-6.3 Astra (Max) first at 60.0%, the only model with no hard fails, followed by Claude Opus 5.6 (Max, Default Fallback) at 53.3% and Gemini 4 Neon (Xhigh) at 40.0%. AA-InboxBench is not a Ridge column, so no scores or rows change.",
+    date: "2026-12-22",
+    outlet: "Artificial Analysis",
+    url: "https://artificialanalysis.ai/evaluations/aa-inboxbench",
+    beat: "ranking",
+    models: ["gpt-6.3-astra", "claude-opus-5.6", "gemini-4-neon"],
+  },
+  {
+    id: "subquadratic-savant-1.5-1221",
+    title: "Subquadratic releases SubQ Savant 1.5; AA Intelligence Index v5.1 scores it 37 at max",
+    blurb:
+      "Subquadratic released SubQ Savant 1.5 on 21 December 2026, a long-context reasoning model with a 4M token context for agentic coding and reading large document sets, following SubQ Savant from 2 December. It is served through the SubQ API as subq-savant-1.5 and on OpenRouter, with closed weights. Subquadratic lists $0.10 per 1M input tokens, $0.50 per 1M output tokens and $0.01 cached input, with 50% off pay-as-you-go through 27 December; OpenRouter lists the discounted $0.05 / $0.25. Artificial Analysis scores Savant 1.5 (max) 37 on Intelligence Index v5.1 (37.42 unrounded), level with GLM-5.4 (max) and Mistral 5 Flash (max). AA also scores it 51 on the AA Coding Agent Index, on the Pareto frontier for score against cost per task, and #1 on SWE-Atlas-QnA-AA at 74%; neither is a Ridge column. Ridge adds a row on the AA Intelligence Index score. Not yet on Vals Terminal-Bench 4.1, Arena+, CursorBench 4.1 or Harvey LAB-AA.",
+    date: "2026-12-21",
+    outlet: "Subquadratic",
+    url: "https://subq.ai/",
+    beat: "release",
+    models: ["subq-savant-1.5"],
+  },
+  {
+    id: "openai-gpt-6.2-cyber-1221",
+    title: "OpenAI introduces GPT-6.2 Cyber for vetted Daybreak Red customers",
+    blurb:
+      "OpenAI introduced GPT-6.2 Cyber on 21 December 2026, a cyber-specialized variant of GPT-6.2 Astra for authorized security work such as vulnerability discovery, exploit development and patching. Its system card says it is available through the OpenAI API and Codex to a limited group of vetted Daybreak Red members, and OpenAI says select Daybreak Red customers can also use it through Amazon Bedrock. OpenAI reports that GPT-6.2 Cyber achieved arbitrary code execution in 82.7% of cases on ExploitBench Plus, against 63.5% for Gemini Titanium and 36.5% for Mythos 5.2; these are OpenAI's own figures. No independent score on a Ridge column, and access is limited to vetted customers, so Ridge adds no row. An earlier wire, openai-gpt-6-2-cyber-bedrock-1201, recorded OpenAI's 1 December note that GPT-6.2 Cyber was coming to Amazon Bedrock.",
+    date: "2026-12-21",
+    outlet: "OpenAI",
+    url: "https://openai.com/index/introducing-gpt-6-2-cyber/",
+    beat: "release",
+    models: [],
+  },
+  {
     id: "anthropic-claude-opus-sonnet-5.6-1221",
     title: "Anthropic launches Claude Opus 5.6 and Sonnet 5.6; Opus 5.6 takes #1 on AA Intelligence Index v5.1 at 65",
     blurb:

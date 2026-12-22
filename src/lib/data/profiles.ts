@@ -281,6 +281,7 @@ export const LAB_THEME: Record<LabId, { motif: string }> = {
   baidu: { motif: "Baidu blue #4E6EF2. ERNIE line; 5.5 Flash Preview weights under Apache 2.0." },
   sii: { motif: "SII blue #0351BC (AA uses the same). Shanghai Innovation Institute; Nex N3 line, open Nex-N3-266B-Base under Apache 2.0." },
   amazon: { motif: "Amazon orange #FF9900. Ergo open weights under the Amazon Ergo Open-Weights License." },
+  subquadratic: { motif: "Teal #0F766E (AA uses black). Subquadratic; SubQ Savant long-context line, 4M token context, closed weights." },
   other: { motif: "Neutral slate." },
 };
 

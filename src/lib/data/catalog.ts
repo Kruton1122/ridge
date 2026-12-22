@@ -27,6 +27,7 @@ export const LABS: Record<Model["lab"], { name: string; short: string; color: st
   baidu: { name: "Baidu", short: "Baidu", color: "#4E6EF2" },
   amazon: { name: "Amazon", short: "Amazon", color: "#FF9900" },
   sii: { name: "Shanghai Innovation Institute", short: "SII", color: "#0351BC" },
+  subquadratic: { name: "Subquadratic", short: "SubQ", color: "#0F766E" },
   other: { name: "Other", short: "Other", color: "#8EA0B0" },
 };
 
@@ -39,6 +40,48 @@ function m(
 }
 
 export const MODELS: Model[] = [
+  m({
+    id: "kimi-k3.2-flash",
+    name: "Kimi K3.2 Flash",
+    shortName: "K3.2 Flash",
+    lab: "moonshot",
+    labName: "Moonshot AI",
+    released: "2026-12-22",
+    contextTokens: 1_000_000,
+    pricing: { inputPerM: 0.3, outputPerM: 1.2 },
+    license: "proprietary",
+    status: "ga",
+    aliases: [
+      "kimi k3.2 flash",
+      "kimi-k3.2-flash",
+      "kimi-k3-2-flash",
+      "k3.2 flash",
+      "kimi k3.2",
+    ],
+    summary:
+      "Moonshot AI's first Flash model, released 22 December 2026 for everyday work, with a 1M token context and native image and video input. It is rolling out in Kimi Work, Kimi Code, Kimi.ai and the Kimi apps. Moonshot says API access and open weights will follow in the coming weeks, and AA lists the weights as not yet published with the license to be announced then, so Ridge lists it as closed weights for now. Planned Kimi API price $0.30 / $1.20 per 1M tokens, cached input $0.006. Independent scores: AA Intelligence Index v5.1 43 (42.86 unrounded), level with Kimi K3.1 Pro at 43; AA's leaderboard row carries no effort label, and the model page lists max as the default effort. Not yet on Vals Terminal-Bench 4.1, Arena+, CursorBench 4.1, Harvey LAB-AA, AA Cyber or AA-Robotics. Outside Ridge columns: AA-Briefcase 1,747 Elo. AA measured 277K output tokens per Intelligence Index task, among the highest on v5.1.",
+  }),
+  m({
+    id: "subq-savant-1.5",
+    name: "SubQ Savant 1.5",
+    shortName: "Savant 1.5",
+    lab: "subquadratic",
+    labName: "Subquadratic",
+    released: "2026-12-21",
+    contextTokens: 4_194_304,
+    pricing: { inputPerM: 0.1, outputPerM: 0.5 },
+    license: "proprietary",
+    status: "promo",
+    promoPricing: { inputPerM: 0.05, outputPerM: 0.25, until: "2026-12-27" },
+    aliases: [
+      "subq savant 1.5",
+      "subq-savant-1.5",
+      "savant 1.5",
+      "subquadratic savant 1.5",
+    ],
+    summary:
+      "Subquadratic's long-context reasoning model, released 21 December 2026 as the successor to SubQ Savant (2 December), built for agentic coding and reading large document sets. 4M token context (4,194,304), text, image and file input. Closed weights, served through the SubQ API as subq-savant-1.5 and on OpenRouter. List price $0.10 / $0.50 per 1M tokens with cached input at $0.01; Subquadratic's site shows 50% off pay-as-you-go through 27 December, and OpenRouter lists the discounted $0.05 / $0.25. Independent scores: AA Intelligence Index v5.1 37 at max (37.42 unrounded), level with GLM-5.4 (max) and Mistral 5 Flash (max). Not yet on Vals Terminal-Bench 4.1, Arena+, CursorBench 4.1, Harvey LAB-AA, AA Cyber or AA-Robotics. Outside Ridge columns: AA Coding Agent Index 51, on the Pareto frontier for score against cost per task, and #1 on SWE-Atlas-QnA-AA at 74%.",
+  }),
   m({
     id: "claude-opus-5.6",
     name: "Claude Opus 5.6",
@@ -1951,10 +1994,12 @@ export const SCORES: Score[] = [
   s("gpt-6.1-terra", "aa-intelligence", 47, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-22", "best effort/variant: max"),
   s("muse-wonder-full", "aa-intelligence", 46, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-22", "best effort/variant: max"),
   s("kimi-k3.1-pro", "aa-intelligence", 43, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-22", "best effort/variant: max"),
+  s("kimi-k3.2-flash", "aa-intelligence", 43, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-22", "best listed row; no effort label on AA's row; model page lists default effort max; 42.86 unrounded"),
   s("minimax-m4", "aa-intelligence", 43, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-22", "best effort/variant: max"),
   s("muse-wonder", "aa-intelligence", 40, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-22", "best effort/variant: max"),
   s("qwen-4-max", "aa-intelligence", 39, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-22", "best listed row"),
   s("deepseek-v4.1-flash-1214", "aa-intelligence", 38, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-22", "best effort/variant: max; 1214 snapshot"),
+  s("subq-savant-1.5", "aa-intelligence", 37, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-22", "best listed row; AA article: max; 37.42 unrounded"),
   s("glm-5.4", "aa-intelligence", 37, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-22", "best effort/variant: max"),
   s("muse-ember-1.1", "aa-intelligence", 37, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-22", "best effort/variant: max"),
   s("mistral-5-flash", "aa-intelligence", 37, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-22", "best effort/variant: max"),
