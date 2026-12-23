@@ -489,37 +489,55 @@ def parse_aa_cyber(src: str):
     seen = set()
     entries = []
     trusted = []
+    # AA dropped the "cyberIndex" field from the Cyber Index page data by
+    # 18 December 2026. Each model row now carries the Index as "score" next to
+    # "scoreByEvaluation" (cwe-bench-aa, deepsecbench-aa, cybergym-e2e-aa), and
+    # the refusal rates moved into "refusalRateByEvaluation". Read the old field
+    # when present, otherwise the new one.
+    hits = []
     for m in re.finditer(r'"cyberIndex":(-?[0-9.]+|null)', t):
-        if m.group(1) == "null":
+        if m.group(1) != "null":
+            hits.append((m.start(), "cyberIndex"))
+    if not hits:
+        for m in re.finditer(r'"scoreByEvaluation":\{"cwe-bench-aa"', t):
+            hits.append((m.start(), "score"))
+    for pos, score_key in hits:
+        o = _json_object_around(t, pos)
+        if not o or not isinstance(o.get(score_key), (int, float)):
             continue
-        o = _json_object_around(t, m.start())
-        if not o or not isinstance(o.get("cyberIndex"), (int, float)):
+        if score_key == "score" and not isinstance(o.get("scoreByEvaluation"), dict):
             continue
         full = html.unescape(o.get("shortName") or o.get("name") or "").strip()
         slug = o.get("slug") or full
         if not full or slug in seen:
             continue
         seen.add(slug)
-        dec = float(o["cyberIndex"])
+        dec = float(o[score_key])
         if dec < 0 or dec > 100:
             continue
         pm = re.search(r"\(([^)]+)\)\s*$", full)
         variant = pm.group(1).strip() if pm else None
         # Trusted-access rows (AA added them 8 Oct 2026, e.g. GPT-6 Sol (Daybreak Blue, max))
         # are versions the public cannot use. Ridge keeps them off the public board.
+        by_eval_t = o.get("refusalRateByEvaluation") if isinstance(o.get("refusalRateByEvaluation"), dict) else {}
         if variant and any(k in variant.lower() for k in AA_CYBER_TRUSTED_ACCESS):
             trusted.append({
                 "base": re.sub(r"\s*\([^)]*\)\s*$", "", full).strip(),
                 "full": full,
                 "score": int(round_half_up(dec)),
-                "rates": [o.get(k) for k in ("cweBenchRefusalRate", "deepsecBenchRefusalRate", "cybergymE2eRefusalRate")],
+                "rates": [
+                    o.get("cweBenchRefusalRate", by_eval_t.get("cwe-bench-aa")),
+                    o.get("deepsecBenchRefusalRate", by_eval_t.get("deepsecbench-aa")),
+                    o.get("cybergymE2eRefusalRate", by_eval_t.get("cybergym-e2e-aa")),
+                ],
             })
             continue
         base = re.sub(r"\s*\([^)]*\)\s*$", "", full).strip()
+        by_eval = o.get("refusalRateByEvaluation") if isinstance(o.get("refusalRateByEvaluation"), dict) else {}
         rates = {
-            "cweBench": o.get("cweBenchRefusalRate"),
-            "deepsecBench": o.get("deepsecBenchRefusalRate"),
-            "cybergymE2e": o.get("cybergymE2eRefusalRate"),
+            "cweBench": o.get("cweBenchRefusalRate", by_eval.get("cwe-bench-aa")),
+            "deepsecBench": o.get("deepsecBenchRefusalRate", by_eval.get("deepsecbench-aa")),
+            "cybergymE2e": o.get("cybergymE2eRefusalRate", by_eval.get("cybergym-e2e-aa")),
         }
         note, known = cyber_refusal_note(variant, rates)
         entries.append({

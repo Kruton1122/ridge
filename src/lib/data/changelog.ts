@@ -1,5 +1,15 @@
 export const CHANGELOG = [
   {
+    date: "2026-12-23",
+    title: "GLM-5.4 open weights; CursorBench 4.1 fills for GPT-6.3 Astra, GPT-6.2 Astra and GPT-6.2 Sol; AA Cyber scrape fixed",
+    items: [
+      "GLM-5.4 (glm-5.4) moves from proprietary to open-weight. The Hugging Face repository zai-org/GLM-5.4 is public and ungated (updated 23 December 2026) under the custom GLM-5.4 License, and Z.ai says the model is built at the 750B scale; the safetensors metadata counts 753,985,860,610 parameters. Scores unchanged: AA Intelligence Index v5.1 37 at max, Arena+ 1508, Vals Terminal-Bench 4.1 39.9. CursorBench 4.1, Harvey LAB-AA, AA Cyber and AA-Robotics still blank. Wire zai-glm-5.4-open-weights-1223. Sources: https://huggingface.co/zai-org/GLM-5.4 https://z.ai/blog/glm-5.4",
+      "CursorBench 4.1 fills from https://cursor.com/cursorbench: GPT-6.3 Astra 67.7 at max (#1), GPT-6.2 Astra 65.2 at max (#3), GPT-6.2 Sol 57.3 at max (#24). CursorBench board as-of date moved to 23 December. Wire cursorbench-gpt-6-astra-1223.",
+      "Daily scrape 23 December: added Vals Terminal-Bench 4.1 scores for Mistral 5 Flash (46.97, #20 of 50) and Mistral 5 Nano (36.36, #31 of 50), with rank notes updated to of 50. The scrape rewrote the llms.txt headline list with em dashes; those lines were restored to colons and the headline generator in apply-briefing-staging.py now writes a colon.",
+      "AA Cyber Index scrape fixed: AA's page data no longer has a cyberIndex field, so the parser read 0 models every morning from 18 December. It now reads the Index from score beside scoreByEvaluation and refusal rates from refusalRateByEvaluation. Refreshed 20 AA Cyber rows to 23 December with no value changes. GPT-6.2 Astra stays at 37 (max) because AA now lists only its medium row (40.76); a lower-effort Cyber row no longer replaces a stored higher-effort score. Curated unrounded figures in Cyber notes are kept. Tests added in briefing_lab_test.py.",
+    ],
+  },
+  {
     date: "2026-12-22",
     title: "Claude Opus 5.6 and Sonnet 5.6 added; AA Intelligence Index moves to v5.1 and Terminal-Bench to 4.1",
     items: [

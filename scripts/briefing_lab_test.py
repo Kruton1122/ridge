@@ -15,7 +15,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from briefing import _lab_setting_key, _lab_variant, parse_aa_lab
+import importlib.util
+import json
+
+from briefing import _lab_setting_key, _lab_variant, parse_aa_lab, parse_aa_cyber
 
 
 FIXTURE = """
@@ -140,6 +143,92 @@ class FlatHarveyPageTest(unittest.TestCase):
         self.assertEqual(_lab_variant("Max"), "max")
         self.assertEqual(_lab_variant("Xhigh, Default Fallback"), "xhigh")
 
+
+
+def _flight(payload: str) -> str:
+    """Wrap page data the way AA embeds it: a JSON-encoded next_f push."""
+    return "<html><script>self.__next_f.push(" + json.dumps([1, payload]) + ")</script></html>"
+
+
+def _cyber_row(slug, name, short, score, refusals, deprecated=False):
+    return {
+        "id": "00000000-0000-0000-0000-%012d" % (abs(hash(slug)) % 10**12),
+        "slug": slug, "name": name, "shortName": short, "suffix": "",
+        "release": {"slug": slug, "name": name}, "deprecated": deprecated,
+        "creator": {"id": "00000000-0000-0000-0000-000000000001", "slug": "lab", "name": "Lab"},
+        "score": score,
+        "refusalRate": sum(refusals) / 3,
+        "scoreByEvaluation": {"cwe-bench-aa": 0.5, "deepsecbench-aa": 0.5, "cybergym-e2e-aa": 0.5},
+        "refusalRateByEvaluation": dict(zip(("cwe-bench-aa", "deepsecbench-aa", "cybergym-e2e-aa"), refusals)),
+    }
+
+
+class CyberNewSchemaTest(unittest.TestCase):
+    """Since 18 December 2026 AA's Cyber Index page data has no "cyberIndex"
+    field; the Index is "score" beside "scoreByEvaluation", with refusal rates
+    in "refusalRateByEvaluation". The parser read 0 models every morning."""
+
+    def setUp(self):
+        rows = [
+            _cyber_row("mistral-5-0-flash", "Mistral 5 Flash (Max)", "Mistral 5 Flash (max)", 65.0407167235517, [0, 0, 0]),
+            _cyber_row("kimi-k3-1-pro", "Kimi K3.1 Pro (Max)", "Kimi K3.1 Pro (max)", 64.0651080825665, [0, 0, 0]),
+            _cyber_row("grok-4-7", "Grok 4.7 (Xhigh)", "Grok 4.7 (xhigh)", 56.432341352642, [0, 0, 0]),
+            _cyber_row("gpt-6-2-astra-medium", "GPT-6.2 Astra (Medium)", "GPT-6.2 Astra (medium)", 40.7560650645453, [0, 0.0303, 1], True),
+            _cyber_row("gpt-6-sol", "GPT-6 Sol (Max)", "GPT-6 Sol (max)", 36.8274946268674, [0.0917, 0, 1], True),
+            _cyber_row("gpt-6-sol-daybreak-blue", "GPT-6 Sol (Daybreak Blue, max)", "GPT-6 Sol (Daybreak Blue, max)", 68.6586024559712, [0, 0, 0]),
+        ]
+        payload = "x:" + json.dumps([{"rows": rows}, {"rows": rows}], separators=(",", ":"))
+        self.rows = parse_aa_cyber(_flight(payload))
+        self.by = {r["slug"]: r for r in self.rows}
+
+    def test_reads_new_schema(self):
+        self.assertEqual(len(self.rows), 5)  # Daybreak Blue is trusted access, kept off the board
+        self.assertEqual(self.by["mistral-5-0-flash"]["score"], 65.0)
+        self.assertEqual(self.by["gpt-6-2-astra-medium"]["score"], 41.0)
+        self.assertEqual(self.by["grok-4-7"]["variant"], "xhigh")
+
+    def test_refusal_notes_from_new_fields(self):
+        self.assertEqual(self.by["mistral-5-0-flash"]["note"], "variant: max. No tasks declined.")
+        self.assertIn("refuses every CyberGym task", self.by["gpt-6-sol"]["note"])
+
+    def test_trusted_access_note_kept(self):
+        self.assertIn("GPT-6 Sol (Daybreak Blue, max)", self.by["gpt-6-sol"]["note"])
+        self.assertIn("at 69 with no tasks declined", self.by["gpt-6-sol"]["note"])
+
+    def test_old_schema_still_reads(self):
+        old = [
+            {"slug": "a", "shortName": "Model A (max)", "cyberIndex": 50.4, "cweBenchRefusalRate": 0, "deepsecBenchRefusalRate": 0, "cybergymE2eRefusalRate": 0},
+            {"slug": "b", "shortName": "Model B (max)", "cyberIndex": 40.5, "cweBenchRefusalRate": 0, "deepsecBenchRefusalRate": 0, "cybergymE2eRefusalRate": 0},
+            {"slug": "c", "shortName": "Model C", "cyberIndex": 30.0, "cweBenchRefusalRate": 0, "deepsecBenchRefusalRate": 0, "cybergymE2eRefusalRate": 0},
+            {"slug": "d", "shortName": "Model D", "cyberIndex": 20.0, "cweBenchRefusalRate": 0, "deepsecBenchRefusalRate": 0, "cybergymE2eRefusalRate": 0},
+            {"slug": "e", "shortName": "Model E", "cyberIndex": 10.0, "cweBenchRefusalRate": 0, "deepsecBenchRefusalRate": 0, "cybergymE2eRefusalRate": 0},
+        ]
+        rows = parse_aa_cyber(_flight(json.dumps(old, separators=(",", ":"))))
+        self.assertEqual([r["score"] for r in rows], [50.0, 41.0, 30.0, 20.0, 10.0])
+
+
+class CyberLowerEffortTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("apply_briefing_staging", Path(__file__).resolve().parent / "apply-briefing-staging.py")
+        cls.mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.mod)
+
+    def test_medium_does_not_replace_stored_max(self):
+        self.assertTrue(self.mod.cyber_lower_effort("variant: max. Declines about half of tasks on safety grounds", "medium variant: medium. Declines"))
+
+    def test_same_or_higher_effort_applies(self):
+        self.assertFalse(self.mod.cyber_lower_effort("variant: max. No tasks declined.", "max variant: max. No tasks declined."))
+        self.assertFalse(self.mod.cyber_lower_effort("variant: high. No tasks declined.", "max variant: max. No tasks declined."))
+
+    def test_no_stored_variant_applies(self):
+        self.assertFalse(self.mod.cyber_lower_effort("No tasks declined.", "medium"))
+
+    def test_headline_has_no_em_dash(self):
+        lines = self.mod.build_headline(
+            [{"modelId": "m", "value": 65, "note": "best effort/variant: max"}], {"m": {"name": "Model M"}}
+        )
+        self.assertEqual(lines, ["1. Model M: 65 (max)"])
 
 if __name__ == "__main__":
     unittest.main()

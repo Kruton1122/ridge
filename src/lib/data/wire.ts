@@ -11,6 +11,28 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "zai-glm-5.4-open-weights-1223",
+    title: "Z.ai publishes GLM-5.4 open weights under the GLM-5.4 License",
+    blurb:
+      "Z.ai published the weights of GLM-5.4 on Hugging Face as zai-org/GLM-5.4, and its announcement says GLM-5.4 is now open-weight. The repository is public and ungated, was updated on 23 December 2026, and supports SGLang, vLLM, TokenSpeed and Transformers. The LICENSE file names the custom GLM-5.4 License, which requires Z.ai's security review before commercial use by Model as a Service businesses with over $1 billion in revenue over any 12 months. Z.ai describes the model as built at the 750B scale, and the Hugging Face safetensors metadata counts 753,985,860,610 parameters. Ridge's existing GLM-5.4 row moves from proprietary to open-weight. Its scores are unchanged: AA Intelligence Index v5.1 37 at max, Arena+ 1508, Vals Terminal-Bench 4.1 39.9. CursorBench 4.1, Harvey LAB-AA, AA Cyber and AA-Robotics still do not list it.",
+    date: "2026-12-23",
+    outlet: "Z.ai",
+    url: "https://huggingface.co/zai-org/GLM-5.4",
+    beat: "release",
+    models: ["glm-5.4"],
+  },
+  {
+    id: "cursorbench-gpt-6-astra-1223",
+    title: "CursorBench 4.1 lists GPT-6.3 Astra first at 67.7, with GPT-6.2 Astra at 65.2 and GPT-6.2 Sol at 57.3",
+    blurb:
+      "Cursor's CursorBench 4.1 table, read on 23 December 2026, lists GPT-6.3 Astra at 67.7 at max, first of the table's rows, ahead of Gemini 4 Neon at 65.4 (Extra High). GPT-6.2 Astra scores 65.2 at max, third, and GPT-6.2 Sol scores 57.3 at max. Ridge fills the three CursorBench cells, which were blank.",
+    date: "2026-12-23",
+    outlet: "Cursor",
+    url: "https://cursor.com/cursorbench",
+    beat: "ranking",
+    models: ["gpt-6.3-astra", "gpt-6.2-astra", "gpt-6.2-sol"],
+  },
+  {
     id: "moonshot-kimi-k3.2-flash-1222",
     title: "Moonshot releases Kimi K3.2 Flash; AA Intelligence Index v5.1 scores it 43, level with Kimi K3.1 Pro",
     blurb:

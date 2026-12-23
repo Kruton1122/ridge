@@ -759,7 +759,7 @@ def build_headline(aa_scores, models_by_id):
         if model and model.get("status") == "partner":
             note = (note + "; " if note else "") + "partner access only, not generally available"
         suffix = f" ({note})" if note else ""
-        lines.append(f"{display_rank}. {name} — {format_num(row['value'])}{suffix}")
+        lines.append(f"{display_rank}. {name}: {format_num(row['value'])}{suffix}")
     return lines
 
 def safety_delta_limit(benchmark_id):
@@ -840,6 +840,21 @@ def enrich_aa_robotics(rows, existing_scores, models):
             new["total"] = total
         enriched.append(new)
     return enriched
+
+
+def cyber_lower_effort(prev_note, incoming):
+    """AA Cyber: True when the incoming row is a lower effort setting than the
+    variant already stored on the board. AA's Cyber page listed GPT-6.2 Astra
+    only at medium (max dropped off), and the medium row would otherwise
+    replace the stored max score. A lower effort row never replaces a
+    higher effort score."""
+    order = {"none": 0, "minimal": 0, "low": 1, "medium": 2, "high": 3, "xhigh": 4, "max": 5}
+    pm = re.match(r"\s*variant:\s*([a-z]+)", prev_note or "", re.I)
+    im = re.search(r"\b(minimal|none|low|medium|high|xhigh|max)\b", incoming or "", re.I)
+    if not pm or not im:
+        return False
+    a, b = order.get(pm.group(1).lower()), order.get(im.group(1).lower())
+    return a is not None and b is not None and b < a
 
 
 def main():
@@ -931,6 +946,11 @@ def main():
                     logs.append("skip duplicate match %s %s -> %s (already claimed)" % (benchmark_id, name, model_id)) if DRY_RUN else None
                     continue
                 # else fall through to overwrite with higher value
+            if benchmark_id == "aa-cyber":
+                prev_c = next((s_ for s_ in existing_scores if s_["modelId"] == model_id and s_["benchmarkId"] == benchmark_id), None)
+                if prev_c and cyber_lower_effort(prev_c.get("note"), f"{variant_hint or ''} {note or ''}"):
+                    logs.append("aa-cyber lower-effort hold %s: scraped %r is below the stored variant; keeping %s" % (model_id, variant_hint or name, format_num(prev_c["value"])))
+                    continue
             # Claim this model as soon as we accept a confident match — even if
             # the catalog value is unchanged — so a later weaker/lower row cannot
             # overwrite (root cause of 2026-09-10 Arena/SWE corruption).
@@ -1034,6 +1054,14 @@ def main():
             if benchmark_id == "aa-intelligence" and note and prev_note.startswith(note + ";"):
                 next_note = prev_note
             next_note = keep_variant(benchmark_id, prev_note, next_note)
+            # AA Cyber: keep a curated "; NN.NN unrounded" figure when the fresh
+            # note says the same thing without it and the score is unchanged.
+            if benchmark_id == "aa-cyber" and next_note and prev_note and not values_differ(from_val, num_val, benchmark_id):
+                um = re.search(r"; [0-9]+\.[0-9]+ unrounded", prev_note)
+                if um and "unrounded" not in next_note:
+                    stripped = prev_note.replace(um.group(0), "", 1)
+                    if stripped == next_note:
+                        next_note = prev_note
             if benchmark_id == "terminal-bench-4-1":
                 next_note = tb4_note(prev_note, mapped.get("rank"), mapped.get("total"))
             # Harvey LAB-AA: the note is built only from AA's figures, so take it whole.
