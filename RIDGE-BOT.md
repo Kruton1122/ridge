@@ -1061,3 +1061,15 @@ Two new labs (`stepfun`, `xiaomi`) and two rows (`step-5-preview`, `mimo-v2.6-pr
 - Pending fills glanced: Kimi K3.1 Pro, Mistral Large 4, MiniMax M4 unchanged on Ridge columns; LongCat-2.5, INTELLECT-4, GPT-Ada have no AA model page or leaderboard row; Fable 5.2 and GPT-6.3 Astra still absent from AA Cyber. No MiniMax M4 official weights repo found on Hugging Face search.
 - Changelog 2026-12-23 and llms.txt News (2026-12-23) added.
 - Left untracked z9, scripts/__pycache__/ and *.bak-20261127 unstaged. ridge.service and nginx untouched.
+
+
+## 2026-12-24: half-week news pass; AA v5.1.1, Tencent Hy4.1 flash, Opus 5.6 wires
+
+- Local commit c6acfe0. ridge-deploy rebuilt the working files at 8:57 AM ET, so the Frank app on 127.0.0.1:8098 serves 24 December copy. Not pushed at the time of the routine commit.
+- Morning 7:30 AM ET scrape FAILED (curl error 6, could not resolve host) for AA Cyber, Vals Terminal-Bench 4.1, Harvey LAB-AA, AA-Robotics, openlm.ai, AA Index and Vals SWE-bench. Fallback said no grok CLI. Pushover failed the same way (could not resolve api.pushover.net). No scrape commit today. briefing-state date stays 2026-12-23. Pull file still records aa_index_version v5.1 from the previous successful pull.
+- Public ridgebench.com: nginx ridge.access.log last entry 7:21:50 AM ET (Uptime Kuma from the Pi at 7:21:38). From the box and from the Pi, https://ridgebench.com/ timed out. Pi can open Frank port 22 but ports 80 and 443 time out. Frank cannot resolve DNS via 192.168.68.91 and outbound HTTPS to 1.1.1.1 timed out. ridge.service and nginx are active on Frank; local nginx on port 80 returns 200. Not restarted.
+- Eight wires: aa-intelligence-index-v5.1.1-1224, tencent-hy4.1-flash-1224 (no ledger row), vals-opus-5.6-cyberoffense-effort-1224, aa-gemini-helium-coding-agent-1224, arena-opus-5.6-kimi-k3.2-flash-1223, aa-opus-5.6-healthcare-1223, openai-safety-cases-control-room-1222, anthropic-self-improvement-speed-limit-1221. Desk halfweek-opinion-1224, two paragraphs. Snapshot and isFresh bumped to 2026-12-24. No score edits. Stars unchanged; Grok Build signed out, chatter pass skipped.
+- AA v5.1.1 is a patch of the v5.1 series (AA: +0.1 point average, Spearman 0.999). Live column label stays AA Intelligence Index v5.1. The version guard keys on major.minor, so v5.1.1 stays in the v5.1 series.
+- llms.txt snapshot line still says 2026-12-23. No changelog entry, same as the 21 December half-week commit.
+- Skipped by the run: Mistral Discovery and VIALS-AA v2, to stay at the 8-wire cap.
+- Left untracked z9, scripts/__pycache__/ and *.bak-20261127 unstaged. ridge.service and nginx not restarted by Ridge Bot.
