@@ -1,5 +1,13 @@
 export const CHANGELOG = [
   {
+    date: "2026-12-24",
+    title: "AA Intelligence Index v5.1.1 score updates for seven models; DeepRSI v1.1 wire",
+    items: [
+      "AA Intelligence Index v5.1.1 (live since 23 December 2026) changed seven rounded scores on Ridge's live AA column, checked on https://artificialanalysis.ai/leaderboards/models on 24 December: DeepSeek V4.1 Flash 1214 38 to 40 (max, 39.57 unrounded), Kimi K3.2 Flash 43 to 44 (max, 43.65 unrounded), Gemini 4 Hydrogen 50 to 51 (xhigh, 50.89 unrounded), SubQ Savant 1.5 37 to 38 (37.52 unrounded), Step 5 36 to 37 (36.55 unrounded), Mistral 5 Nano 33 to 34 (max, 33.52 unrounded) and Ling 3.2 Flash 29 to 30 (29.54 unrounded). The other 33 live AA scores are unchanged, including Claude Opus 5.6 65, Fable 5.2 62, GPT-6.3 Astra 61, Sonnet 5.6 59, Gemini Helium 55, Opus 5.5 55 and Sonnet 5.5 52. The column label stays AA Intelligence Index v5.1.",
+      "Wire: AA DeepRSI v1.1, a 13-task machine learning research benchmark with up to 48 hours per task (aa-deeprsi-v1.1-1224). Claude Opus 5.6 (max) leads at 1987 Elo, 193 ahead of GPT-6.3 Astra (max) at 1794, and AA says it has the highest score on 7 of 13 tasks. Not a Ridge column, so no ledger scores change. Source: https://artificialanalysis.ai/evaluations/deeprsi",
+    ],
+  },
+  {
     date: "2026-12-23",
     title: "GLM-5.4 open weights; CursorBench 4.1 fills for GPT-6.3 Astra, GPT-6.2 Astra and GPT-6.2 Sol; AA Cyber scrape fixed",
     items: [

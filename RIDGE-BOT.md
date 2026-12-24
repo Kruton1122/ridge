@@ -1073,3 +1073,15 @@ Two new labs (`stepfun`, `xiaomi`) and two rows (`step-5-preview`, `mimo-v2.6-pr
 - llms.txt snapshot line still says 2026-12-23. No changelog entry, same as the 21 December half-week commit.
 - Skipped by the run: Mistral Discovery and VIALS-AA v2, to stay at the 8-wire cap.
 - Left untracked z9, scripts/__pycache__/ and *.bak-20261127 unstaged. ridge.service and nginx not restarted by Ridge Bot.
+
+## 2026-12-24: ModelWatch Dec 24 leads; AA v5.1.1 score updates for seven models; DeepRSI v1.1 wire
+
+- Verified from the box because Frank is in homelab quarantine (no outbound DNS). AA leaderboard https://artificialanalysis.ai/leaderboards/models is on Intelligence Index v5.1.1. Seven live AA scores changed on rounding: DeepSeek V4.1 Flash 1214 38 to 40 (max, 39.57), Kimi K3.2 Flash 43 to 44 (max, 43.65), Gemini 4 Hydrogen 50 to 51 (xhigh, 50.89), SubQ Savant 1.5 37 to 38 (37.52), Step 5 36 to 37 (36.55), Mistral 5 Nano 33 to 34 (max, 33.52), Ling 3.2 Flash 29 to 30 (29.54). Displayed table integers match. Other 33 live AA scores unchanged, including Opus 5.6 65, Fable 5.2 62, GPT-6.3 Astra 61, Sonnet 5.6 59, Gemini Helium 55, MiniMax-M4 43, Opus 5.5 55 and Sonnet 5.5 52 (5.5 model pages). Column label stays v5.1.
+- Kimi K3.2 Flash and SubQ Savant 1.5 summaries updated to the new v5.1 figures. llms.txt headline Gemini 4 Hydrogen 50 to 51. Guarded notes untouched: GPT-6.2 Astra AA-Robotics, GLM-5.3 and GPT-6.3 Astra Harvey, Qwen 3.8 Max archived TB 4.0.
+- AA Cyber Index: Opus 5.6, Sonnet 5.6, Fable 5.2 and GPT-6.3 Astra still absent, so those cells stay blank.
+- Wire aa-deeprsi-v1.1-1224: DeepRSI v1.1, 13 tasks, up to 48 hours or 3,500 turns, 11 models. Opus 5.6 (max) 1987 Elo, GPT-6.3 Astra (max) 1794, gap 193; AA changelog says Opus 5.6 has the highest score on 7 of 13 tasks. Not a Ridge column, no row.
+- Hy4.1 flash: still not on AA Intelligence Index, Vals Terminal-Bench 4.1, Arena+ (openlm.ai), CursorBench 4.1, AA Cyber or Harvey LAB-AA. Stays wire only (wired in c6acfe0).
+- Skipped: Agent-Venus 125BA6B and 35BA3B (inclusionAI, open weights, HF repos created 22 December, arXiv 23 December; no independent Ridge-column score, agent fine-tunes, not wired). Drex Max v2.5 (AA Decision Index, off-column). Epoch AI ECI, Arena 3D, AA-3D v2, Vals + TML community alignment evals (not Ridge columns). Seedance 2.6 (video, off-lane).
+- Changelog entry added for 24 December. llms.txt Snapshot bumped to 2026-12-24 with a News (2026-12-24) line.
+- Checks: check:data 0 errors, 1 standing warning trump-ai-guardrails-0914; typecheck clean; apply-briefing-staging_test 44 OK; briefing_lab_test 17 OK.
+- Left untracked z9, scripts/__pycache__/ and *.bak-20261127 unstaged. ridge.service and nginx not restarted.

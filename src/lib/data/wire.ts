@@ -11,6 +11,17 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "aa-deeprsi-v1.1-1224",
+    title: "Artificial Analysis launches DeepRSI v1.1, a 48-hour machine learning research benchmark led by Claude Opus 5.6",
+    blurb:
+      "Artificial Analysis published DeepRSI v1.1 on 24 December 2026, its run of Hillclimb's DeepRSI benchmark for machine learning research skills tied to recursive self-improvement. Each of 13 tasks gives an agent working code and a measurable goal, such as improving how a chess model trains or speeding up a GPU kernel, and the agent gets up to 48 hours or 3,500 turns per task in AA's Stirrup harness. Results are scored as Elo from head-to-head comparisons on private tests, with the starter code fixed at 1000. Across 11 models, Claude Opus 5.6 (max) leads at 1987 Elo, 193 ahead of GPT-6.3 Astra (max) at 1794, with Claude Opus 5.5 (max) third at 1694. AA says Opus 5.6 has the highest score on 7 of the 13 tasks. DeepSeek V4.1 Flash 1214 (max) has the lowest cost per task at $3.50. DeepRSI is not a Ridge column, so no ledger scores change.",
+    date: "2026-12-24",
+    outlet: "Artificial Analysis",
+    url: "https://artificialanalysis.ai/evaluations/deeprsi",
+    beat: "ranking",
+    models: ["claude-opus-5.6", "gpt-6.3-astra", "claude-opus-5.5", "deepseek-v4.1-flash-1214"],
+  },
+  {
     id: "aa-intelligence-index-v5.1.1-1224",
     title: "Artificial Analysis updates Intelligence Index to v5.1.1 with Terminal-Bench compaction and a FrontierPhysics grading fix",
     blurb:
