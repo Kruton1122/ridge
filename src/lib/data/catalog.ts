@@ -1,8 +1,8 @@
 import type { Benchmark, Model, Score } from "./types";
 export { NEWS, isFresh } from "./desk";
 
-export const SNAPSHOT_DATE = "2026-12-23";
-export const SNAPSHOT_LABEL = "23 December 2026";
+export const SNAPSHOT_DATE = "2026-12-24";
+export const SNAPSHOT_LABEL = "24 December 2026";
 export const SCHEMA_VERSION = "1.1.0";
 
 export const LABS: Record<Model["lab"], { name: string; short: string; color: string }> = {

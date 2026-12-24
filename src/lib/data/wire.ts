@@ -11,6 +11,94 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "aa-intelligence-index-v5.1.1-1224",
+    title: "Artificial Analysis updates Intelligence Index to v5.1.1 with Terminal-Bench compaction and a FrontierPhysics grading fix",
+    blurb:
+      "Artificial Analysis updated its live Intelligence Index from v5.1 to v5.1.1 on 24 December 2026. Terminal-Bench 4.1 and Terminal-Bench Science now run on mini-SWE-agent 3.1.0 with compaction rather than grading at the model's maximum context window, a change that affected about 2% of task attempts. FrontierPhysics now grades runs that hit the time limit mid-tool-call instead of scoring them zero. Models gain 0.1 points on average, with a 0.999 Spearman rank correlation against v5.1. Notable sub-benchmark gains include MiniMax-M4 (max) up 2.5 points to 58.6% and DeepSeek V4.1 Flash 1214 (max) up 2.5 points to 55.6% on Terminal-Bench 4.1; DeepSeek V4.1 Flash 1214 (max) up from 30.5% to 41.4% and Gemini Helium (xhigh) up from 59.0% to 62.4% on Terminal-Bench Science; and GPT-6.3 Astra (persistent) up from 29.9% to 34.5% and Claude Sonnet 5.6 (max) up from 26.0% to 27.0% on FrontierPhysics.",
+    date: "2026-12-24",
+    outlet: "Artificial Analysis",
+    url: "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
+    beat: "ranking",
+    models: ["deepseek-v4.1-flash-1214", "minimax-m4", "gemini-helium", "gpt-6.3-astra", "claude-sonnet-5.6"],
+  },
+  {
+    id: "tencent-hy4.1-flash-1224",
+    title: "Tencent releases open-weight Hy4.1 flash (220B total, 12B active) and debuts on Agent Arena and Code Arena",
+    blurb:
+      "Tencent Hunyuan released Hy4.1 flash on 24 December 2026 on Hugging Face under the Tencent Hy License, with Day-0 support for vLLM, SGLang and GGUF. The model has 220B total parameters (including 64B Engram parameters) with 12B active per token, a 1M token context window, and native text and image input. On Arena, Hy4.1 flash debuted at #7 among open models (#39 overall) on the Agent Arena Index at 1,106 with a $0.06 median cost per task ($0.07 input and $0.28 output per 1M tokens) and #10 open (#42 overall) on Code Arena: WebDev at 1,633, up 55 points on Hy4 Flash (1,578). Not yet on AA Intelligence Index v5.1, Vals Terminal-Bench 4.1 or Arena+, so no ledger row yet.",
+    date: "2026-12-24",
+    outlet: "Tencent Hunyuan",
+    url: "https://huggingface.co/tencent/Hy4.1-flash",
+    beat: "release",
+    models: ["hy4", "hy4-flash"],
+  },
+  {
+    id: "vals-opus-5.6-cyberoffense-effort-1224",
+    title: "Vals AI puts Claude Opus 5.6 #1 on CyberOffense and advises running Opus and Sonnet 5.6 at High instead of Max",
+    blurb:
+      "On 24 December 2026 Vals AI ranked Claude Opus 5.6 first on CyberOffense, 10.8 points ahead of Claude Opus 5.5 while using 78% fewer tokens and about one-third the cost, with Claude Sonnet 5.6 third behind Opus 5.5 at about half the cost. Both were run through Anthropic's Cyber Verification Program. In its 22 December effort study, Vals found Max costs 2.5x to 2.9x more than High ($27.30 vs $10.98 per test for Opus 5.6; $17.87 vs $6.10 for Sonnet 5.6) with no Vals Index gain, and noted that Opus 5.6 safeguards blocked tasks in model training, biology and cryptography and fell back to older Claude models.",
+    date: "2026-12-24",
+    outlet: "Vals AI",
+    url: "https://www.vals.ai/research/claude-opus-sonnet-5-6-evaluation",
+    beat: "ranking",
+    models: ["claude-opus-5.6", "claude-sonnet-5.6", "claude-opus-5.5"],
+  },
+  {
+    id: "aa-gemini-helium-coding-agent-1224",
+    title: "Gemini Helium scores 50 on AA Coding Agent Index, 2 points below Gemini 4 Hydrogen at 2.6x lower cost per task",
+    blurb:
+      "Artificial Analysis scored Google DeepMind's Gemini Helium at 50 on the Coding Agent Index at xhigh effort in Antigravity CLI, 2 points below Gemini 4 Hydrogen (52) while cutting cost per task 2.6x ($1.72 vs $4.42), tokens by 66% (6.3M vs 18.5M) and time per task by 51% (16 min vs 32 min). Helium leads Hydrogen on FrontierCode-AA 2.0 (40% vs 37%) and ties on Terminal-Bench 4.1 (60% each), but trails by 9 points on SWE-Atlas-QnA-AA (51% vs 60%).",
+    date: "2026-12-24",
+    outlet: "Artificial Analysis",
+    url: "https://x.com/ArtificialAnlys/status/2135980859253825731",
+    beat: "ranking",
+    models: ["gemini-helium", "gemini-4-hydrogen"],
+  },
+  {
+    id: "arena-opus-5.6-kimi-k3.2-flash-1223",
+    title: "Arena puts Claude Opus 5.6 #2 on Code Arena and Agent Arena Coding, and Kimi K3.2 Flash #1 among open models",
+    blurb:
+      "Claude Opus 5.6 (High) debuted at #2 on Code Arena: WebDev with 1,853 points ($3.51 median cost per task, +33 over Opus 5.5 Max at 61% lower cost and +38 over Fable 5.2 xHigh at 71% lower cost) and #2 on the Agent Arena Coding Index at 1,441 ($5.22 per task). Claude Sonnet 5.6 (Max) entered at #4 on the Agent Arena Index with 1,346 points. Among open-weight models, Moonshot's Kimi K3.2 Flash (Max) took #1 on Code Arena: WebDev at 1,776 (#5 overall, +71 over DeepSeek V4.1 Flash at 1,705) and #1 on the Agent Arena Index at 1,245 ($0.33 median cost per task).",
+    date: "2026-12-23",
+    outlet: "Arena",
+    url: "https://x.com/arena/status/2135846912553263311",
+    beat: "ranking",
+    models: ["claude-opus-5.6", "claude-sonnet-5.6", "kimi-k3.2-flash", "claude-opus-5.5", "claude-fable-5.2", "deepseek-v4.1-flash-1214"],
+  },
+  {
+    id: "aa-opus-5.6-healthcare-1223",
+    title: "Claude Opus 5.6 takes #1 on AA Healthcare and Medical Index at 70, up 14 points over Opus 5.5",
+    blurb:
+      "Artificial Analysis ranked Claude Opus 5.6 (max) first on its Healthcare and Medical Index at 70, up 14 points over Claude Opus 5.5, 8 points ahead of Gemini 4 Neon (xhigh, 62) and 12 ahead of GPT-6.3 Astra (max, 58). Health hallucination rate fell 25 points to 40%, with leading scores on MLCR-AA (59%, up from 28% for Opus 5.5) and OpenAI's HealthBench Professional (74%, length-adjusted).",
+    date: "2026-12-23",
+    outlet: "Artificial Analysis",
+    url: "https://x.com/ArtificialAnlys/status/2135832027022971388",
+    beat: "ranking",
+    models: ["claude-opus-5.6", "claude-opus-5.5", "gemini-4-neon", "gpt-6.3-astra"],
+  },
+  {
+    id: "openai-safety-cases-control-room-1222",
+    title: "OpenAI requires approved safety cases for every internal inference research job via Control Room",
+    blurb:
+      "OpenAI announced on 22 December 2026 that every internal research job involving inference must now carry an approved safety case before running, enforced automatically by its Control Room workload tracker. Expanding the framework it introduced in September after the Hugging Face incident, each safety case evaluates checkpoint alignment, perimeter containment to limit model egress, and runtime monitoring.",
+    date: "2026-12-22",
+    outlet: "OpenAI",
+    url: "https://openai.com/index/openai-safety-cases-update/",
+    beat: "policy",
+    models: [],
+  },
+  {
+    id: "anthropic-self-improvement-speed-limit-1221",
+    title: "Anthropic completes first 14-day speed limit pilot barring new frontier models from capabilities R&D",
+    blurb:
+      "Anthropic published findings from its first 14-day waiting period pilot announced on 30 November, during which a new internal frontier model could be used for safety work but not for building more capable models. The company said the pause buys time for human oversight against recursive self-improvement, while noting that separating safety work from capabilities research in practice remains difficult.",
+    date: "2026-12-21",
+    outlet: "Anthropic",
+    url: "https://www.anthropic.com/news/piloting-a-speed-limit",
+    beat: "policy",
+    models: [],
+  },
+  {
     id: "zai-glm-5.4-open-weights-1223",
     title: "Z.ai publishes GLM-5.4 open weights under the GLM-5.4 License",
     blurb:

@@ -2,7 +2,7 @@ import type { NewsItem } from "./types";
 
 export const DESK_FRESH_DAYS = 7;
 
-export function isFresh(date: string, asOf = "2026-12-23"): boolean {
+export function isFresh(date: string, asOf = "2026-12-24"): boolean {
   const a = Date.parse(`${date}T00:00:00Z`);
   const b = Date.parse(`${asOf}T00:00:00Z`);
   if (Number.isNaN(a) || Number.isNaN(b)) return false;
@@ -10,6 +10,24 @@ export function isFresh(date: string, asOf = "2026-12-23"): boolean {
 }
 
 export const NEWS: NewsItem[] = [
+  {
+    id: "halfweek-opinion-1224",
+    kind: "ranking",
+    title: "Half-week: Opus 5.6 leads the cutover boards, open weights surge, and AA patches to v5.1.1",
+    dek: "21 to 24 December. Ridge cuts over to AA v5.1 and Terminal-Bench 4.1 with Claude Opus 5.6 on top at 65, Z.ai opens GLM-5.4 weights and Tencent ships Hy4.1 flash. Every rating holds.",
+    pull: "\"Max costs 2.5 to 2.9 times as much as High and doesn't score any higher on the Vals Index.\"",
+    summary:
+      "Ridge cut its live columns over to Artificial Analysis Intelligence Index v5.1 and Vals Terminal-Bench 4.1 on 22 December, adding Claude Opus 5.6 (#1 on AA at 65), Sonnet 5.6, Kimi K3.2 Flash (43) and SubQ Savant 1.5 (37). Opus 5.6 followed up with #1 on Vals CyberOffense and AA Healthcare (70) and #2 on Code Arena and Agent Arena Coding, though Vals advised running it at High rather than Max and noted safeguard fallbacks on model training, biology and cryptography. On the open-weight side, Z.ai published GLM-5.4 (754B) weights and Tencent released Hy4.1 flash (220B/12B active). AA also shipped v5.1.1 with Terminal-Bench compaction and a FrontierPhysics grading fix. Every rating holds.",
+    date: "2026-12-24",
+    sourceName: "Ridge",
+    sourceUrl: "https://www.vals.ai/research/claude-opus-sonnet-5-6-evaluation",
+    models: ["claude-opus-5.6", "claude-sonnet-5.6", "gpt-6.3-astra", "kimi-k3.2-flash", "glm-5.4"],
+    tags: ["opinion", "ranking", "policy"],
+    body: [
+      "The cutover week belonged to Claude Opus 5.6 and a fast open-weight wave. After taking #1 on AA Intelligence Index v5.1 at 65, Opus 5.6 added #1 on AA's Healthcare and Medical Index (70, up 14 points on Opus 5.5), #1 on Vals CyberOffense (+10.8 points on Opus 5.5 at about a third of the cost), and #2 on both Code Arena: WebDev (1,853) and Agent Arena Coding (1,441). Vals' effort study added an important caveat: Max effort costs 2.5x to 2.9x more than High with no Vals Index gain, and Anthropic's new safeguards blocked Opus 5.6 on model training, biology and cryptography tasks, falling back to older Claude models. CursorBench 4.1 also filled in GPT-6.3 Astra at #1 (67.7).",
+      "Open-weight releases kept pace. Moonshot's Kimi K3.2 Flash tied Kimi K3.1 Pro at 43 on AA v5.1 and took #1 open-weight on both Code Arena (1,776) and Agent Arena (1,245 at $0.33 median cost per task). Z.ai published GLM-5.4 weights (754B parameters under the GLM-5.4 License), and Tencent released Hy4.1 flash (220B total, 12B active, 1M context) on 24 December. On the benchmark side, AA rolled Intelligence Index v5.1.1 on 24 December with mini-SWE-agent compaction on Terminal-Bench 4.1 and Terminal-Bench Science and a FrontierPhysics time-limit grading fix (0.1-point average index lift, 0.999 rank correlation). On governance, Anthropic reported on its first 14-day capabilities R&D waiting period and OpenAI made Control Room safety cases mandatory for internal inference jobs. Public-opinion ratings hold.",
+    ],
+  },
   {
     id: "halfweek-opinion-1221",
     kind: "ranking",
