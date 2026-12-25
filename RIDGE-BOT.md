@@ -1085,3 +1085,15 @@ Two new labs (`stepfun`, `xiaomi`) and two rows (`step-5-preview`, `mimo-v2.6-pr
 - Changelog entry added for 24 December. llms.txt Snapshot bumped to 2026-12-24 with a News (2026-12-24) line.
 - Checks: check:data 0 errors, 1 standing warning trump-ai-guardrails-0914; typecheck clean; apply-briefing-staging_test 44 OK; briefing_lab_test 17 OK.
 - Left untracked z9, scripts/__pycache__/ and *.bak-20261127 unstaged. ridge.service and nginx not restarted.
+
+## 2026-12-25: ModelWatch Dec 25 leads; Ling-3.3-flash row at AA v5.1.1 41; Qwen Audio 3.1 Realtime Flash on /voice
+
+- Verified from the box. Hugging Face inclusionAI/Ling-3.3-flash: repository created 24 December 2026 06:30 UTC (1:30 AM ET); card lists 560B total / 25B active, text, image and video input, 1M token context, MIT. Config max_position_embeddings 1,048,576. Safetensors total 564,465,283,888. AA model page https://artificialanalysis.ai/models/ling-3-3-flash dates the release 25 December 2026, lists MIT, 560B / 25B, 1M context, and says no publicly available API, with no price. AA leaderboard Intelligence Index v5.1.1: Ling 3.3 Flash 41 (41.1037 unrounded), no effort suffix. AA FAQ: top open weights are Kimi K3.1 Pro (Max) 43, Ling 3.3 Flash 41, DeepSeek V4.1 Flash 1214 (Max) 40. Not on Vals Terminal-Bench 4.1, Arena+ (openlm.ai), CursorBench 4.1, Harvey LAB-AA or AA Cyber.
+- Added row ling-3.3-flash (lab inclusionai, released 2026-12-24, open-weight, pricing null, context 1,000,000 like Ling-3.2-flash) and AA score 41. Ling-3.2-flash left unchanged. Wire inclusionai-ling-3.3-flash-1224. Matcher gate added so Ling 3.3 names only land on the new row, with tests in apply-briefing-staging_test.py.
+- Qwen Audio 3.1 Realtime Flash: AA Speech to Speech table shows Index 85 (84.70 unrounded), Speech Reasoning 98.6%, Conversational Dynamics and Agentic blank, Arena Elo 982, Task Success 90.2%, TTFA 2.09, $0.49 per hour of input audio, Tau-Voice aggregate 0.76. The uncommitted 25 December 07:30 scrape had already added this row with those displayed cells and refreshed Arena Elo. Kept that scrape and committed it. Wire aa-qwen-audio-3.1-realtime-flash-1225. Alibaba Model Studio doc for qwen-audio-3.1-realtime-flash last updated 7 December 2026.
+- Skipped: OpenAI GPT-5.6 Sol and Terra retirement in ChatGPT and Codex (23 December; OpenAI says the API is unaffected), so no status change and no wire. Seed ASR 2.5 (non-streaming speech to text, off-lane).
+- Bonus check: Hy4.1 flash still absent from AA Intelligence Index v5.1.1. AA Cyber Index still has no Claude Opus 5.6, Claude Sonnet 5.6, Claude Fable 5.2 or GPT-6.3 Astra.
+- The scrape added "50.89 unrounded; AA v5.1.1" to the llms.txt headline line for Gemini 4 Hydrogen; restored to "51 (xhigh)".
+- Changelog entry added for 25 December. llms.txt Snapshot is 2026-12-25 from the scrape, with a News (2026-12-25) line.
+- Guarded notes untouched: GPT-6.2 Astra AA-Robotics, GLM-5.3 and GPT-6.3 Astra Harvey, Qwen 3.8 Max archived TB 4.0.
+- Left untracked z9, scripts/__pycache__/ and *.bak-20261127 unstaged. ridge.service and nginx not restarted.

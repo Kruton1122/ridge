@@ -1,5 +1,15 @@
 export const CHANGELOG = [
   {
+    date: "2026-12-25",
+    title: "Ling-3.3-flash row at AA v5.1.1 41; Qwen Audio 3.1 Realtime Flash on /voice at Speech to Speech 85",
+    items: [
+      "New row ling-3.3-flash (inclusionAI, Ant Group; MIT open weights on Hugging Face, repository created 24 December 2026; 560B total / 25B active; text, image and video input; 1M context; no public API price, so pricing is blank). AA Intelligence Index v5.1.1 41 (41.10 unrounded), second among open-weights models on AA's leaderboard behind Kimi K3.1 Pro at 43. Vals Terminal-Bench 4.1, Arena+, CursorBench 4.1, Harvey LAB-AA, AA Cyber and AA-Robotics are blank. Ling-3.2-flash is unchanged at 30. Wire inclusionai-ling-3.3-flash-1224. Sources: https://huggingface.co/inclusionAI/Ling-3.3-flash https://artificialanalysis.ai/models/ling-3-3-flash https://artificialanalysis.ai/leaderboards/models",
+      "Voice: the 25 December 07:30 scrape added Alibaba Cloud Qwen Audio 3.1 Realtime Flash to /voice from AA's Speech to Speech table: Index 85 (84.70 unrounded), Speech Reasoning 98.6%, Arena Preference Elo 982, Task Success 90.2%, 2.09 s to first audio, $0.49 per hour of input audio; Conversational Dynamics and Agentic Performance blank. Eleventh of 30 with an Index, tied at 85 with Fish Audio Realtime1-Mini. The same scrape refreshed Arena Preference Elo for the other rows and moved the /voice as-of date to 25 December. Wire aa-qwen-audio-3.1-realtime-flash-1225. Source: https://artificialanalysis.ai/speech-to-speech",
+      "Daily scrape 25 December: snapshot, board as-of dates and score as-of dates moved to 25 December, with no catalog score value changes. The scrape added an unrounded note to the llms.txt headline line for Gemini 4 Hydrogen; the line was restored to 51 (xhigh).",
+      "Not changed: OpenAI retired GPT-5.6 Sol in Chat and GPT-5.6 Sol and Terra in ChatGPT Work and Codex on 23 December 2026, but says the change does not affect the OpenAI API, so the GPT-5.6 Sol and GPT-5.6 Terra rows keep their status. Hy4.1 flash is still not on AA Intelligence Index v5.1.1, and Claude Opus 5.6, Claude Sonnet 5.6, Claude Fable 5.2 and GPT-6.3 Astra are still not on the AA Cyber Index. Source: https://help.openai.com/en/articles/9624314-model-release-notes",
+    ],
+  },
+  {
     date: "2026-12-24",
     title: "AA Intelligence Index v5.1.1 score updates for seven models; DeepRSI v1.1 wire",
     items: [

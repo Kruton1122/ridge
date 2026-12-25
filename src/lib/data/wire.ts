@@ -11,6 +11,28 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "inclusionai-ling-3.3-flash-1224",
+    title: "inclusionAI releases open-weight Ling-3.3-flash, scored 41 on AA's Intelligence Index",
+    blurb:
+      "inclusionAI, Ant Group's AI team, published Ling-3.3-flash on Hugging Face under the MIT license. The repository inclusionAI/Ling-3.3-flash was created on 24 December 2026, and Artificial Analysis dates the release 25 December. The model card lists 560 billion total parameters and 25 billion active per token, the same scale as Ling-3.2-flash, with text, image and video input and a 1M token context. AA's leaderboard lists Ling 3.3 Flash at 41 on the Intelligence Index v5.1.1 (41.10 unrounded), second among open-weights models behind Kimi K3.1 Pro at 43 and ahead of DeepSeek V4.1 Flash 1214 at 40, and 11 points above Ling 3.2 Flash at 30. AA says there is no publicly available API and lists no price. The card's other figures, such as Terminal-Bench-Science 0.1 39.0%, HLE Diamond 37.1 and AutomationBench-AA 78.7, are AA Index components or vendor-reported results, not Ridge columns. Checked 25 December: not on Vals Terminal-Bench 4.1, Arena+, CursorBench 4.1, Harvey LAB-AA or AA Cyber. Ridge adds a Ling-3.3-flash row with the AA score, and the Ling-3.2-flash row is unchanged.",
+    date: "2026-12-24",
+    outlet: "inclusionAI",
+    url: "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+    beat: "release",
+    models: ["ling-3.3-flash", "ling-3.2-flash"],
+  },
+  {
+    id: "aa-qwen-audio-3.1-realtime-flash-1225",
+    title: "Alibaba's Qwen Audio 3.1 Realtime Flash scores 85 on AA's Speech to Speech Index",
+    blurb:
+      "Artificial Analysis's Speech to Speech table lists Alibaba Cloud's Qwen Audio 3.1 Realtime Flash at a Speech to Speech Index of 85 (84.70 unrounded), eleventh of the 30 systems with an Index and tied at 85 with Fish Audio Realtime1-Mini. That is 20 points above Qwen Audio 3.0 Realtime Flash at 65. AA's other cells are 98.6% Speech Reasoning, Arena Preference Elo 982, Task Success Rate 90.2% and 2.09 seconds to first audio; Conversational Dynamics and Agentic Performance are blank. AA scores it 76.0% on Tau-Voice and lists $0.49 per hour of input audio. Alibaba Cloud's Model Studio docs, last updated 7 December 2026, describe qwen-audio-3.1-realtime-flash as a real-time duplex voice model with text and audio input and output. The 25 December scrape added the row to the Voice board with AA's cells.",
+    date: "2026-12-25",
+    outlet: "Artificial Analysis",
+    url: "https://artificialanalysis.ai/speech-to-speech",
+    beat: "ranking",
+    models: [],
+  },
+  {
     id: "aa-deeprsi-v1.1-1224",
     title: "Artificial Analysis launches DeepRSI v1.1, a 48-hour machine learning research benchmark led by Claude Opus 5.6",
     blurb:

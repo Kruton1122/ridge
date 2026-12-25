@@ -168,6 +168,16 @@ class Ling32FlashMatcherTest(unittest.TestCase):
         # match_model strips the trailing 1019 tag, so only check that 3.1 never lands on 3.2 flash.
         self.assertNotEqual(_id("Ling-3.1-flash", self.models), "ling-3.2-flash")
 
+
+    def test_ling_33_flash_names_go_to_the_33_row(self):
+        for name in ("Ling 3.3 Flash", "Ling-3.3-flash"):
+            with self.subTest(name=name):
+                self.assertEqual(_id(name, self.models), "ling-3.3-flash")
+
+    def test_ling_32_flash_does_not_take_ling_33(self):
+        self.assertNotEqual(_id("Ling 3.3 Flash", self.models), "ling-3.2-flash")
+        self.assertEqual(_id("Ling 3.2 Flash", self.models), "ling-3.2-flash")
+
     def test_lingsante_does_not_land_on_flash(self):
         self.assertNotEqual(_id("LingSante-3.1-air-VL", self.models), "ling-3.2-flash")
 

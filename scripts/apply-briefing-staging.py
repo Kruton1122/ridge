@@ -146,6 +146,14 @@ SNAPSHOT_GATES = {
     },
     # Ling-3.2-flash (inclusionAI, 560B / 25B, no weights) only takes rows that say
     # Ling 3.2 flash; never Ling-3.2-air, Ling-3.1-flash-1019 or LingSante.
+    # Ling-3.3-flash (inclusionAI, MIT weights 2026-12-24) only takes rows that say
+    # Ling 3.3 flash; never Ling-3.2-flash, Ling-3.2-air, Ling-3.1-flash-1019 or LingSante.
+    "ling-3.3-flash": {
+        "pattern": r"(?i)ling\s*[-_]?3\s*[.]\s*3\s*[-_ ]?flash",
+        "stale": "row not labelled Ling-3.3-flash",
+        "label": "Ling-3.3-flash",
+        "labelNote": False,
+    },
     "ling-3.2-flash": {
         "pattern": r"(?i)ling\s*[-_]?3\s*[.]\s*2\s*[-_ ]?flash",
         "stale": "row not labelled Ling-3.2-flash",
@@ -169,6 +177,8 @@ NAME_EXCLUDES = {
     "ernie-5.5-flash-preview": r"(?i)\bbase\b",
     # Ling-3.2-air is not LingSante, not Ling-3.2-flash, and not the 3.1 / 3.0 Ling lines.
     "ling-3.2-air": r"(?i)(sante|flash|\b3\s*[.]\s*1\b|\b3\s*[.]\s*0\b)",
+    # Ling-3.3-flash is not LingSante, not Ling-3.2-air, and not the 3.2 / 3.1 / 3.0 Ling lines.
+    "ling-3.3-flash": r"(?i)(sante|\bair\b|\b3\s*[.]\s*2\b|\b3\s*[.]\s*1\b|\b3\s*[.]\s*0\b|\b1019\b)",
     # Ling-3.2-flash is not LingSante, not Ling-3.2-air, and not the 3.1 / 3.0 Ling lines.
     "ling-3.2-flash": r"(?i)(sante|\bair\b|\b3\s*[.]\s*1\b|\b3\s*[.]\s*0\b|\b1019\b)",
     # Step 5 (GA) must never take Step 5 Preview board rows.
