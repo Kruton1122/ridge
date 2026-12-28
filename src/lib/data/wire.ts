@@ -11,6 +11,17 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "moonshot-kimi-k3.2-flash-api-1228",
+    title: "Kimi K3.2 Flash goes live on the Kimi API at $0.30 / $1.20 per 1M tokens",
+    blurb:
+      "Moonshot AI said on X on 28 December 2026 that Kimi K3.2 Flash is now live on the Kimi API, with a 1M token context and native image and video input. The Kimi quickstart lists flat pricing across the full context: $0.30 per 1M input tokens, $0.006 per 1M cached input tokens and $1.20 per 1M output tokens, the same prices Ridge already lists for the row. The model is also listed on OpenRouter as moonshotai/kimi-k3.2-flash at the same rates. Open weights are still pending, so Ridge keeps it listed as closed weights. Scores are unchanged: AA Intelligence Index v5.1 44 at max.",
+    date: "2026-12-28",
+    outlet: "Moonshot AI",
+    url: "https://x.com/Kimi_Moonshot/status/2137580165806903682",
+    beat: "release",
+    models: ["kimi-k3.2-flash"],
+  },
+  {
     id: "mistral-vibe-harness-coding-agent-1224",
     title: "Mistral's new Vibe harness lifts Mistral 5 Nano from 31 to 42 on AA's Coding Agent Index",
     blurb:

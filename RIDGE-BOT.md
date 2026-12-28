@@ -1105,3 +1105,13 @@ Two new labs (`stepfun`, `xiaomi`) and two rows (`step-5-preview`, `mimo-v2.6-pr
 - Follow-up: restored llms.txt headline Gemini 4 Hydrogen to "51 (xhigh)" after the scrape re-added the unrounded note. Added News (2026-12-28) and desk halfweek-opinion-1228.
 - d5db059 was not on GitHub because the half-week run tried to push from Frank, which has no GitHub credentials. Frank's origin/main ref is stale, so "ahead 9" is not nine missing GitHub commits. Only d5db059 was ahead of GitHub main at 99193d3.
 - /small stays on AA v5.0 on purpose until AA publishes v5.1 scores for the <=20B registry. A failed refresh that finds 0 v5 scores is that freeze, not a new outage.
+
+## 2026-12-28: ModelWatch triage; Kimi K3.2 Flash API live; one wire
+
+- ModelWatch ask-5zquk3. Shipped the Kimi K3.2 Flash API launch. Verified @Kimi_Moonshot post 2137580165806903682 (28 December 2026, 11:03 AM ET): "Kimi K3.2 Flash is now live on the Kimi API", $0.30/MTok input, $0.006/MTok cached input, $1.20/MTok output, 1M-token context, native image and video input. The quickstart at https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart lists the same prices. OpenRouter lists moonshotai/kimi-k3.2-flash at the same rates, is_open_weight false.
+- catalog.ts: kimi-k3.2-flash summary now says Kimi API access went live on 28 December 2026 at those prices, and open weights are still pending, so license stays proprietary. pricing unchanged at 0.3 / 1.2. AA score details kept (v5.1 44 at max, 43.65 unrounded).
+- Wire moonshot-kimi-k3.2-flash-api-1228 added at the top of the wire, source the Moonshot post.
+- public/llms.txt: added the API launch note and sources to the News (2026-12-28) line. Gemini 4 Hydrogen headline left at "51 (xhigh)".
+- Skipped Cohere Transcribe 2 AA-WER 2.29%: off-lane speech-to-text, not a Ridge ledger model.
+- Skipped Tencent Hunyuan Hy4-Hypa: off-lane robotics research, vendor-only, no open weights.
+- subq-savant-1.5 and other rows untouched.
