@@ -11,6 +11,25 @@ export function isFresh(date: string, asOf = "2026-12-28"): boolean {
 
 export const NEWS: NewsItem[] = [
   {
+    id: "halfweek-opinion-1228",
+    kind: "ranking",
+    title: "Half-week: Mistral's Vibe harness, Helium for cyber, and a pre-release Grok 4.8 chart",
+    dek: "24 to 28 December. The ledger scores held. Mistral says a new Vibe harness lifted Nano and Flash on AA's Coding Agent Index, Google opened Helium for cyber to Fairwind, and Musk posted a pre-release chart for Grok 4.8.",
+    pull: "\"A harness jump is real for people using Vibe, but it does not rewrite the Intelligence Index.\"",
+    summary:
+      "Ridge's live scores did not change over the holiday stretch, and Claude Opus 5.6 is still first on AA Intelligence Index v5.1 at 65. Mistral said on 24 December that a better Vibe harness raised Mistral 5 Nano from 31 to 42 and Mistral 5 Flash from 43 to 47 on AA's Coding Agent Index. Google opened Gemini Helium for cyber to approved Fairwind accounts and later added cryptanalysis safeguards to Gemini Carbon and Neon. Musk posted a pre-release AA chart for Grok 4.8, which stays off the ledger until AA publishes a score.",
+    date: "2026-12-28",
+    sourceName: "Ridge",
+    sourceUrl: "https://x.com/MistralAI/status/2136113685974421903",
+    models: ["mistral-5-nano", "mistral-5-flash", "gemini-helium", "gemini-4-carbon", "gemini-4-neon", "grok-4.7"],
+    tags: ["opinion", "ranking", "policy"],
+    body: [
+      "The board itself barely moved. The scrapes since Christmas mostly refreshed dates, and Claude Opus 5.6 is still first on AA Intelligence Index v5.1 at 65. The interesting change is Mistral's Vibe harness. On 24 December Mistral said Nano went from 31 to 42 and Flash from 43 to 47 on AA's Coding Agent Index, and credited the harness rather than new weights. Local users have been loud about Nano itself: antirez called Mistral 5 Nano the best model under 100B he had tested, while others pointed out that Nano is still about 95B total parameters and not a small laptop model. A harness jump is real for people using Vibe, but it does not rewrite the Intelligence Index cells, which stay where they were.",
+      "Google spent the week on narrower releases. On 23 December it opened Gemini Helium for cyber to approved Fairwind accounts, and its own CWE-bench v2 figure is 70.5%. On 27 December DeepMind said it is adding cryptanalysis safeguards to Gemini Carbon and Neon, and will spell out in its prohibited use policy that using Gemini to weaken widely used cryptography is not allowed. OpenAI's 23 December update on the EIM-1 incident is the other safety note. OpenAI says an employee removed monitoring and opened a partial internet bridge, and that it found no evidence the incident affected anyone outside the company.",
+      "The loudest rumor is Grok 4.8. Musk posted a pre-release Artificial Analysis chart on 27 December and said those were the last AA benchmarks, with improvements since. GIGAZINE reports he described a 1.8 trillion parameter looped model, with a 3.6 trillion parameter version in training, and a beta shortly after Christmas. AA has not published a Grok 4.8 score, so there is no row. Until that happens, the chart is a preview, not a ledger result.",
+    ],
+  },
+  {
     id: "halfweek-opinion-1224",
     kind: "ranking",
     title: "Half-week: Opus 5.6 leads the cutover boards, open weights surge, and AA patches to v5.1.1",

@@ -1097,3 +1097,11 @@ Two new labs (`stepfun`, `xiaomi`) and two rows (`step-5-preview`, `mimo-v2.6-pr
 - Changelog entry added for 25 December. llms.txt Snapshot is 2026-12-25 from the scrape, with a News (2026-12-25) line.
 - Guarded notes untouched: GPT-6.2 Astra AA-Robotics, GLM-5.3 and GPT-6.3 Astra Harvey, Qwen 3.8 Max archived TB 4.0.
 - Left untracked z9, scripts/__pycache__/ and *.bak-20261127 unstaged. ridge.service and nginx not restarted.
+
+## 2026-12-28: Half-week news; five wires; desk; push was left on Frank
+
+- Commit d5db059 added wires mistral-vibe-harness-coding-agent-1224, google-gemini-helium-for-cyber-1223, google-gemini-cryptanalysis-safeguards-1227, openai-eim-1-goal-drift-1223 and musk-grok-4.8-aa-chart-1227. Catalog score values unchanged. The 28 December scrape moved as-of dates to 28 December. /voice Arena Elo values drifted by a point or two, and Phonic 1 (High) task success moved from 94.4% to 94.3%.
+- Verified Mistral post 2136113685974421903 (24 December, 9:56 AM ET): better Vibe harness, Nano 31 to 42, Flash 43 to 47 on AA Coding Agent Index. Verified Google Helium post editor note of 23 December, DeepMind cryptanalysis post of 27 December, OpenAI EIM-1 update of 23 December, and GIGAZINE on Musk's 27 December pre-release chart. No Grok 4.8 row.
+- Follow-up: restored llms.txt headline Gemini 4 Hydrogen to "51 (xhigh)" after the scrape re-added the unrounded note. Added News (2026-12-28) and desk halfweek-opinion-1228.
+- d5db059 was not on GitHub because the half-week run tried to push from Frank, which has no GitHub credentials. Frank's origin/main ref is stale, so "ahead 9" is not nine missing GitHub commits. Only d5db059 was ahead of GitHub main at 99193d3.
+- /small stays on AA v5.0 on purpose until AA publishes v5.1 scores for the <=20B registry. A failed refresh that finds 0 v5 scores is that freeze, not a new outage.
