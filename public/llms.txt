@@ -2,7 +2,7 @@
 
 Frontier model benchmark ledger. Cite source URL and as-of date.
 
-- Snapshot: 2026-12-25
+- Snapshot: 2026-12-28
 - Index: Artificial Analysis Intelligence Index v5.1 (current AA version since 18 Dec 2026; replaces CritPt v2 with FrontierPhysics and upgrades AutomationBench-AA v1.5, GDP.pdf v1.1 and Terminal-Bench 4.1; new scale, so not comparable with v5.0 or v4.3.2, both kept as archived boards. Models AA has not run on v5.1 are blank. Source: https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1)
 - SWE-bench Verified: Vals stopped running new models on 1 Sept 2026, so its leader is out of date and newer models are blank.
 - Terminal-Bench 2.1: Vals moved its index to Terminal-Bench 4.0 on 25 Sept 2026 and archived 2.1, so models released since late September are blank. Source: https://www.vals.ai/benchmarks/terminal-bench-2-1
@@ -199,7 +199,7 @@ Headline AA Intelligence Index v5.1:
 6. Gemini Helium: 55 (xhigh)
 9. GPT-6.2 Sol: 54 (max)
 10. Claude Sonnet 5.5: 52 (max)
-11. Gemini 4 Hydrogen: 51 (xhigh)
+11. Gemini 4 Hydrogen: 51 (xhigh; 50.89 unrounded; AA v5.1.1)
 12. GPT-6.1 Terra: 47 (max)
 Update (2026-12-22): Added Claude Opus 5.6 (AA v5.1 65 max #1, Vals TB 4.1 67.17 #2/48, CursorBench 4.1 63.9 max #5, Arena+ 1550 #1, Harvey LAB-AA 7.5 low #15/60; $4/$20, 1M context) and Claude Sonnet 5.6 (AA v5.1 59 max, Vals TB 4.1 62.63 #9/48, CursorBench 4.1 58.9 max #17, Arena+ 1529, Harvey LAB-AA 8.1 high #13/60; $2/$10, 1M context). Cut live AA column over to v5.1 (38 scored, 32 blank; 51 v5.0 scores archived on aa-intelligence-v5 frozen at 2026-12-18) and live Terminal-Bench column over to 4.1 (38 scored on terminal-bench-4-1; 55 4.0 scores archived on terminal-bench-4 frozen at 2026-12-09). /small remains labelled on AA v5.0 until AA runs <=20B models on v5.1. Sources: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6 https://www.vals.ai/benchmarks/terminal-bench-4-1 https://cursor.com/cursorbench
 New model (2026-10-28): Gemini 4 Carbon (Google DeepMind; generally available 10 November 2026 on the paid Gemini API in AI Studio and Android Studio, in Gemini for business via the API, the model drop-down, Antigravity and CodeMender, and for AI Ultra subscribers in Antigravity, the Gemini app and AI Mode in Search; Carbon for cyber stays in the Fairwind Program; no free tier; list $4 / $20 per 1M tokens; introductory $2 / $10 through 30 November, then $4 / $20 from 1 December; caching $0.10 then $0.20, implicit only; batch $1 / $5 then $2 / $10; Google says the prices apply only to the public model; 1M context). AA Intelligence Index v5.0 60 (high), #2. Arena+ 1528, #2. Vals Terminal-Bench 4.0 63.13 (#5 of 63). CursorBench 60.4 (high), from Cursor's page. AA Cyber, Harvey LAB-AA and AA-Robotics are blank. Google's SEC-bench Pro 88.2%, ExploitGym 54.8% and CWE-bench 71.0% (run without guardrails), and its claim that Carbon is first on CursorBench, are its claims and not a substitute for the Cursor cell. Sources: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/ https://ai.google.dev/gemini-api/docs/pricing https://cursor.com/cursorbench https://openlm.ai/chatbot-arena/ https://www.vals.ai/benchmarks/terminal-bench-4

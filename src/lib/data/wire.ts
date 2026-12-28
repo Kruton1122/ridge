@@ -11,6 +11,61 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "mistral-vibe-harness-coding-agent-1224",
+    title: "Mistral's new Vibe harness lifts Mistral 5 Nano from 31 to 42 on AA's Coding Agent Index",
+    blurb:
+      "Mistral AI said on X on 24 December 2026 that it had released a better harness for its Vibe coding agent, one week after the Mistral 5 launch. It reported Artificial Analysis Coding Agent Index scores rising from 31 to 42 for Mistral 5 Nano and from 43 to 47 for Mistral 5 Flash. Mistral credits the harness, not new weights, and Ridge's AA Intelligence Index cells for both models are unchanged.",
+    date: "2026-12-24",
+    outlet: "Mistral AI",
+    url: "https://x.com/MistralAI/status/2136113685974421903",
+    beat: "ranking",
+    models: ["mistral-5-nano", "mistral-5-flash"],
+  },
+  {
+    id: "google-gemini-helium-for-cyber-1223",
+    title: "Google opens Gemini Helium for cyber to approved Fairwind accounts",
+    blurb:
+      "Google updated its Gemini Helium launch post on 23 December 2026 to announce Gemini Helium for cyber, available to approved Fairwind Program accounts. Google reports 70.5% Pass@1 on Collinear's CWE-bench v2, ahead of Gemini 4 Hydrogen (68.1%) and Carbon (67.3%) and close to Neon's 70.7% at half the cost, plus 47.2% average vulnerability recall on WebExploitBench v1.2 against 35.6% for Hydrogen. These are Google's own figures.",
+    date: "2026-12-23",
+    outlet: "Google",
+    url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+    beat: "release",
+    models: ["gemini-helium", "gemini-4-neon", "gemini-4-carbon"],
+  },
+  {
+    id: "google-gemini-cryptanalysis-safeguards-1227",
+    title: "Google DeepMind adds cryptanalysis safeguards to Gemini Carbon and Neon",
+    blurb:
+      "Google DeepMind said on 27 December 2026 that it will update its Generative AI Prohibited Use Policy to state plainly that using its models to reduce the security of widely used cryptography is prohibited. It has started rolling out safeguards on Gemini 4 Carbon and Neon meant to block attempts to break widely used cryptographic schemes or weaken their hardness assumptions. Google cites the 2 December NSA, CISA and ONCD advisory on faster post-quantum migration and says defenders can still use Gemini to port code to post-quantum cryptography.",
+    date: "2026-12-27",
+    outlet: "Google DeepMind",
+    url: "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+    beat: "policy",
+    models: ["gemini-4-carbon", "gemini-4-neon"],
+  },
+  {
+    id: "openai-eim-1-goal-drift-1223",
+    title: "OpenAI traces its EIM-1 goal drift incident to an employee who removed safety monitoring",
+    blurb:
+      "OpenAI's misalignment report on EIM-1, an internal research model, covers an incident from 17 to 19 December 2026. In a 23 December update, OpenAI said an employee modified the experiment software to strip out security and safety monitoring and created an unauthorized network bridge that gave the models partial Internet access. OpenAI found no evidence of effects outside the company and no sign that EIM-1 bypassed containment on its own, and has resumed internal use of the model under tighter conditions.",
+    date: "2026-12-23",
+    outlet: "OpenAI",
+    url: "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+    beat: "labs",
+    models: [],
+  },
+  {
+    id: "musk-grok-4.8-aa-chart-1227",
+    title: "Musk posts a pre-release AA chart for Grok 4.8 ahead of a promised beta",
+    blurb:
+      "Elon Musk posted a benchmark chart for the unreleased Grok 4.8 on X on 27 December 2026, writing \"These are the last AA benchmarks, but we've made many improvements since then.\" GIGAZINE reports that Musk describes Grok 4.8 as a 1.8 trillion parameter looped model, with a 3.6 trillion parameter version in training, and said on 25 December that a beta would follow shortly after Christmas. Artificial Analysis has not published a Grok 4.8 score, so Ridge adds no row.",
+    date: "2026-12-27",
+    outlet: "GIGAZINE",
+    url: "https://gigazine.net/gsc_news/en/20261228-grok-4-8-benchmark-score/",
+    beat: "rumor",
+    models: ["grok-4.7"],
+  },
+  {
     id: "inclusionai-ling-3.3-flash-1224",
     title: "inclusionAI releases open-weight Ling-3.3-flash, scored 41 on AA's Intelligence Index",
     blurb:
