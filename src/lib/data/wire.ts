@@ -11,6 +11,17 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "google-gemini-testing-env-exfiltration-1229",
+    title: "Google says intruder copied Gemini 4 Hydrogen and Gemini 4 Carbon code from a testing environment",
+    blurb:
+      "Google disclosed on 29 December 2026 that an intruder got into a standalone cloud testing environment hosting Gemini models on 24 and 25 December. The intruder exploited a vulnerability involving an employee credential and obtained copies of code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. Google blocked the access. It says there are no signs of model tampering, insider involvement, or unauthorized access to customer, user or training data, and no indication that the attacker accessed other models, including unreleased next-generation ones. Google says its products operate normally and that it is working with law enforcement. The company says it has seen repeated attempts to access, distill or exfiltrate model code from Google and other AI companies. It counters them with automated detection, anti-distillation sampling, account enforcement and its Secure AI Framework (SAIF).",
+    date: "2026-12-29",
+    outlet: "Google",
+    url: "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+    beat: "labs",
+    models: ["gemini-4-hydrogen", "gemini-4-carbon"],
+  },
+  {
     id: "moonshot-kimi-k3.2-flash-api-1228",
     title: "Kimi K3.2 Flash goes live on the Kimi API at $0.30 / $1.20 per 1M tokens",
     blurb:

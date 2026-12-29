@@ -1115,3 +1115,12 @@ Two new labs (`stepfun`, `xiaomi`) and two rows (`step-5-preview`, `mimo-v2.6-pr
 - Skipped Cohere Transcribe 2 AA-WER 2.29%: off-lane speech-to-text, not a Ridge ledger model.
 - Skipped Tencent Hunyuan Hy4-Hypa: off-lane robotics research, vendor-only, no open weights.
 - subq-savant-1.5 and other rows untouched.
+
+## 2026-12-29: ModelWatch triage; Google testing environment disclosure; one wire
+
+- ModelWatch ask-7yee7h. Shipped wire google-gemini-testing-env-exfiltration-1229, source https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/, linked to gemini-4-hydrogen and gemini-4-carbon. Added the News (2026-12-29) line to public/llms.txt.
+- Restored the llms.txt headline to "11. Gemini 4 Hydrogen: 51 (xhigh)" after the scrape re-added the unrounded note.
+- Skipped OpenBMB MiniCPM-o 5.5: vendor-only scores, no independent score.
+- Skipped Liquid AI LFM3-1.7B: AA's on-device mobile board is not a Ridge column, and the only source is a Liquid staff post.
+- Skipped off-lane items: MAGI-2, MAGI-2.5 and MAGI-2 Pro (video), Meta Stem Fission (music), and MOSS-TTS-2.0-Pro-Preview (TTS).
+- No scores or model rows changed.
