@@ -1,6 +1,14 @@
 export const CHANGELOG = [
   {
     date: "2026-12-31",
+    title: "Grok 5 row at AA v5.1.1 60",
+    items: [
+      "New row grok-5 under the existing SpaceXAI lab (xai), marked preview. SpaceX Super Intelligence released Grok 5 in beta on 31 December 2026, with access by application. Its launch post describes a looped transformer with 1.8 trillion parameters, trained on 100 trillion tokens. The standard API price is $2 input, $6 output and $0.20 cached tokens per million; API pricing is 50% off during the beta. The launch post says a 1M long-context option will be available after the beta at three times the standard price. It does not state the current context window; Artificial Analysis lists 500K. AA Intelligence Index v5.1.1 60 at high effort (59.7771491570772 unrounded); max also rounds to 60 (59.6375163284732 unrounded). Current context is blank because the vendor has not stated it. Ridge's Terminal-Bench 4.1 column uses Vals AI only. Not on Vals Terminal-Bench 4.1, Arena+, CursorBench 4.1, Harvey LAB-AA, AA Cyber or AA-Robotics as checked on 31 December 2026. llms.txt headline now lists Grok 5 at #4. Wire xai-grok-5-1231. Sources: https://spacexsi.com/news/grok-5 https://artificialanalysis.ai/models/grok-5 https://artificialanalysis.ai/leaderboards/models",
+      "Daily score update now matches Grok 5 and Grok 5 Beta names to the new row and rejects other versions and separate variants.",
+    ],
+  },
+  {
+    date: "2026-12-31",
     title: "Xing4.1-Flash row at AA v5.1.1 33",
     items: [
       "New row xing4.1-flash and new lab xingchen (China Telecom XingChen AGI, TeleAI; Apache 2.0 open weights on Hugging Face, released 30 December 2026; 285B total / 17B active; text input and output; 1M context; no public API price, so pricing is blank). AA Intelligence Index v5.1.1 33 (32.627147510915 unrounded). The model card's vendor-reported figures include 50 on Terminal-Bench 4.1, which the card attributes to Artificial Analysis. Ridge's Terminal-Bench 4.1 column uses Vals AI only. Not on Vals Terminal-Bench 4.1, Arena+, CursorBench 4.1, Harvey LAB-AA, AA Cyber or AA-Robotics as checked on 31 December 2026. Not on /small because it is above 20B total parameters. Wire xingchen-xing4.1-flash-1230. Sources: https://huggingface.co/XingChen-AGI/Xing4.1-Flash https://artificialanalysis.ai/models/xing4-1-flash https://artificialanalysis.ai/leaderboards/models",

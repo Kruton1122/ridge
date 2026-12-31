@@ -496,5 +496,60 @@ class Xing41FlashMatcherTest(unittest.TestCase):
                 self.assertLess(score, 80)
 
 
+class Grok5MatcherTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.models = mod.parse_models(CATALOG.read_text())
+
+    def test_grok_5_names_go_to_the_grok_5_row(self):
+        for name in (
+            "Grok 5",
+            "grok-5",
+            "grok5",
+            "Grok 5 (High)",
+            "Grok 5 (Max)",
+            "Grok 5 (medium)",
+            "Grok 5 (low)",
+            "grok-5-high",
+            "grok-5-medium",
+            "grok-5-low",
+            "Grok 5 Beta",
+            "Grok 5 Beta max",
+            "xai/grok-5",
+            "SpaceXAI Grok 5",
+        ):
+            with self.subTest(name=name):
+                self.assertEqual(_id(name, self.models), "grok-5")
+
+    def test_other_grok_names_do_not_land_on_grok_5(self):
+        for name in (
+            "Grok 4.7",
+            "grok-4-7",
+            "Grok 4.8",
+            "Grok 5.1",
+            "grok-5-1",
+            "Grok 50",
+            "Grok 5 Mini",
+            "grok-5-fast",
+            "Grok 5 Heavy",
+            "Grok 5 Code",
+            "Grok 5 Base",
+            "Grok 5 Preview",
+            "Grok Code Fast 1",
+            "GPT-5",
+        ):
+            with self.subTest(name=name):
+                self.assertNotEqual(_id(name, self.models), "grok-5")
+        self.assertEqual(_id("Grok 4.7", self.models), "grok-4.7")
+
+    def test_grok_5_not_taken_by_other_rows(self):
+        for model in self.models:
+            if model["id"] == "grok-5":
+                continue
+            with self.subTest(model=model["id"]):
+                score, _ = mod.score_confidence("Grok 5 (High)", model, "best effort/variant: high")
+                self.assertLess(score, 80)
+
+
 if __name__ == "__main__":
     unittest.main()

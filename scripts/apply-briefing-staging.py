@@ -43,6 +43,14 @@ AA_ROBO_URL = "https://artificialanalysis.ai/articles/aa-robotics"
 # "stale" is the note text on scores earned by the older checkpoint; "label" is
 # what a row from the new snapshot gets instead.
 SNAPSHOT_GATES = {
+    # Grok 5 (SpaceX Super Intelligence beta, 2026-12-31). Reject later point
+    # releases such as Grok 5.1, including hyphenated AA slugs.
+    "grok-5": {
+        "pattern": r"(?i)(?<![a-z0-9])grok\s*[-_]?\s*5(?![a-z0-9]|\s*[.\-_]\s*\d|\.\d)",
+        "stale": "row not labelled Grok 5",
+        "label": "Grok 5",
+        "labelNote": False,
+    },
     # Muse Ember 1.1 only takes rows that carry "1.1"; plain Muse Ember is the 1.0 row.
     "muse-ember-1.1": {
         "pattern": r"(?i)ember[\s_-]*1[\s._-]*1(?!\d)",
@@ -175,6 +183,8 @@ NOTE_GUARDS = json.loads((Path(__file__).resolve().parent / "note-guards.json").
 # Scraped names that must never land on these catalog rows, even if a snapshot
 # tag happens to be present. Ling-3.2-flash is not Ling-3.1-flash-1019.
 NAME_EXCLUDES = {
+    # Grok 5 launched as a beta, so Beta is allowed; separate variants are not.
+    "grok-5": r"(?i)(?<![a-z])(mini|fast|heavy|code|coding|base|preview|distill(?:ed)?|multi[-_ ]?agent|imagine|voice|nano|flash|lite)(?![a-z])",
     # Xing4.1-Flash is the released model, not Xing4.1-Preview or a Base checkpoint.
     "xing4.1-flash": r"(?i)(?<![a-z])(preview|base|distill(?:ed)?)(?![a-z])",
     "ling-3.1-flash-1019": r"(?i)3\s*[.]\s*2",

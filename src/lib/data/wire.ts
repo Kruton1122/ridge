@@ -11,6 +11,17 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "xai-grok-5-1231",
+    title: "SpaceX Super Intelligence launches Grok 5 in beta, scored 60 on AA's Intelligence Index",
+    blurb:
+      "SpaceX Super Intelligence released Grok 5 in beta on 31 December 2026, with access by application. Its launch post describes a looped transformer with 1.8 trillion parameters, trained on 100 trillion tokens. The standard API price is $2 input, $6 output and $0.20 cached tokens per million; API pricing is 50% off during the beta. The launch post says a 1M long-context option will be available after the beta at three times the standard price. It does not state the current context window; Artificial Analysis lists 500K. Artificial Analysis scores Grok 5 (high) at 60 on the Intelligence Index v5.1.1 (59.7771491570772 unrounded), its best result across the effort levels AA lists. Grok 5 (max) also rounds to 60 (59.6375163284732 unrounded). In its launch thread, SpaceX Super Intelligence claims Grok 5 exceeds all other frontier models on real world SpaceX and Tesla engineering benchmarks, sets a new cost-performance frontier on CodeBench 4.1 at every effort level, and is designed to hold firm against serious harm without refusing legitimate work in cybersecurity and biomedical research. These are vendor claims. Ridge's Terminal-Bench 4.1 column uses Vals AI only. Not on Vals Terminal-Bench 4.1, Arena+, CursorBench 4.1, Harvey LAB-AA, AA Cyber or AA-Robotics as checked on 31 December 2026. Ridge adds a Grok 5 row under the existing SpaceXAI lab with the AA score.",
+    date: "2026-12-31",
+    outlet: "SpaceX Super Intelligence",
+    url: "https://spacexsi.com/news/grok-5",
+    beat: "release",
+    models: ["grok-5"],
+  },
+  {
     id: "xingchen-xing4.1-flash-1230",
     title: "China Telecom releases open-weight Xing4.1-Flash, scored 33 on AA's Intelligence Index",
     blurb:
