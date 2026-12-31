@@ -1124,3 +1124,10 @@ Two new labs (`stepfun`, `xiaomi`) and two rows (`step-5-preview`, `mimo-v2.6-pr
 - Skipped Liquid AI LFM3-1.7B: AA's on-device mobile board is not a Ridge column, and the only source is a Liquid staff post.
 - Skipped off-lane items: MAGI-2, MAGI-2.5 and MAGI-2 Pro (video), Meta Stem Fission (music), and MOSS-TTS-2.0-Pro-Preview (TTS).
 - No scores or model rows changed.
+## 2026-12-31: Half-week news; four wires; desk; Qwen Audio 4 Live on /voice
+
+- Kept and committed the 31 December 07:30 scrape (snapshot and as-of dates to 31 December, no catalog score value changes; /voice adds Qwen Audio 4 Live (alpha), Index 89). Restored the llms.txt Gemini 4 Hydrogen headline to "51 (xhigh)" again; the scrape keeps re-adding the unrounded note.
+- Wires: aa-qwen-audio-4-live-1231 (AA post 2138558499407749511), aa-intelligence-time-per-task-frontier-1231 (AA post 2138440325429616781), vals-2026-ai-report-1230 (https://www.vals.ai/2026, Vals post 2138378835339235654), arena-agent-index-open-weights-1229 (Arena posts 2137604327321571584 and 2137980595330601281). Desk halfweek-opinion-1231. Changelog and llms.txt News (2026-12-31) line added.
+- X pulls used the built-in x tools (no Grok Build). Public chatter on Opus 5.6, GPT-6.3 Astra, Gemini 4 Hydrogen and Grok 4.8 was thin and anecdotal, so all publicOpinionStars held.
+- Skipped off-lane: Qwen-Image-3.5 (image), Qwen-Audio-4-ASR and TTS (speech to text, TTS), Telegram TinyASR, Kimi Life Science Plugin, MiniMax M4 Fireworks event, Tencent Hypa (robotics, logged 28 December).
+- check:data 0 errors (1 old warning), typecheck clean. Left untracked z9, scripts/__pycache__/ and *.bak-20261127 unstaged.

@@ -11,6 +11,50 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "aa-qwen-audio-4-live-1231",
+    title: "Qwen Audio 4 Live (alpha) debuts at 89 on AA's Speech to Speech Index, #1 on Tau-Voice 2.0",
+    blurb:
+      "Alibaba released the Qwen-Audio-4 series on 31 December 2026: a full-duplex Live model, an ASR model and a TTS model. Artificial Analysis tested the alpha of Qwen Audio 4 Live on Alibaba Cloud and puts it #5 on its Speech to Speech Index at 88.9, up from 84.7 for Qwen Audio 3.1 Realtime Flash and just behind Phonic 1 (High) at 89.1. It is #1 on Tau-Voice 2.0 at 89.6%, ahead of GPT-Live-1.2 (Astra, high) at 89.1%. The tradeoffs are price and latency: $2.34 per hour of input audio, up from $0.49, and 1.76 seconds to first audio, the slowest of AA's Index top 10. The 31 December scrape added the row to the Voice board with AA's cells.",
+    date: "2026-12-31",
+    outlet: "Artificial Analysis",
+    url: "https://x.com/ArtificialAnlys/status/2138558499407749511",
+    beat: "ranking",
+    models: [],
+  },
+  {
+    id: "aa-intelligence-time-per-task-frontier-1231",
+    title: "AA: December releases from Anthropic, OpenAI and Google own the intelligence vs time per task frontier",
+    blurb:
+      "Artificial Analysis plotted its Intelligence Index against time per task, meaning how long a model takes on a representative Index task. Only Anthropic, OpenAI and Google models sit on the Pareto frontier, and AA says December releases dominate it: Claude Opus 5.6, Claude Sonnet 5.6, GPT-6.3 Astra and Gemini Helium. GPT-6 Luna is the only frontier model released before December and the fastest, at 29 seconds per task on low effort. Claude Opus 5.6 (max), the top model on the Index, takes 27 minutes per task. No Ridge scores change.",
+    date: "2026-12-31",
+    outlet: "Artificial Analysis",
+    url: "https://x.com/ArtificialAnlys/status/2138440325429616781",
+    beat: "ranking",
+    models: ["claude-opus-5.6", "claude-sonnet-5.6", "gpt-6.3-astra", "gemini-helium", "gpt-6-luna"],
+  },
+  {
+    id: "vals-2026-ai-report-1230",
+    title: "Vals AI's 2026 report: Anthropic held #1 on the Vals Index for 41 of 52 weeks",
+    blurb:
+      "Vals AI published its 2026 AI Report on 30 December, built on 1.2 million evaluations run this year. Vals says Anthropic held #1 on the Vals Index for 41 of 52 weeks, and that open-weight models came within 0.4 points of the top before falling back on harder enterprise tasks. It also says frontier models complied with drone-strike targeting prompts, and that even the leading systems missed roughly a quarter of what experts expect in legal, immigration and benefits guidance. Its 2027 predictions include a wider gap between closed and open-weight models.",
+    date: "2026-12-30",
+    outlet: "Vals AI",
+    url: "https://www.vals.ai/2026",
+    beat: "industry",
+    models: [],
+  },
+  {
+    id: "arena-agent-index-open-weights-1229",
+    title: "Arena: DeepSeek V4.1 Flash 1214 is the #2 open-weight model on the Agent Arena Index; Kimi K3.2 Flash scores 1224",
+    blurb:
+      "Arena said on 28 December that DeepSeek-V4.1-Flash-20261214 ends 2026 as the #2 open-weight model on its Agent Arena Index, at 1154 points and a median cost of $0.16 per task. On 29 December it put Kimi K3.2 Flash at 1224 points and $0.31 per task, on the Pareto frontier, and said the score would make it the #1 open-weight model once its weights are released. Ridge still lists Kimi K3.2 Flash as closed weights. The Agent Arena Index is not a Ridge column.",
+    date: "2026-12-29",
+    outlet: "Arena",
+    url: "https://x.com/arena/status/2137980595330601281",
+    beat: "ranking",
+    models: ["deepseek-v4.1-flash-1214", "kimi-k3.2-flash"],
+  },
+  {
     id: "google-gemini-testing-env-exfiltration-1229",
     title: "Google says intruder copied Gemini 4 Hydrogen and Gemini 4 Carbon code from a testing environment",
     blurb:

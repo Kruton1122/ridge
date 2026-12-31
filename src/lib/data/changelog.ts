@@ -1,5 +1,14 @@
 export const CHANGELOG = [
   {
+    date: "2026-12-31",
+    title: "Half-week news; Qwen Audio 4 Live (alpha) on /voice at Speech to Speech 89",
+    items: [
+      "Voice: the 31 December 07:30 scrape added Alibaba Cloud Qwen Audio 4 Live (alpha) to /voice from AA's Speech to Speech table: Index 89 (88.9 per AA), Speech Reasoning 99.2%, Task Success 93.9%, 1.76 s to first audio; AA ranks it #5, just behind Phonic 1 (High) at 89.1, and #1 on Tau-Voice 2.0 at 89.6%. AA lists $2.34 per hour of input audio. Wire aa-qwen-audio-4-live-1231. Source: https://x.com/ArtificialAnlys/status/2138558499407749511",
+      "Wires aa-intelligence-time-per-task-frontier-1231, vals-2026-ai-report-1230 and arena-agent-index-open-weights-1229; desk halfweek-opinion-1231. Public opinion stars held: X chatter this pass was thin and anecdotal.",
+      "Daily scrape 31 December: snapshot and as-of dates moved to 31 December with no catalog score value changes. The scrape again added an unrounded note to the llms.txt headline line for Gemini 4 Hydrogen; the line was restored to 51 (xhigh).",
+    ],
+  },
+  {
     date: "2026-12-25",
     title: "Ling-3.3-flash row at AA v5.1.1 41; Qwen Audio 3.1 Realtime Flash on /voice at Speech to Speech 85",
     items: [

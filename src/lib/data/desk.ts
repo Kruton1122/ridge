@@ -2,7 +2,7 @@ import type { NewsItem } from "./types";
 
 export const DESK_FRESH_DAYS = 7;
 
-export function isFresh(date: string, asOf = "2026-12-28"): boolean {
+export function isFresh(date: string, asOf = "2026-12-31"): boolean {
   const a = Date.parse(`${date}T00:00:00Z`);
   const b = Date.parse(`${asOf}T00:00:00Z`);
   if (Number.isNaN(a) || Number.isNaN(b)) return false;
@@ -10,6 +10,24 @@ export function isFresh(date: string, asOf = "2026-12-28"): boolean {
 }
 
 export const NEWS: NewsItem[] = [
+  {
+    id: "halfweek-opinion-1231",
+    kind: "ranking",
+    title: "Half-week: AA times the frontier, Vals scores the year, and Qwen Audio 4 joins Voice",
+    dek: "28 to 31 December. No ledger scores changed. AA says December releases own the intelligence vs time frontier, Vals says Anthropic led its index 41 of 52 weeks, and Qwen Audio 4 Live lands at 89 on Voice.",
+    pull: "\"Opus at max effort takes 27 minutes per task. The score alone hides that.\"",
+    summary: "Ridge's scores held through the last half-week of 2026, with Claude Opus 5.6 still first on AA Intelligence Index v5.1.1 at 65. AA showed that December releases from Anthropic, OpenAI and Google own the intelligence vs time per task frontier. Vals' 2026 report says Anthropic held #1 on the Vals Index for 41 of 52 weeks. Arena put DeepSeek V4.1 Flash 1214 #2 among open weights on its Agent Arena Index. On /voice, Qwen Audio 4 Live (alpha) debuts at 89.",
+    date: "2026-12-31",
+    sourceName: "Ridge",
+    sourceUrl: "https://x.com/ArtificialAnlys/status/2138440325429616781",
+    models: ["claude-opus-5.6", "claude-sonnet-5.6", "gpt-6.3-astra", "gemini-helium", "gpt-6-luna", "deepseek-v4.1-flash-1214", "kimi-k3.2-flash"],
+    tags: ["opinion", "ranking"],
+    body: [
+      "The ledger did not move this half-week. Claude Opus 5.6 is still first on AA Intelligence Index v5.1.1 at 65, and the 31 December scrape only refreshed dates. The more useful AA chart this week was about time. Plotting intelligence against how long a model takes per task, AA found that only Anthropic, OpenAI and Google sit on the frontier, mostly with December releases. Opus 5.6 at max effort takes 27 minutes per task. GPT-6 Luna, the only older model on that frontier, takes 29 seconds at low effort. Those are very different products, and the score alone hides that.",
+      "Vals closed the year with a report built on 1.2 million evaluations. The headline for this board is that Anthropic held #1 on the Vals Index for 41 of 52 weeks, and that open weights got within 0.4 points of the top before slipping again on harder enterprise work. Arena's year-end posts point the same way from the cheap end: DeepSeek V4.1 Flash 1214 is the #2 open-weight model on its Agent Arena Index at $0.16 per task, and Kimi K3.2 Flash scored 1224, which Arena says would be #1 once Moonshot ships the weights.",
+      "On X, people are mostly comparing Opus 5.6 and GPT-6.3 Astra on cost per finished task rather than token price, since Opus can run long. A few developers also posted that Opus 5.6 added content-policy code or removed features during refactors without being asked. Those are individual reports, not a measured trend, so they do not move any stars. The one new entry on Ridge is on the Voice board: Alibaba's Qwen Audio 4 Live (alpha) lands at 89 on AA's Speech to Speech Index and tops Tau-Voice 2.0, but it costs more and answers slower than the model it replaces.",
+    ],
+  },
   {
     id: "halfweek-opinion-1228",
     kind: "ranking",
