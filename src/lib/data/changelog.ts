@@ -1,6 +1,14 @@
 export const CHANGELOG = [
   {
     date: "2026-12-31",
+    title: "Xing4.1-Flash row at AA v5.1.1 33",
+    items: [
+      "New row xing4.1-flash and new lab xingchen (China Telecom XingChen AGI, TeleAI; Apache 2.0 open weights on Hugging Face, released 30 December 2026; 285B total / 17B active; text input and output; 1M context; no public API price, so pricing is blank). AA Intelligence Index v5.1.1 33 (32.627147510915 unrounded). The model card's vendor-reported figures include 50 on Terminal-Bench 4.1, which the card attributes to Artificial Analysis. Ridge's Terminal-Bench 4.1 column uses Vals AI only. Not on Vals Terminal-Bench 4.1, Arena+, CursorBench 4.1, Harvey LAB-AA, AA Cyber or AA-Robotics as checked on 31 December 2026. Not on /small because it is above 20B total parameters. Wire xingchen-xing4.1-flash-1230. Sources: https://huggingface.co/XingChen-AGI/Xing4.1-Flash https://artificialanalysis.ai/models/xing4-1-flash https://artificialanalysis.ai/leaderboards/models",
+      "Daily score update now matches Xing4.1-Flash names to the new row and rejects preview, base and other Xing versions.",
+    ],
+  },
+  {
+    date: "2026-12-31",
     title: "Half-week news; Qwen Audio 4 Live (alpha) on /voice at Speech to Speech 89",
     items: [
       "Voice: the 31 December 07:30 scrape added Alibaba Cloud Qwen Audio 4 Live (alpha) to /voice from AA's Speech to Speech table: Index 89 (88.9 per AA), Speech Reasoning 99.2%, Task Success 93.9%, 1.76 s to first audio; AA ranks it #5, just behind Phonic 1 (High) at 89.1, and #1 on Tau-Voice 2.0 at 89.6%. AA lists $2.34 per hour of input audio. Wire aa-qwen-audio-4-live-1231. Source: https://x.com/ArtificialAnlys/status/2138558499407749511",

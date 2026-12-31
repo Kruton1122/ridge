@@ -154,6 +154,14 @@ SNAPSHOT_GATES = {
         "label": "Ling-3.3-flash",
         "labelNote": False,
     },
+    # Xing4.1-Flash (China Telecom, Apache 2.0 weights 2026-12-30) only takes rows
+    # that say Xing4.1 Flash, including AA's slug xing4-1-flash.
+    "xing4.1-flash": {
+        "pattern": r"(?i)(?<![a-z0-9])xing\s*[-_]?\s*4\s*[.\-]\s*1\s*[-_ ]?\s*flash(?![a-z])",
+        "stale": "row not labelled Xing4.1-Flash",
+        "label": "Xing4.1-Flash",
+        "labelNote": False,
+    },
     "ling-3.2-flash": {
         "pattern": r"(?i)ling\s*[-_]?3\s*[.]\s*2\s*[-_ ]?flash",
         "stale": "row not labelled Ling-3.2-flash",
@@ -167,6 +175,8 @@ NOTE_GUARDS = json.loads((Path(__file__).resolve().parent / "note-guards.json").
 # Scraped names that must never land on these catalog rows, even if a snapshot
 # tag happens to be present. Ling-3.2-flash is not Ling-3.1-flash-1019.
 NAME_EXCLUDES = {
+    # Xing4.1-Flash is the released model, not Xing4.1-Preview or a Base checkpoint.
+    "xing4.1-flash": r"(?i)(?<![a-z])(preview|base|distill(?:ed)?)(?![a-z])",
     "ling-3.1-flash-1019": r"(?i)3\s*[.]\s*2",
     # Full Hy4 must never take Hy4 flash or Hy4 preview board rows.
     "hy4": r"(?i)\b(flash|preview)\b",
@@ -386,6 +396,9 @@ def score_confidence(scraped_name, model, variant_hint):
     for v in ("2", "3"):
         if slug in (f"gpt-6-{v}-astra", f"openai/gpt-6-{v}-astra"):
             scraped_name = f"gpt-6.{v}-astra"
+    # AA also writes Xing4.1-Flash as the slug xing4-1-flash.
+    if (scraped_name or "").strip().lower() in ("xing4-1-flash", "xingchen-agi/xing4-1-flash"):
+        scraped_name = "xing4.1-flash"
     exclude = NAME_EXCLUDES.get(mid)
     if exclude and re.search(exclude, raw_for_gates):
         return 0, "name-exclude"

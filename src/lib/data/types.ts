@@ -21,6 +21,7 @@ export type LabId =
   | "amazon"
   | "sii"
   | "subquadratic"
+  | "xingchen"
   | "other";
 
 export type License = "proprietary" | "open-weight";

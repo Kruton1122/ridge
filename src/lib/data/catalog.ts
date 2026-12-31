@@ -28,6 +28,7 @@ export const LABS: Record<Model["lab"], { name: string; short: string; color: st
   amazon: { name: "Amazon", short: "Amazon", color: "#FF9900" },
   sii: { name: "Shanghai Innovation Institute", short: "SII", color: "#0351BC" },
   subquadratic: { name: "Subquadratic", short: "SubQ", color: "#0F766E" },
+  xingchen: { name: "China Telecom XingChen AGI (TeleAI)", short: "XingChen AGI", color: "#0EA5E9" },
   other: { name: "Other", short: "Other", color: "#8EA0B0" },
 };
 
@@ -40,6 +41,28 @@ function m(
 }
 
 export const MODELS: Model[] = [
+  m({
+    id: "xing4.1-flash",
+    name: "Xing4.1-Flash",
+    shortName: "Xing4.1 Flash",
+    lab: "xingchen",
+    labName: "China Telecom XingChen AGI (TeleAI)",
+    released: "2026-12-30",
+    contextTokens: 1_000_000,
+    pricing: null,
+    license: "open-weight",
+    aliases: [
+      "xing4.1-flash",
+      "xing4.1 flash",
+      "xing 4.1 flash",
+      "xing4-1-flash",
+      "xingchen-agi/xing4.1-flash",
+      "xingchen-agi/xing4-1-flash",
+      "china telecom xing4.1-flash",
+    ],
+    summary:
+      "Sparse mixture of experts from China Telecom XingChen AGI (TeleAI), built for agentic coding and long-horizon agent tasks. The Hugging Face repository XingChen-AGI/Xing4.1-Flash was created on 30 December 2026, the same release date Artificial Analysis gives. The model card lists 285 billion total parameters and 17 billion active per token, text input and output, a native 1M token context, and the Apache 2.0 license, so Ridge marks it open-weight. The config sets a 1,048,576-token context, and Hugging Face safetensors metadata counts about 286.1 billion parameters. China Telecom says it trained the model on 8,192 Ascend 910C chips with MindSpore. AA says there is no publicly available API and lists no price, so pricing is blank. Independent score: AA Intelligence Index v5.1.1 33 (32.627147510915 unrounded). The model card's vendor-reported figures include 50 on Terminal-Bench 4.1, which the card attributes to Artificial Analysis. Ridge's Terminal-Bench 4.1 column uses Vals AI only. Not on Vals Terminal-Bench 4.1, Arena+, CursorBench 4.1, Harvey LAB-AA, AA Cyber or AA-Robotics as checked on 31 December 2026. At 285B it is far above the /small cutoff.",
+  }),
   m({
     id: "ling-3.3-flash",
     name: "Ling-3.3-flash",
@@ -2031,6 +2054,7 @@ export const SCORES: Score[] = [
   s("claude-haiku-5.5", "aa-intelligence", 34, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-31", "best effort/variant: max"),
   s("grok-4.7", "aa-intelligence", 34, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-31", "best effort/variant: xhigh"),
   s("mistral-5-nano", "aa-intelligence", 34, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-31", "best effort/variant: max; 33.52 unrounded; AA v5.1.1"),
+  s("xing4.1-flash", "aa-intelligence", 33, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-31", "best listed row; 32.627147510915 unrounded; AA v5.1.1"),
   s("hy4", "aa-intelligence", 32, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-31", "best listed row"),
   s("muse-glimmer-1.5", "aa-intelligence", 31, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-31", "best effort/variant: xhigh"),
   s("ling-3.2-flash", "aa-intelligence", 30, "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models", "2026-12-28", "best listed row; 29.54 unrounded; AA v5.1.1"),

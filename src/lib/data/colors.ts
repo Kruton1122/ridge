@@ -23,6 +23,7 @@ export const LAB_COLORS: Record<LabId, string> = {
   amazon: "#FF9900",
   sii: "#0351BC",
   subquadratic: "#0F766E",
+  xingchen: "#0EA5E9",
   other: "#8EA0B0",
 };
 

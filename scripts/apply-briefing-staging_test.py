@@ -453,5 +453,48 @@ class AAIndexVersionGuardTest(unittest.TestCase):
         self.assertEqual(b.aa_index_version(page502), "v5.0.2")
         self.assertIsNone(b.aa_index_version("<html>no version</html>"))
 
+class Xing41FlashMatcherTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.models = mod.parse_models(CATALOG.read_text())
+
+    def test_xing_41_flash_names_go_to_the_41_row(self):
+        for name in (
+            "Xing4.1-flash",
+            "Xing4.1-Flash",
+            "Xing4.1 Flash",
+            "Xing 4.1 Flash",
+            "xing4-1-flash",
+            "XingChen-AGI/Xing4.1-Flash",
+            "China Telecom Xing4.1-Flash",
+            "Xing4.1-flash (Reasoning)",
+        ):
+            with self.subTest(name=name):
+                self.assertEqual(_id(name, self.models), "xing4.1-flash")
+
+    def test_other_xing_names_do_not_land_on_41_flash(self):
+        for name in (
+            "Xing4.1-Preview",
+            "Xing4.1-Flash-Preview",
+            "Xing4.1-Flash (Preview)",
+            "Xing4.1-Flash-Base",
+            "Xing4-Flash",
+            "Xing4.2-Flash",
+            "Xing4.11-Flash",
+            "Xing4.1",
+            "Ling 3.3 Flash",
+        ):
+            with self.subTest(name=name):
+                self.assertNotEqual(_id(name, self.models), "xing4.1-flash")
+
+    def test_xing_41_not_taken_by_other_rows(self):
+        for model in self.models:
+            if model["id"] == "xing4.1-flash":
+                continue
+            with self.subTest(model=model["id"]):
+                score, _ = mod.score_confidence("Xing4.1-flash", model, "best listed row")
+                self.assertLess(score, 80)
+
+
 if __name__ == "__main__":
     unittest.main()

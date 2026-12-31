@@ -11,6 +11,17 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "xingchen-xing4.1-flash-1230",
+    title: "China Telecom releases open-weight Xing4.1-Flash, scored 33 on AA's Intelligence Index",
+    blurb:
+      "China Telecom published Xing4.1-Flash on Hugging Face under the Apache 2.0 license; the repository XingChen-AGI/Xing4.1-Flash was created on 30 December 2026. The model card describes a mixture of experts for agentic coding with 285 billion total parameters and 17 billion active per token, and a 1M token context. China Telecom says it trained the model on 8,192 Ascend 910C chips with MindSpore. Artificial Analysis lists it at 33 on the Intelligence Index v5.1.1 (32.627147510915 unrounded) and says there is no publicly available API. The model card's vendor-reported figures include 50 on Terminal-Bench 4.1, which the card attributes to Artificial Analysis. Ridge's Terminal-Bench 4.1 column uses Vals AI only. Not on Vals Terminal-Bench 4.1, Arena+, CursorBench 4.1, Harvey LAB-AA, AA Cyber or AA-Robotics as checked on 31 December 2026. Ridge adds a Xing4.1-Flash row with the AA score.",
+    date: "2026-12-31",
+    outlet: "China Telecom XingChen AGI",
+    url: "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
+    beat: "release",
+    models: ["xing4.1-flash"],
+  },
+  {
     id: "aa-qwen-audio-4-live-1231",
     title: "Qwen Audio 4 Live (alpha) debuts at 89 on AA's Speech to Speech Index, #1 on Tau-Voice 2.0",
     blurb:
