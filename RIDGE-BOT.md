@@ -1131,3 +1131,10 @@ Two new labs (`stepfun`, `xiaomi`) and two rows (`step-5-preview`, `mimo-v2.6-pr
 - X pulls used the built-in x tools (no Grok Build). Public chatter on Opus 5.6, GPT-6.3 Astra, Gemini 4 Hydrogen and Grok 4.8 was thin and anecdotal, so all publicOpinionStars held.
 - Skipped off-lane: Qwen-Image-3.5 (image), Qwen-Audio-4-ASR and TTS (speech to text, TTS), Telegram TinyASR, Kimi Life Science Plugin, MiniMax M4 Fireworks event, Tencent Hypa (robotics, logged 28 December).
 - check:data 0 errors (1 old warning), typecheck clean. Left untracked z9, scripts/__pycache__/ and *.bak-20261127 unstaged.
+
+## 2026-12-31: Verified half-week update and fixed recurring llms.txt headline
+
+- Verified c8f09b8 against the X posts, Vals and AA's Speech to Speech table. Catalog changes only moved dates from 28 to 31 December; stars and all catalog scores held. The new /voice row and all other voice rows match AA. Added the 30 existing voice Arena Preference Elo changes to the changelog.
+- Corrected the Qwen Audio 4 release date in its wire and the date of AA's time-per-task wire to 30 December 2026 (ET). Renamed the latter aa-intelligence-time-per-task-frontier-1231 to aa-intelligence-time-per-task-frontier-1230 before publishing.
+- Fixed desk halfweek-opinion-1231: Qwen Audio 4 Live starts speaking sooner than Qwen Audio 3.1 Realtime Flash (1.76 s vs 2.09 s), not later. Clarified the user reports and added a fourth paragraph with Ridge's opinion and takeaway.
+- Fixed build_headline in scripts/apply-briefing-staging.py: it copied catalog notes such as "50.89 unrounded; AA v5.1.1" into the llms.txt headline. It now omits those details from the headline and leaves catalog notes intact. Added regression tests and a check:data error for unrounded headline notes.

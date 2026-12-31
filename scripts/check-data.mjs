@@ -232,6 +232,20 @@ export function checkData(data, { now = new Date(), noteGuards = NOTE_GUARDS, te
     }
   }
 
+  // ---- llms.txt headline shows rounded scores; detailed notes stay in the catalog.
+  if (texts?.llms) {
+    const lines = texts.llms.split("\n");
+    const start = lines.findIndex((line) => line.startsWith("Headline AA Intelligence Index"));
+    if (start !== -1) {
+      for (const line of lines.slice(start + 1)) {
+        if (!/^\d+\. /.test(line)) break;
+        if (/\bunrounded\b/i.test(line)) {
+          err('llms.txt headline: "' + line + '" contains an unrounded note; headline scores must stay rounded');
+        }
+      }
+    }
+  }
+
   // ---- wire, desk, changelog
   const checkFeed = (label, items, kinds, kindKey, needText) => {
     for (const id of duplicates(items.map((i) => i.id))) err(`${label}: duplicate id ${id}`);

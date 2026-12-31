@@ -14,7 +14,7 @@ export const WIRE: WireItem[] = [
     id: "aa-qwen-audio-4-live-1231",
     title: "Qwen Audio 4 Live (alpha) debuts at 89 on AA's Speech to Speech Index, #1 on Tau-Voice 2.0",
     blurb:
-      "Alibaba released the Qwen-Audio-4 series on 31 December 2026: a full-duplex Live model, an ASR model and a TTS model. Artificial Analysis tested the alpha of Qwen Audio 4 Live on Alibaba Cloud and puts it #5 on its Speech to Speech Index at 88.9, up from 84.7 for Qwen Audio 3.1 Realtime Flash and just behind Phonic 1 (High) at 89.1. It is #1 on Tau-Voice 2.0 at 89.6%, ahead of GPT-Live-1.2 (Astra, high) at 89.1%. The tradeoffs are price and latency: $2.34 per hour of input audio, up from $0.49, and 1.76 seconds to first audio, the slowest of AA's Index top 10. The 31 December scrape added the row to the Voice board with AA's cells.",
+      "Alibaba released the Qwen-Audio-4 series on 30 December 2026: a full-duplex Live model, an ASR model and a TTS model. Artificial Analysis tested the alpha of Qwen Audio 4 Live on Alibaba Cloud and puts it #5 on its Speech to Speech Index at 88.9, up from 84.7 for Qwen Audio 3.1 Realtime Flash and just behind Phonic 1 (High) at 89.1. It is #1 on Tau-Voice 2.0 at 89.6%, ahead of GPT-Live-1.2 (Astra, high) at 89.1%. The tradeoffs are price and latency: $2.34 per hour of input audio, up from $0.49, and 1.76 seconds to first audio, the slowest of AA's Index top 10. The 31 December scrape added the row to the Voice board with AA's cells.",
     date: "2026-12-31",
     outlet: "Artificial Analysis",
     url: "https://x.com/ArtificialAnlys/status/2138558499407749511",
@@ -22,11 +22,11 @@ export const WIRE: WireItem[] = [
     models: [],
   },
   {
-    id: "aa-intelligence-time-per-task-frontier-1231",
+    id: "aa-intelligence-time-per-task-frontier-1230",
     title: "AA: December releases from Anthropic, OpenAI and Google own the intelligence vs time per task frontier",
     blurb:
       "Artificial Analysis plotted its Intelligence Index against time per task, meaning how long a model takes on a representative Index task. Only Anthropic, OpenAI and Google models sit on the Pareto frontier, and AA says December releases dominate it: Claude Opus 5.6, Claude Sonnet 5.6, GPT-6.3 Astra and Gemini Helium. GPT-6 Luna is the only frontier model released before December and the fastest, at 29 seconds per task on low effort. Claude Opus 5.6 (max), the top model on the Index, takes 27 minutes per task. No Ridge scores change.",
-    date: "2026-12-31",
+    date: "2026-12-30",
     outlet: "Artificial Analysis",
     url: "https://x.com/ArtificialAnlys/status/2138440325429616781",
     beat: "ranking",

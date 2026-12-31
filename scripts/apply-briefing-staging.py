@@ -766,6 +766,16 @@ def build_headline(aa_scores, models_by_id):
         name = model["name"] if model else row["modelId"]
         note = row.get("note") or ""
         note = re.sub(r"^best effort/variant:\s*", "", note, flags=re.I)
+        # Keep the headline rounded. Preserve the detailed provenance in the catalog.
+        parts = [part.strip() for part in note.split(";")]
+        unrounded = r"[0-9]+(?:\.[0-9]+)?\s+unrounded"
+        if any(re.fullmatch(unrounded, part, flags=re.I) for part in parts):
+            parts = [
+                part for part in parts
+                if not re.fullmatch(unrounded, part, flags=re.I)
+                and not re.fullmatch(r"AA v\d+(?:\.\d+)*", part, flags=re.I)
+            ]
+            note = "; ".join(part for part in parts if part)
         if model and model.get("status") == "partner":
             note = (note + "; " if note else "") + "partner access only, not generally available"
         suffix = f" ({note})" if note else ""

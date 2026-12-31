@@ -164,3 +164,11 @@ test("an archived board re-dated past its last score fails", () => {
   });
   assert.ok(r.errors.some((e) => /marked archived/.test(e)));
 });
+
+test("llms.txt headline rejects unrounded notes but allows them in news", () => {
+  const check = (llms) => checkData(good(), { now: NOW, texts: { llms, ledger: "" } });
+  const clean = "Headline AA Intelligence Index v5.1:\n11. Gemini 4 Hydrogen: 51 (xhigh)\nNews (2026-12-31): AA 51 (50.89 unrounded).\n";
+  assert.equal(has(check(clean), /llms\.txt headline/), false);
+  const bad = clean.replace("51 (xhigh)", "51 (xhigh; 50.89 unrounded; AA v5.1.1)");
+  assert.equal(has(check(bad), /llms\.txt headline/), true);
+});

@@ -230,5 +230,44 @@ class CyberLowerEffortTest(unittest.TestCase):
         )
         self.assertEqual(lines, ["1. Model M: 65 (max)"])
 
+class HeadlineRoundedTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("apply_briefing_staging", Path(__file__).resolve().parent / "apply-briefing-staging.py")
+        cls.mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.mod)
+
+    def test_unrounded_note_stays_in_catalog_only(self):
+        row = {"modelId": "hydrogen", "value": 51, "note": "best effort/variant: xhigh; 50.89 unrounded; AA v5.1.1"}
+        original = dict(row)
+        lines = self.mod.build_headline([row], {"hydrogen": {"name": "Gemini 4 Hydrogen"}})
+        self.assertEqual(lines, ["1. Gemini 4 Hydrogen: 51 (xhigh)"])
+        self.assertEqual(row, original)
+
+    def test_headline_keeps_access_and_other_qualifiers(self):
+        rows = [
+            {"modelId": "a", "value": 40, "note": "best effort/variant: max; 39.57 unrounded; 1214 snapshot; AA v5.1.1"},
+            {"modelId": "b", "value": 39, "note": ""},
+        ]
+        models = {"a": {"name": "Model A", "status": "partner"}, "b": {"name": "Model B"}}
+        self.assertEqual(self.mod.build_headline(rows, models), [
+            "1. Model A: 40 (max; 1214 snapshot; partner access only, not generally available)",
+            "2. Model B: 39",
+        ])
+
+    def test_current_catalog_generates_rounded_headline(self):
+        root = Path(__file__).resolve().parent.parent
+        catalog = (root / "src/lib/data/catalog.ts").read_text()
+        scores = sorted(
+            [s for s in self.mod.parse_scores(catalog) if s["benchmarkId"] == "aa-intelligence"],
+            key=lambda s: -s["value"],
+        )
+        models = {m["id"]: m for m in self.mod.parse_models(catalog)}
+        lines = self.mod.build_headline(scores, models)
+        self.assertTrue(lines)
+        for line in lines:
+            self.assertNotIn("unrounded", line.lower())
+
+
 if __name__ == "__main__":
     unittest.main()
