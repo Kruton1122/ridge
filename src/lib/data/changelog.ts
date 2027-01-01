@@ -1,5 +1,12 @@
 export const CHANGELOG = [
   {
+    date: "2027-01-01",
+    title: "Gemini 3.8 Flash and 3.6 Flash paid API prices double",
+    items: [
+      "Gemini 3.8 Flash status changed from promo to ga, and its expired promo price ($0.75 / $3.75 through 31 December 2026) was removed. The ledger now shows the standard $1.50 input and $7.50 output per million tokens, which took effect on 1 January 2027. The same price change applies to Gemini 3.6 Flash, which has no Ridge row. Wire google-gemini-flash-pricing-0101. No score changes. Source: https://ai.google.dev/gemini-api/docs/pricing",
+    ],
+  },
+  {
     date: "2026-12-31",
     title: "Grok 5 row at AA v5.1.1 60",
     items: [

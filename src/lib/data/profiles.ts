@@ -249,12 +249,12 @@ const PROFILES: Record<string, ModelProfile> = {
     voice:
       "The fourth Flash in four months, and the reason the missing Pro reads louder rather than quieter. Google can mint a workhorse every few weeks; it has not minted a flagship.",
     strengths: [
-      "Promo $0.75 / $3.75 per 1M through 31 December",
+      "$1.50 / $7.50 per 1M since 1 January 2027",
       "Million-token context; text, image, video and speech in",
     ],
     watch: [
       "Cost per task rose against 3.7 because it emits more tokens",
-      "Promo reverts to $1.50 / $7.50",
+      "API price doubled on 1 January 2027, when the intro price ended",
     ],
   },
 };

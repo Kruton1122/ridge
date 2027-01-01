@@ -11,6 +11,17 @@ export interface WireItem {
 
 export const WIRE: WireItem[] = [
   {
+    id: "google-gemini-flash-pricing-0101",
+    title: "Gemini 3.8 Flash and 3.6 Flash paid API prices double on 1 January",
+    blurb:
+      "Google's lower Gemini API prices for Gemini 3.8 Flash and Gemini 3.6 Flash applied through 31 December 2026. Starting 1 January 2027, both models cost twice as much on the paid Standard tier: $1.50 per million input tokens, up from $0.75, and $7.50 per million output tokens (including thinking tokens), up from $3.75. Context caching went from $0.075 to $0.15 per million tokens, and cache storage from $0.50 to $1.00 per million tokens per hour. Batch and Flex now cost $0.75 input and $3.75 output per million tokens; Priority costs $2.70 input and $13.50 output. Google still lists the Standard free tier as free of charge for both models.",
+    date: "2027-01-01",
+    outlet: "Google",
+    url: "https://ai.google.dev/gemini-api/docs/pricing",
+    beat: "industry",
+    models: ["gemini-3.8-flash"],
+  },
+  {
     id: "xai-grok-5-1231",
     title: "SpaceX Super Intelligence launches Grok 5 in beta, scored 60 on AA's Intelligence Index",
     blurb:
